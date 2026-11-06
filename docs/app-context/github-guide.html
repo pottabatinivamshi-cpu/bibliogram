@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bibliogram on GitHub: clone and run</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; font-family:Poppins, Arial, sans-serif; font-size:8.9pt; line-height:1.42; color:#141414; }
+  h1, h2, h3 { font-family:"Playfair Display", Georgia, serif; margin:0; line-height:1.2; break-after:avoid; break-inside:avoid; }
+  h1 { font-size:23pt; } h2 { font-size:13.5pt; margin:11pt 0 4pt; border-top:1.5px solid #141414; padding-top:8pt; } h3 { font-size:10.5pt; margin:8pt 0 3pt; }
+  h2 .num { color:#b45309; font-family:Poppins; font-weight:700; font-size:9.5pt; margin-right:7pt; }
+  .brand { font-family:"Playfair Display"; letter-spacing:4px; font-size:10.5pt; margin-bottom:5pt; }
+  .sub { color:#555; margin:3pt 0 8pt; font-size:10pt; }
+  p { margin:0 0 5pt; } ul, ol { margin:2pt 0 6pt 16pt; padding:0; } li { margin:0 0 3pt; }
+  code { font-family:"JetBrains Mono", Consolas, monospace; font-size:8pt; background:#f6f4ef; padding:0 3px; border-radius:3px; word-break:break-word; }
+  pre { font-family:"JetBrains Mono", Consolas, monospace; font-size:7.7pt; background:#f6f4ef; border:1px solid #dedcd6; border-radius:7px; padding:4pt 8pt; margin:3pt 0 5pt; white-space:pre-wrap; break-inside:avoid; line-height:1.38; }
+  pre.tree { font-size:7.4pt; line-height:1.3; }
+  table { width:100%; border-collapse:collapse; font-size:8.3pt; margin:3pt 0 6pt; }
+  th { text-align:left; background:#f6f4ef; border-bottom:1.5px solid #c9c6bd; padding:3.5pt 6pt; }
+  td { border-bottom:1px solid #dedcd6; padding:3pt 6pt; vertical-align:top; } tr { break-inside:avoid; }
+  .step { display:flex; gap:8pt; margin:5pt 0; break-inside:avoid; }
+  .n { flex:0 0 18pt; width:18pt; height:18pt; border-radius:50%; background:#141414; color:#fff; font-weight:700; font-size:8.6pt; display:flex; align-items:center; justify-content:center; margin-top:1pt; }
+  .step > div:last-child { flex:1; }
+  .box { border:1px solid #dedcd6; background:#f3f4f6; border-radius:9px; padding:6pt 9pt; margin:5pt 0; break-inside:avoid; }
+  .box.warn { border-color:#f0cf98; background:#fff4e2; } .box.good { border-color:#b7e1c4; background:#e9f7ee; }
+  .pg { break-before:page; } .muted { color:#555; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:9pt; break-inside:avoid; }
+</style></head><body>
+
+<div class="brand">BIBLIOGRAM</div>
+<h1>Bibliogram on GitHub</h1>
+<div class="sub">What is in the repository, and how to clone it and run it on your own computer, step by step.</div>
+
+<table>
+  <tr><td style="width:22%"><b>Repository</b></td><td><code>https://github.com/pottabatinivamshi-cpu/bibliogram</code></td></tr>
+  <tr><td><b>Clone address</b></td><td><code>https://github.com/pottabatinivamshi-cpu/bibliogram.git</code></td></tr>
+  <tr><td><b>Visibility</b></td><td><b>Private</b>: only people the owner invites can see or clone it (see section 2)</td></tr>
+  <tr><td><b>Branches</b></td><td><code>main</code> (stable, the default) and <code>develop</code> (where new work is combined first)</td></tr>
+  <tr><td><b>Size</b></td><td>250 files in 8 commits, small enough to clone in seconds. The big pieces (books database, recommender model files, installed packages) are <b>not</b> in it: sections 4–6 explain how to get them.</td></tr>
+</table>
+
+<h2><span class="num">1</span>What is in the repository</h2>
+<pre class="tree">bibliogram/
+├── README.md                    short overview and commands
+├── .gitignore                   keeps secrets and big folders out of Git
+├── apps/
+│   └── reader/                  THE APP (Expo + React Native, TypeScript): website now, phone later
+│       ├── app.json  package.json  tsconfig.json  eslint.config.js
+│       ├── assets/              icon and splash pictures
+│       └── src/
+│           ├── app/             screens: one file = one page (home, search, book, read, summary,
+│           │                    login, account, community, messages, profile, for-you …)
+│           ├── components/      shelf, floating menu, profile, chat pieces, dialogs, forms
+│           └── lib/             API calls, sign-in, live chat, theme, genre colours, storage
+├── services/
+│   ├── gateway/                 THE API the app talks to (Node + Express + Socket.io) · port 4000
+│   │   ├── server.js users.js social.js chat.js     books, profiles, community, chat
+│   │   ├── auth.mjs email.mjs                       accounts (Better Auth) and emails
+│   │   ├── scripts/migrate-accounts.mjs             one-off account migration
+│   │   └── package.json  .env.example
+│   ├── translation/             reader pages and translation (Node) · port 5000
+│   │   └── server.js  services/  utils/  models/  fonts/  package.json  .env.example
+│   ├── summary/                 summaries and blurbs (Python FastAPI) · port 8001
+│   │   ├── app/  booksum/  tests/  research/        API, summary engine, 81 tests
+│   │   ├── refine_summaries.py  blurb_prompt.txt  prewrite.py  run_pdf.py  run_txt.py
+│   │   └── requirements.txt  requirements-llm.txt  .env.example
+│   └── recommendation/          "For You" and "More like this" (Python FastAPI) · port 8002
+│       └── app/  notebooks/  requirements.txt  .env.example     (model files NOT included)
+├── data/
+│   ├── scripts/                 01_import_books.js … 07_fetch_story_outlines.py, add_books.py
+│   └── seed/                    book lists (JSON) and welcome-screen covers
+└── docs/
+    ├── app-context/             the guides: App Context Guide, Run in VS Code, Phone App Guide
+    ├── summary-model/           Summary Model Architecture guide
+    ├── architecture/ + screenshots/   diagrams and pictures</pre>
+
+<table>
+  <tr><th style="width:24%">Included in Git</th><th style="width:38%">Left out on purpose</th><th>Why, and how you get it</th></tr>
+  <tr><td>All code, configuration examples (<code>.env.example</code>), seed lists, guides</td><td><code>.env</code> files</td><td>They hold keys. You create your own from the examples (section 5).</td></tr>
+  <tr><td></td><td><code>node_modules</code>, <code>.venv</code></td><td>Regenerated by <code>npm install</code> and <code>pip install</code> (section 4).</td></tr>
+  <tr><td></td><td><code>services/recommendation/artifacts</code> (about 550 MB)</td><td>Too big for Git. The owner sends it separately (section 6).</td></tr>
+  <tr><td></td><td>Books and user data in MongoDB</td><td>Data is not code. Restore the owner's dump or import the books (section 6).</td></tr>
+</table>
+
+<h2><span class="num">2</span>Get access (private repository)</h2>
+<p>Because the repository is private, GitHub shows "404 Not Found" to anyone who is not invited. <b>Owner:</b> open the repository on GitHub → <b>Settings → Collaborators → Add people</b> → type the friend's GitHub username or email → they accept the email invitation. <b>Friend:</b> make a free GitHub account (github.com), accept the invitation, then sign in on your computer in step 4 below.</p>
+
+
+<h2><span class="num">3</span>Install the tools (once)</h2>
+<table>
+  <tr><th style="width:26%">Tool</th><th>Notes</th></tr>
+  <tr><td><b>Git</b></td><td>git-scm.com. Accept the defaults. Check: <code>git --version</code>.</td></tr>
+  <tr><td><b>VS Code</b></td><td>code.visualstudio.com. Optional extensions: ESLint, Python, Expo Tools.</td></tr>
+  <tr><td><b>Node.js 24</b></td><td>nodejs.org. Check: <code>node -v</code>.</td></tr>
+  <tr><td><b>Python 3.12</b></td><td>python.org. Tick <b>"Add Python to PATH"</b>. Check: <code>python --version</code>.</td></tr>
+  <tr><td><b>MongoDB</b></td><td>MongoDB Community Server (install it as a service) and MongoDB Database Tools (gives <code>mongorestore</code>). Optional: MongoDB Compass.</td></tr>
+</table>
+
+<h2><span class="num">4</span>Clone and install, step by step</h2>
+<div class="step"><div class="n">1</div><div><b>Choose a folder</b> for the project, for example <code>D:\</code>. Open a terminal there (in VS Code: Terminal → New Terminal).</div></div>
+<div class="step"><div class="n">2</div><div><b>Clone it:</b>
+<pre>git clone https://github.com/pottabatinivamshi-cpu/bibliogram.git</pre>
+The first time, a window opens asking you to sign in to GitHub in the browser: do so with the account that received the invitation. (If it asks for a password in the terminal, GitHub no longer accepts account passwords: sign in through the browser window, or install the GitHub CLI and run <code>gh auth login</code>.) You get a folder called <code>bibliogram</code>.</div></div>
+<div class="step"><div class="n">3</div><div><b>Open it in VS Code:</b>
+<pre>cd bibliogram
+code .</pre>
+Or File → Open Folder → <code>bibliogram</code>.</div></div>
+<div class="step"><div class="n">4</div><div><b>Pick the branch</b> (optional). You are on <code>main</code>, the stable one, which is what you want to run. To try the newest work instead: <code>git switch develop</code>.</div></div>
+<div class="step"><div class="n">5</div><div><b>Install the packages</b> (once; each takes a few minutes). In the VS Code terminal, run these one after another from the <code>bibliogram</code> folder:
+<pre>cd services/gateway
+npm install
+cd ../translation
+npm install
+cd ../../apps/reader
+npm install
+cd ../../data/scripts
+npm install
+cd ../../services/summary
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+cd ../recommendation
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+cd ../..</pre>
+The last line returns you to the project folder. <span class="muted">(On Mac or Linux use <code>source .venv/bin/activate</code> style paths: <code>.venv/bin/python</code> instead of <code>.venv\Scripts\python</code>, and <code>/</code> in all paths.)</span></div></div>
+
+<h2><span class="num">5</span>Create the settings files (.env)</h2>
+<p>In each folder below, <b>copy <code>.env.example</code> to <code>.env</code></b> (in VS Code: right-click → Copy, Paste, rename). <code>.env</code> files never go to GitHub, so everyone makes their own.</p>
+<table>
+  <tr><th style="width:27%">Folder</th><th>What to set</th></tr>
+  <tr><td><code>services/gateway</code></td><td><code>BETTER_AUTH_SECRET</code> = a long random string. Make one with:<br><code>node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</code><br>Also set <code>REQUIRE_EMAIL_VERIFICATION=false</code> (unless you set up email with Resend). Leave the rest as it is.</td></tr>
+  <tr><td><code>services/translation</code></td><td><code>PORT=5000</code> and <code>MONGO_URI=mongodb://127.0.0.1:27017/bibliogram</code></td></tr>
+  <tr><td><code>services/summary</code></td><td><code>SUMMARY_MODEL=none</code>. A <code>GROQ_API_KEY</code> is optional: without it summaries still work but stay as plain extracts.</td></tr>
+  <tr><td><code>services/recommendation</code>, <code>data/scripts</code></td><td>The example values already work (<code>BOOKS_MONGO_URI=mongodb://127.0.0.1:27017</code>, <code>BOOKS_DB=bibliogram_books</code>).</td></tr>
+</table>
+<div class="box warn"><b>Never</b> commit or share a <code>.env</code> file: they hold your keys. The repository's <code>.gitignore</code> already stops Git from adding them.</div>
+
+
+<h2><span class="num">6</span>Get the books and the recommender files</h2>
+<p>These are not in GitHub. <b>Ask the owner for two things</b> (a drive or cloud link): a folder called <code>dump</code> (the books database) and a zip called <code>artifacts</code> (the recommender's model files).</p>
+<div class="step"><div class="n">1</div><div><b>Check MongoDB is running</b> (it is a Windows service that starts with the PC): <code>curl http://127.0.0.1:27017</code> should answer "It looks like you are trying to access MongoDB over HTTP".</div></div>
+<div class="step"><div class="n">2</div><div><b>Restore the books</b> from the dump (use the real path of the folder you received):
+<pre>mongorestore D:\dump</pre>
+This creates the databases <code>bibliogram_books</code> and <code>bibliogram_summaries</code>.</div></div>
+<div class="step"><div class="n">3</div><div><b>Unzip <code>artifacts</code></b> so the files sit directly in <code>services/recommendation/artifacts/</code> (you should see files such as <code>predicted_ratings.npy</code> and <code>books_model.csv</code> there). Without them the recommender cannot start, so "For You" and "More like this" would not work.</div></div>
+<div class="box"><b>No dump available?</b> You can build the books yourself (about 15–20 minutes): from the project folder run <code>cd data/scripts</code>, <code>node 01_import_books.js</code>, <code>node 02_enrich_openlibrary.js</code>, then <code>cd ../..</code> and <code>services\summary\.venv\Scripts\python data\scripts\03_fetch_texts.py</code>. This uses the seed lists in <code>data/seed</code> and needs internet. The summary texts then start empty and are created when opened.</div>
+
+<h2><span class="num">7</span>Start the app</h2>
+<p>Open <b>five terminals</b> in VS Code (the <code>+</code> button), and run one command in each, all from the <code>bibliogram</code> folder:</p>
+<pre>npm --prefix services/gateway start
+npm --prefix services/translation start
+cd services/summary; .venv\Scripts\python -m uvicorn app.main:app --port 8001
+cd services/recommendation; .venv\Scripts\python -m uvicorn app.main:app --port 8002
+npm --prefix apps/reader run web</pre>
+<p><span class="muted">In Git Bash use <code>&amp;&amp;</code> instead of <code>;</code>.</span> Wait about a minute (the summary and recommendation services load their models). Ready messages: gateway "Gateway on http://localhost:4000"; summary and recommendation "Application startup complete"; the app prints <code>http://localhost:8081</code>.</p>
+<div class="step"><div class="n">1</div><div>Open <b>http://localhost:8081</b> in your browser: the welcome screen appears; slide to start.</div></div>
+<div class="step"><div class="n">2</div><div>The shelves should show books with covers. Open a book and tap <b>Read book</b> (the first open takes about 20 seconds).</div></div>
+<div class="step"><div class="n">3</div><div>Create an account (any email works while confirmation is off) and try Search, a summary, Community and For You.</div></div>
+
+<h2><span class="num">8</span>If something goes wrong</h2>
+<table>
+  <tr><th style="width:38%">Problem</th><th>Fix</th></tr>
+  <tr><td><code>git clone</code> says "Repository not found" or 404</td><td>You are not signed in as the invited account, or the invitation was not accepted. Check your email, accept it, then try again (sign out of other GitHub accounts in the browser).</td></tr>
+  <tr><td><code>npm install</code> fails in <code>services/translation</code></td><td>It uses a package called <code>canvas</code> that needs a download. Retry once; if it fails, install Microsoft C++ Build Tools and retry.</td></tr>
+  <tr><td><code>python</code> is not recognised</td><td>Reinstall Python and tick "Add Python to PATH"; reopen the terminal.</td></tr>
+  <tr><td>Gateway stops at start-up</td><td><code>BETTER_AUTH_SECRET</code> is missing in <code>services/gateway/.env</code>.</td></tr>
+  <tr><td>Empty shelves, "Can't reach the API"</td><td>MongoDB not running, books not restored (section 6), or the gateway is not started.</td></tr>
+  <tr><td>Recommendation service will not start</td><td>The <code>artifacts</code> folder is missing or in the wrong place.</td></tr>
+  <tr><td>Signed out on reload, or a 403 error</td><td><code>http://localhost:8081</code> must be in <code>APP_ORIGINS</code> in the gateway <code>.env</code> (it is by default).</td></tr>
+  <tr><td>"Port already in use"</td><td>Close the old terminal that holds that port.</td></tr>
+</table>
+
+<h2><span class="num">9</span>Everyday Git: stay up to date and share changes</h2>
+<table>
+  <tr><th style="width:42%">I want to…</th><th>Run (from the <code>bibliogram</code> folder)</th></tr>
+  <tr><td>Get the owner's latest changes</td><td><code>git pull</code> (then <code>npm install</code> again if a <code>package.json</code> changed)</td></tr>
+  <tr><td>See which branch I am on, and what I changed</td><td><code>git status</code> and <code>git branch</code></td></tr>
+  <tr><td>Start my own piece of work</td><td><code>git switch develop</code>, then <code>git switch -c feature/my-change</code></td></tr>
+  <tr><td>Save my work</td><td><code>git add .</code> then <code>git commit -m "What I changed"</code></td></tr>
+  <tr><td>Send it to GitHub</td><td><code>git push -u origin feature/my-change</code> (as a collaborator you can push branches)</td></tr>
+  <tr><td>Ask for it to be merged</td><td>On GitHub: "Compare &amp; pull request" → choose base <code>develop</code> → Create. The owner reviews and merges.</td></tr>
+</table>
+<div class="box good"><b>Good habits.</b> Work on a branch, never directly on <code>main</code>. Before each commit run <code>npx tsc --noEmit</code> and <code>npx expo lint</code> inside <code>apps/reader</code> (both should print nothing). Never add <code>.env</code> files, keys or database dumps. More detail on every screen and service is in <code>docs/app-context/Bibliogram-App-Context-Guide.pdf</code> inside the repository.</div>
+</body></html>
