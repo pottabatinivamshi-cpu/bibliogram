@@ -1,0 +1,230 @@
+<section class="flow">
+  <div class="part">PART B · THE SCREENS</div>
+  <p class="muted">Each screen below lists: what the reader sees and does, the route, the files that build it, the data it uses, and how the code works. Screenshots are real (taken from the running app with demo data).</p>
+
+  <h2><span class="num">05</span>Welcome (slide to start)</h2>
+  <div class="screen">
+    <div class="shot"><img src="img/01-welcome.jpg"><div class="cap">Welcome screen</div></div>
+    <div class="txt">
+      <p><b>What the reader sees.</b> A dark, slowly drifting wall of tilted fantasy book covers, the word BIBLIOGRAM in Playfair Display, the tagline <i>"Born into one world. Free to live in many."</i> and a "Slide to start" bar. Dragging the round knob most of the way across opens the home page; letting go early makes it spring back.</p>
+      <p><b>When it shows.</b> Once each time the app is opened, and only if the app starts on Home. Tapping Home later never brings it back; closing and reopening the app does.</p>
+      <table class="mini">
+        <tr><td>Route</td><td><code>/</code> (first launch)</td></tr>
+        <tr><td>Files</td><td><code>components/Welcome.tsx</code>, <code>lib/welcome.ts</code>, <code>app/index.tsx</code></td></tr>
+        <tr><td>Data</td><td><code>GET /welcome-covers</code> (28 covers in <code>data/seed/welcome_covers.json</code>, made by script 04). Falls back to catalog covers.</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>The wall:</b> 4 columns × 7 covers. Each <code>DriftingColumn</code> draws its list twice and loops an <code>Animated</code> translate over 60 s, so it never ends. Odd columns move the other way. The wall is 1.6× the screen width so the tilt leaves no empty corners. Covers use the smaller <code>-M.jpg</code> image so the wall fills in fast.</li>
+    <li><b>The slider</b> (<code>SlideToStart</code>) uses <code>PanResponder</code>: while dragging, the knob follows the finger (<code>x.setValue(dx)</code>, clamped); on release, past <b>70 %</b> of the track it finishes the slide and calls <code>onDone()</code>, otherwise it springs back. It also exposes an accessibility "activate" action.</li>
+    <li><b>Show-once logic</b> (<code>lib/welcome.ts</code>): a module variable <code>done</code>. <code>_layout.tsx</code> calls <code>noteLaunchPath(path)</code> once with the first page opened: anything other than <code>/</code> sets <code>done = true</code> (the user is already inside the app). <code>index.tsx</code> shows <code>&lt;Welcome&gt;</code> until <code>markWelcomeDone()</code> is called by the slider.</li>
+  </ul>
+  <pre>// lib/welcome.ts: the whole rule in 8 lines
+let done = false;
+export const welcomeDone = () =&gt; done;
+export function markWelcomeDone() { done = true; }
+export function noteLaunchPath(path: string) { if (path !== "/") done = true; }</pre>
+  <p><b>Change it:</b> tagline in <code>Welcome.tsx</code> and <code>index.tsx</code>; swipe distance in <code>onPanResponderRelease</code> (<code>max * 0.7</code>); drift speed <code>SCROLL_MS</code>; which covers appear: edit <code>TITLES</code> in <code>data/scripts/04_welcome_covers.js</code> and run it.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">06</span>Home and the genre shelves</h2>
+  <div class="screen">
+    <div class="shot"><img src="img/02-home.jpg"><div class="cap">Home</div></div>
+    <div class="txt">
+      <p><b>What the reader sees.</b> The tagline, BIBLIOGRAM, then one shelf per genre (Classic, Mystery, History, Adventure, Romance, Philosophy, Horror, Fantasy, Science Fiction). Each shelf is a row of covers standing on a frosted, colour-tinted glass shelf, with the genre name, the book count and left/right arrows. Tapping a cover opens the book. Pulling down refreshes. A paper-plane button (top right) opens messages and shows the unread count.</p>
+      <table class="mini">
+        <tr><td>Route</td><td><code>/</code></td></tr>
+        <tr><td>Files</td><td><code>app/index.tsx</code>, <code>components/GenreShelf.tsx</code>, <code>BookCover.tsx</code>, <code>lib/genreColors.ts</code></td></tr>
+        <tr><td>Data</td><td><code>GET /shelves</code> → <code>{ total, shelves: [{ genre, count, books[] }] }</code></td></tr>
+      </table>
+      <p><b>If the gateway is down</b> the screen shows "Can't reach the Bibliogram API" with a Try again button.</p>
+    </div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Gateway side</b> (<code>server.js</code>, <code>GET /shelves</code>): reads all books, counts each book's ISBN list (a good "how well known" signal), sorts by that count then title, groups by genre (a book with two genres appears in both shelves), puts books that have covers first in every shelf, and sorts shelves by size.</li>
+    <li><b>Glass shelf</b> (<code>GenreShelf.tsx</code>): a half-transparent rectangle (<code>genre accent colour at 62 % opacity</code>) positioned over the lower 60 % of the covers, with <code>backdropFilter: blur(2.5px)</code> on the web, a bright top edge and two small "screws". The book titles sit below it. It is <b>intentional design</b>, copied from the reference picture, not a rendering fault.</li>
+    <li><b>Arrows</b> scroll the row by two covers (<code>scrollTo</code>); on desktop the page is centred with <code>maxWidth: 1100</code>.</li>
+  </ul>
+  <pre>// lib/genreColors.ts: one muted colour pair per genre ("accent" = shelf, "soft" = card backgrounds)
+Mystery: { name: "Dusty Slate Lavender", accent: "#B8B6C8", soft: "#EAE8F0" },</pre>
+  <p><b>Change it:</b> a genre's colour in <code>genreColors.ts</code>; shelf order = shelf size (edit the sort in <code>server.js</code>); cover size <code>COVER_W</code> and spacing <code>GAP</code> at the top of <code>GenreShelf.tsx</code>; glass look in the <code>shelf</code> style.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">07</span>The floating menu</h2>
+  <div class="screen">
+    <div class="shot"><img src="img/03-floating-menu.jpg"><div class="cap">Menu open on Search</div></div>
+    <div class="txt">
+      <p><b>What the reader sees.</b> One round black button in the bottom-right corner replaces a tab bar. Tapping it fans five buttons along a quarter circle: Home, Search, For You, Community, My Space, each with a label (the current page is highlighted). A small red dot on the button (and on My Space) means unread messages.</p>
+      <table class="mini">
+        <tr><td>Files</td><td><code>components/FloatingNav.tsx</code>, <code>lib/chat.tsx</code> (unread), <code>components/People.tsx</code> (<code>UnreadBadge</code>)</td></tr>
+        <tr><td>Used on</td><td>Home, Search, For You, Community, My Space, profiles</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li>An <code>Animated.Value</code> goes 0 → 1 with a spring when the menu opens. Each item is placed at the main button's centre and <b>slides out</b> along an angle: item <i>i</i> of 5 sits at <code>angle = π − i·(π/2)/4</code> (from straight left to straight up) at <code>RADIUS = 130</code>; labels use <code>LABEL_RADIUS = 188</code> on the same line, where the arc is wide enough for text.</li>
+    <li>The frosted quarter circle behind them is a 464 px circle scaled from 0.3 to 1 with a blur.</li>
+    <li><b>Clipping:</b> the whole menu sits inside a wrapper with <code>overflow: hidden</code> covering the screen. Without it, the oversized circle stuck out past the right edge and the page scrolled sideways when a text box was focused (a bug fixed on 5 Nov).</li>
+    <li>Navigation uses <code>router.navigate(href)</code>. The Home item goes straight to the shelves (not the welcome screen).</li>
+  </ul>
+  <p><b>Change it:</b> add or rename a destination in the <code>ITEMS</code> array (also add the page file in <code>src/app</code>); tune distances <code>RADIUS</code>, <code>LABEL_RADIUS</code>, <code>FAN</code>.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">08</span>Search</h2>
+  <div class="screen">
+    <div class="shot"><img src="img/04-search-results.jpg"><div class="cap">Search for "doyle"</div></div>
+    <div class="txt">
+      <p><b>What the reader sees.</b> A Books / People switch, a search box, and genre chips (Books only). Typing shows results after a short pause: a grid of covers with title and author, and a count ("2 books"). In People mode the results are people, each with a Follow button; tapping a person opens their profile.</p>
+      <table class="mini">
+        <tr><td>Route</td><td><code>/search</code> (optionally <code>?mode=people</code>)</td></tr>
+        <tr><td>Files</td><td><code>app/search.tsx</code>, <code>components/Chips.tsx</code>, <code>People.tsx</code></td></tr>
+        <tr><td>Data</td><td><code>GET /search?q=&amp;genre=</code> · <code>GET /people?q=</code></td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Debounce:</b> an effect waits <code>DEBOUNCE_MS = 250</code> after the last keystroke before calling the API, and cancels the old timer if you keep typing.</li>
+    <li><b>No stale results:</b> every answer is stored with the exact query it answers (<code>key = "books|doyle|"</code>). The screen only shows an answer whose key matches the current query, otherwise a spinner. Fast typists never see old results flash in.</li>
+    <li><b>Columns</b> depend on the width: <code>max(3, min(6, floor(min(width,1000)/130)))</code>, so phones get 3 and laptops up to 6.</li>
+    <li><b>Gateway search:</b> a case-insensitive match on title, author name or subject (user text is regex-escaped, so symbols cannot break it), optionally filtered by genre, best-known first, at most 50 results. People: username or display name, at most 30.</li>
+  </ul>
+  <p><b>Change it:</b> result limit in <code>server.js</code> (<code>$limit: 50</code>); which fields are searched in the <code>filter.$or</code> line; pause length <code>DEBOUNCE_MS</code>.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">09</span>Book details</h2>
+  <div class="screens2">
+    <div class="shot"><img src="img/05-book-top.jpg"><div class="cap">Top of a book page</div></div>
+    <div class="shot"><img src="img/06-book-summary-card.jpg"><div class="cap">Summary card, spoiler-free on</div></div>
+  </div>
+  <p><b>What the reader sees.</b> The cover over a blurred copy of itself, a back button and a heart with the like count; title and author; chapters, words and language; genre chips in the genre's colour (and the year); the black <b>Read book</b> button; a <b>Generate a summary</b> card (four types, a Spoiler-free switch with a chapter stepper, and a Generate button); the synopsis (with "Read more"); and a <b>More like this</b> row.</p>
+  <table class="mini">
+    <tr><td style="width:15%">Route</td><td><code>/book/:id</code>, e.g. <code>/book/gutenberg-345</code></td></tr>
+    <tr><td>Files</td><td><code>app/book/[id].tsx</code>, <code>components/LikeButton.tsx</code>, <code>BookCover.tsx</code>, <code>lib/summaryTypes.ts</code>, <code>lib/history.ts</code></td></tr>
+    <tr><td>Data</td><td><code>GET /books/:id</code> · <code>GET /books/:id/similar?n=8</code> · <code>GET /books/:id/likes</code> · <code>POST/DELETE /books/:id/like</code> · <code>POST /books/:id/reader</code></td></tr>
+  </table>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Loading:</b> two effects fetch the book and the similar list. "More like this" is optional: if the recommender is down the row simply does not appear. Results are kept with the id they belong to, so tapping a similar book never briefly shows the previous book.</li>
+    <li><b>History for "For You":</b> opening a page calls <code>markOpened(id)</code>, which stores the id on this device (<code>history:opened</code>) so signed-out visitors still get recommendations.</li>
+    <li><b>Read book:</b> calls <code>api.prepareReader(id)</code> (<code>POST /books/:id/reader</code>). The gateway asks the translation service to prepare the book (the first time takes about 20 s; it downloads and splits the text), gets a <code>readerId</code> back and the app opens <code>/read/&lt;readerId&gt;?bookId=&lt;id&gt;</code>. The button is disabled if the book's text is not ready.</li>
+    <li><b>Summary card:</b> state holds <code>type</code> (gist/blurb/chapter/page), <code>spoilerFree</code> and <code>upTo</code> (default 3, between 1 and the chapter count; shown only for books with more than one chapter). "Generate summary" opens <code>/summary/:id?type=…&amp;upTo=…</code>.</li>
+    <li><b>Heart</b> (<code>LikeButton</code>): updates instantly and undoes itself if the request fails; signed out, it sends the visitor to sign in. The red heart is the only colour in the app.</li>
+    <li><b>Hero blur:</b> an enlarged copy of the cover with <code>blurRadius={40}</code> behind the sharp cover, with a soft dark shade.</li>
+  </ul>
+  <p><b>Change it:</b> the language names list <code>LANGUAGE_NAMES</code>; summary types in <code>lib/summaryTypes.ts</code>; default chapters for spoiler-free (<code>useState(3)</code>); how many similar books (<code>similar(id, 8)</code>).</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">10</span>The reader and translation</h2>
+  <div class="screens3">
+    <div class="shot"><img src="img/09-reader.jpg"><div class="cap">English page</div></div>
+    <div class="shot"><img src="img/13-reader-hindi.jpg"><div class="cap">Same page in Hindi</div></div>
+    <div class="shot"><img src="img/14-reader-dark.jpg"><div class="cap">Dark mode</div></div>
+  </div>
+  <div class="screens3">
+    <div class="shot"><img src="img/10-reader-settings.jpg"><div class="cap">Reading settings</div></div>
+    <div class="shot"><img src="img/11-reader-contents.jpg"><div class="cap">Contents</div></div>
+    <div class="shot"><img src="img/12-reader-translate-menu.jpg"><div class="cap">Translate menu</div></div>
+  </div>
+  <p><b>What the reader sees and does.</b> A clean page of the book with the chapter heading, the chapter name and a progress line at the bottom. Turn pages with the arrows, by dragging the line, or with the keyboard arrow keys on the web. Top right: moon/sun (dark mode), list (contents), <b>Aa</b> (font size 6 steps, margins narrow/normal/wide). The round button bottom-right opens a menu: <b>Language</b> (choose from 17), the language name (translate this book), <b>Original</b>. Their settings and page are remembered per device.</p>
+  <table class="mini">
+    <tr><td style="width:15%">Route</td><td><code>/read/:readerId?bookId=…</code></td></tr>
+    <tr><td>Files</td><td><code>app/read/[id].tsx</code> (main), <code>components/TranslateMenu.tsx</code>, <code>Sheet.tsx</code>, <code>ProgressBar.tsx</code>, <code>lib/useReadingTracker.ts</code>, <code>lib/storage.ts</code></td></tr>
+    <tr><td>Data</td><td><code>GET /translation/books/:readerId/toc</code> · <code>/page?from&amp;count&amp;lang</code> · <code>/languages</code> (the gateway passes these through to the translation service)</td></tr>
+    <tr><td>Saved on device</td><td><code>reader:settings</code> {tone, fontSize, margin, lang} and <code>reader:progress:&lt;readerId&gt;</code> {page}</td></tr>
+  </table>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Chunks and pages.</b> The translation service stores a book as <b>chunks</b> of about 1,000 characters, grouped into chapters (the table of contents lists <code>firstChunk</code> and <code>chunkCount</code> per chapter). The app builds <b>pages of 2 chunks</b> (<code>CHUNKS_PER_PAGE</code>) with <code>buildPages(toc)</code>. A page never crosses a chapter boundary, so every chapter starts at the top of a page with its heading.</li>
+    <li><b>Translating only what is on screen.</b> With translation on, <code>api.page(id, from, count, lang)</code> asks the service to translate just that page. The result is cached in a <code>Map</code> by <code>from:lang</code>, so going back is instant, and the <b>next page is prefetched</b> in the background. Failed or partly failed pages are removed from the cache and retried when you return. A page with some untranslated parts shows the original text and a note.</li>
+    <li><b>Typography:</b> only Latin-script languages are justified (Indic and Arabic scripts get ugly gaps); line height is 1.75 × the font size; the chapter heading splits "CHAPTER I. Down the Rabbit-Hole" into two lines (<code>splitHeading</code>).</li>
+    <li><b>Reading progress:</b> <code>useReadingTracker</code> sends the current chapter to <code>POST /me/progress</code> when the page changes chapter, and marks a chapter <b>read</b> when its last page is reached (when the next page belongs to another chapter). It does nothing when signed out. The result feeds the profile's Activity and Reading tabs.</li>
+    <li><b>Dark/light</b> palettes live in <code>lib/theme.ts</code> (<code>tones</code>).</li>
+  </ul>
+  <pre>// Pages never cross a chapter: every chapter starts on a fresh page
+for (const chapter of toc.chapters) {
+  const end = chapter.firstChunk + chapter.chunkCount;
+  for (let from = chapter.firstChunk; from &lt; end; from += CHUNKS_PER_PAGE)
+    pages.push({ from, count: Math.min(CHUNKS_PER_PAGE, end - from), chapter, startsChapter: from === chapter.firstChunk });
+}</pre>
+  <p><b>Change it:</b> words per page: <code>CHUNKS_PER_PAGE</code> (1 = shorter pages); font steps <code>FONT_SIZES</code>; margins <code>MARGINS</code>; default language <code>DEFAULT_SETTINGS.lang</code>; justified languages <code>JUSTIFY_LANGS</code>. Language list and fonts: section 17.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">11</span>Summaries</h2>
+  <div class="screens3">
+    <div class="shot"><img src="img/07-summary-blurb.jpg"><div class="cap">Blurb</div></div>
+    <div class="shot"><img src="img/08-summary-gist.jpg"><div class="cap">Gist (detailed)</div></div>
+  </div>
+  <p><b>What the reader sees.</b> Tabs for Gist, Blurb, Chapters and Pages. A first-time summary shows a progress bar and "Writing the summary…" (about 10–20 seconds), then the finished text in Playfair Display with a heading per section. Opening the same summary again is instant. A spoiler-free request shows a "Spoiler-free up to chapter N" badge. Only the polished text is shown.</p>
+  <table class="mini">
+    <tr><td style="width:15%">Route</td><td><code>/summary/:id?type=gist|blurb|chapter|page&amp;upTo=N</code></td></tr>
+    <tr><td>Files</td><td><code>app/summary/[id].tsx</code>, <code>lib/summaryTypes.ts</code></td></tr>
+    <tr><td>Data</td><td><code>POST /books/:id/summaries/jobs</code> (start or reuse) · <code>GET /summary-jobs/:jobId</code> (poll)</td></tr>
+  </table>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Start and poll.</b> An effect calls <code>api.startSummary(id, type, upTo)</code>. If the answer is already saved it comes back at once (<code>status: "done"</code>, <code>cached: true</code>). Otherwise it returns a <code>jobId</code> and the screen polls <code>api.summaryJob(jobId)</code> every 2 s (<code>POLL_MS</code>) while showing "Waiting…", "Writing…" or "Polishing…" until the job is done or failed. Switching tabs restarts the flow for the new type.</li>
+    <li><b>What is displayed.</b> If the summary has a <code>refined_summary</code> (the Groq-polished Markdown), <code>markdownSections()</code> splits it at blank lines and <code>## headings</code> into sections. Otherwise the stored <code>sections</code> (the extract) are shown. Light Markdown such as <code>**bold**</code> is stripped by <code>plain()</code>. A "Detailed summary" label appears for summaries written by the local Qwen model.</li>
+    <li><b>Failure:</b> a "Couldn't make this summary" card with Try again.</li>
+  </ul>
+  <p>The service that writes summaries is described in section 18, and in full in the separate <i>Summary Model Architecture</i> PDF. <b>Change it:</b> poll speed <code>POLL_MS</code>; text styles at the bottom of the file; the four tabs in <code>summaryTypes.ts</code> (a new type also needs support in the summary service).</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">12</span>Sign in, sign up, passwords, account</h2>
+  <div class="screens3">
+    <div class="shot"><img src="img/15-login.jpg"><div class="cap">Sign in</div></div>
+    <div class="shot"><img src="img/17-signup.jpg"><div class="cap">Create account (live checks)</div></div>
+    <div class="shot"><img src="img/16-forgot.jpg"><div class="cap">Forgot password</div></div>
+  </div>
+  <p><b>What the reader does.</b> <b>Sign in</b> with a <i>username or an email</i> and a password (with a show/hide eye). <b>Create account</b> asks for display name, username, email, password and confirmation, Reader or Author, and favourite genres. While typing, the username shows "available" or "taken", and a four-bar meter judges the password. <b>Forgot password</b> asks for an email and sends a reset link (valid 30 minutes, works once). The link opens <b>Choose a new password</b>.</p>
+  <table class="mini">
+    <tr><td style="width:15%">Routes</td><td><code>/login</code> (<code>?mode=up</code> opens Create account), <code>/forgot-password</code>, <code>/reset-password?token=…</code>, <code>/account</code></td></tr>
+    <tr><td>Files</td><td><code>app/login.tsx</code>, <code>forgot-password.tsx</code>, <code>reset-password.tsx</code>, <code>account.tsx</code>; <code>components/AuthForm.tsx</code> (fields, strength meter); <code>lib/auth.tsx</code>, <code>lib/authClient.ts</code></td></tr>
+    <tr><td>Gateway</td><td><code>/api/auth/*</code> (Better Auth) · <code>POST /password-check</code> · <code>GET /me</code></td></tr>
+  </table>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Sign-in client</b> (<code>authClient.ts</code>): Better Auth's browser client pointed at <code>API_URL/api/auth</code>. On the <b>web</b> the session is a cookie the browser keeps (<code>credentials: "include"</code>), invisible to page scripts. On a <b>phone</b> it is kept in the secure keychain (<code>expo-secure-store</code>) and sent as a header by <code>sessionHeaders()</code>.</li>
+    <li><b><code>useAuth()</code></b> (<code>lib/auth.tsx</code>): on start, asks <code>GET /me</code> whether a session still exists (<code>ready</code> becomes true when it has answered). <code>signIn(identifier, password)</code> uses the email route when the text contains "@", otherwise the username route. <code>signUp()</code> creates the account and, while email confirmation is off, signs the person in at once.</li>
+    <li><b>Live checks:</b> the strength meter calls <code>POST /password-check</code> after a 300 ms pause (the same rules as the server); the username check calls Better Auth's <code>isUsernameAvailable</code>.</li>
+    <li><b>Messages:</b> <code>authMessage()</code> turns error codes into plain sentences ("Wrong username, email or password.").</li>
+    <li><b>Account &amp; security</b> (gear icon on the profile): email with a "Confirmed / Not confirmed" badge and a change-email form (old accounts without an email see an "add your email" form), change password (with "sign out my other devices"), the list of signed-in devices with per-device Sign out and "Sign out everywhere else", and Sign out.</li>
+    <li>The server rules (password length, rate limits, lock-out, emails) are in section 15.</li>
+  </ul>
+  <p><b>Change it:</b> screen text in the files above; password rules in <code>services/gateway/auth.mjs</code> (<code>passwordProblem</code>); to require email confirmation again set <code>REQUIRE_EMAIL_VERIFICATION=true</code> (section 15).</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">13</span>Profile, community, reviews, chat and For You <span class="muted" style="font-size:10pt;font-family:Poppins">(short)</span></h2>
+  <div class="screens4">
+    <div class="shot"><img src="img/18-profile-posts.jpg"><div class="cap">My Space</div></div>
+    <div class="shot"><img src="img/20-profile-reading.jpg"><div class="cap">Reading tab</div></div>
+    <div class="shot"><img src="img/23-community.jpg"><div class="cap">Community</div></div>
+    <div class="shot"><img src="img/26-chat.jpg"><div class="cap">Chat</div></div>
+  </div>
+  <div class="screens4">
+    <div class="shot"><img src="img/19-profile-activity.jpg"><div class="cap">Activity</div></div>
+    <div class="shot"><img src="img/22-edit-profile.jpg"><div class="cap">Edit profile</div></div>
+    <div class="shot"><img src="img/25-messages-inbox.jpg"><div class="cap">Inbox</div></div>
+    <div class="shot"><img src="img/30-for-you.jpg"><div class="cap">For You</div></div>
+  </div>
+  <table>
+    <tr><th style="width:17%">Screen</th><th style="width:42%">What it does</th><th>Files and data</th></tr>
+    <tr><td><b>My Space / Profile</b><br><code>/me</code>, <code>/profile/:username</code></td><td>Photo (tap to change, cropped to a 400×400 JPEG), name, role badge, bio, stats (books, chapters, followers, following), Edit profile / Messages (with unread count) or Follow / Message on someone else's page, and a genre filter. Four tabs: <b>Posts</b>, <b>Activity</b> (started, read chapters, finished, liked), <b>Reading</b> (a chapter grid per book) and <b>Liked</b>. Followers / Following lists open from the stats. Signed-out visitors see an invitation to sign in.</td><td><code>components/ProfileView.tsx</code> (one component for both routes), <code>app/me.tsx</code>, <code>profile/[username]/</code>, <code>People.tsx</code> (Avatar, FollowButton). API: <code>/users/:u</code>, <code>/feed</code>, <code>/reading</code>, <code>/likes</code>, <code>/posts</code>, <code>/followers</code>, <code>/following</code>, <code>PATCH /me</code>, <code>PUT /me/avatar</code></td></tr>
+    <tr><td><b>Community and reviews</b><br><code>/community</code>, <code>/post/:id</code></td><td>A feed with <b>Following / Everyone</b> tabs (signed-out visitors see Everyone). The composer switches between a <b>Post</b> (up to 1,000 characters, optional attached book) and a <b>Book review</b> (needs a book and 1–5 stars, shown as ★★★★☆ 4/5). Posts have a heart and comments (up to 500 characters); deleting your post asks for confirmation. Only written posts and reviews appear here: reading activity stays on profiles.</td><td><code>app/community.tsx</code>, <code>app/post/[id].tsx</code>, <code>components/CommunityCards.tsx</code>, <code>BookPicker.tsx</code>, <code>ConfirmDialog.tsx</code>. API: <code>GET /community?scope&amp;before</code> (30 per page, "load more" by date), <code>POST /posts</code> (<code>type: "review"</code> + <code>rating</code> for reviews), <code>DELETE /posts/:id</code>, <code>/posts/:id/like</code>, <code>/posts/:id/comments</code></td></tr>
+    <tr><td><b>Chat</b><br><code>/messages</code>, <code>/messages/:id</code></td><td>Inbox of conversations (newest first, unread badges, live updates) with a compose button to start one; chat with date separators, a "typing…" indicator, 50 messages at a time (older load on scroll up), instant send. <b>Enter sends</b> on the web (Shift+Enter = new line). <b>Press and hold</b> your own message to unsend it (a confirmation dialog first; it vanishes for both people). A red dot shows on the menu button and on Messages.</td><td><code>app/messages/index.tsx</code>, <code>messages/[id].tsx</code>, <code>lib/chat.tsx</code>. API: <code>/conversations</code>, <code>/conversations/:id/messages</code>, <code>/read</code>, <code>/messages/unread</code> plus a <b>socket.io</b> connection (events in section 14). The app sends over the socket when connected and falls back to plain HTTP.</td></tr>
+    <tr><td><b>For You</b><br><code>/for-you</code></td><td>A list of recommended books, each with the reasons ("49% similar to 'Dracula', which you read · Matches your favourite genre: Horror"). Signed in: from your likes (weight 5), finished books (4), started books (0) and favourite genres. Signed out: from books opened on this device.</td><td><code>app/for-you.tsx</code>. API: <code>GET /me/recommendations</code> or <code>POST /recommend</code>. The scoring is in section 19.</td></tr>
+  </table>
+  <p><b>Shared rules.</b> Everything that changes data requires a signed-in session (the gateway answers 401 otherwise and the app sends the visitor to sign in). Each of these screens refreshes whenever it is shown (<code>useFocusEffect</code>), so reading a chapter elsewhere updates the profile. The profile, reviews and chat code is the longest in the app (<code>ProfileView.tsx</code> is 730 lines); when you need to edit it, search for the visible text first (for example "Edit profile") to find the right spot.</p>
+</section>

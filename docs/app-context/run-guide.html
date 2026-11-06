@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Run Bibliogram in VS Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; font-family:Poppins, Arial, sans-serif; font-size:9pt; line-height:1.42; color:#141414; }
+  h1, h2 { font-family:"Playfair Display", Georgia, serif; margin:0; line-height:1.2; }
+  h1 { font-size:21pt; } h2 { font-size:12.5pt; margin:9pt 0 4pt; }
+  .brand { font-family:"Playfair Display"; letter-spacing:4px; font-size:10.5pt; margin-bottom:5pt; }
+  .sub { color:#555; margin:3pt 0 9pt; }
+  p { margin:0 0 6pt; } ul { margin:2pt 0 7pt 16pt; padding:0; } li { margin:0 0 3pt; }
+  code { font-family:"JetBrains Mono", Consolas, monospace; font-size:8.4pt; background:#f6f4ef; padding:0 3px; border-radius:3px; }
+  .step { display:flex; gap:9pt; margin:5pt 0; break-inside:avoid; }
+  .n { flex:0 0 19pt; width:19pt; height:19pt; border-radius:50%; background:#141414; color:#fff; font-weight:700; font-size:9pt; display:flex; align-items:center; justify-content:center; margin-top:1pt; }
+  .step > div:last-child { flex:1; }
+  pre { font-family:"JetBrains Mono", Consolas, monospace; font-size:7.8pt; background:#f6f4ef; border:1px solid #dedcd6; border-radius:7px; padding:5pt 8pt; margin:4pt 0; white-space:pre-wrap; break-inside:avoid; }
+  table { width:100%; border-collapse:collapse; font-size:8.5pt; margin:3pt 0 6pt; }
+  th { text-align:left; background:#f6f4ef; border-bottom:1.5px solid #c9c6bd; padding:4pt 6pt; }
+  td { border-bottom:1px solid #dedcd6; padding:3pt 6pt; vertical-align:top; } tr { break-inside:avoid; }
+  .box { border:1px solid #f0cf98; background:#fff4e2; border-radius:9px; padding:7pt 10pt; margin:7pt 0; break-inside:avoid; }
+  .page2 { break-before:page; }
+</style></head><body>
+
+<div class="brand">BIBLIOGRAM</div>
+<h1>Run it in VS Code</h1>
+<div class="sub">For your own PC: everything is already installed, so you only start the five services.</div>
+
+<div class="step"><div class="n">1</div><div><b>Open the folder.</b> In VS Code choose File → Open Folder → <code>D:\bibliogram</code>. If the servers are already running from an earlier session, stop them first (they hold the same ports).</div></div>
+
+<div class="step"><div class="n">2</div><div><b>Check MongoDB is running.</b> It is a Windows service and normally starts with the PC. Open a terminal (<code>Ctrl+`</code>) and run <code>curl http://127.0.0.1:27017</code>. The reply "It looks like you are trying to access MongoDB over HTTP" means it is running.</div></div>
+
+<div class="step"><div class="n">3</div><div><b>Open five terminals</b> (the <code>+</code> in the terminal panel), one per service. In PowerShell run, one command in each (from <code>D:\bibliogram</code>):
+<pre>npm --prefix services/gateway start
+npm --prefix services/translation start
+cd services/summary; .venv\Scripts\python -m uvicorn app.main:app --port 8001
+cd services/recommendation; .venv\Scripts\python -m uvicorn app.main:app --port 8002
+npm --prefix apps/reader run web</pre>
+In Git Bash use <code>&amp;&amp;</code> instead of <code>;</code>.</div></div>
+
+<div class="step"><div class="n">4</div><div><b>Wait about a minute.</b> The summary and recommendation services load their models first. Ready messages:</div></div>
+<table>
+  <tr><th style="width:26%">Service (port)</th><th>You should see</th></tr>
+  <tr><td>Gateway (4000)</td><td>"Gateway on http://localhost:4000"</td></tr>
+  <tr><td>Translation (5000)</td><td>"Server running on port 5000"</td></tr>
+  <tr><td>Summary (8001), Recommendation (8002)</td><td>"Application startup complete"</td></tr>
+  <tr><td>App (8081)</td><td>a message with <code>http://localhost:8081</code></td></tr>
+</table>
+
+<div class="step"><div class="n">5</div><div><b>Open the app</b> at <b>http://localhost:8081</b>. Sign in with your usual account.</div></div>
+
+<h2>While you work</h2>
+<ul>
+  <li><b>Edit app code</b> (<code>apps/reader</code>): save, and the browser refreshes by itself.</li>
+  <li><b>Edit a service:</b> press <code>Ctrl+C</code> in its terminal and run its command again.</li>
+  <li><b>Stop everything:</b> <code>Ctrl+C</code> in each terminal.</li>
+  <li><b>Check your edits</b> (in <code>apps/reader</code>): <code>npx tsc --noEmit</code> and <code>npx expo lint</code>. Both should print nothing.</li>
+</ul>
+<h2>If something is wrong</h2>
+<table>
+  <tr><th style="width:42%">Problem</th><th>Look at</th></tr>
+  <tr><td>Empty shelves, "Can't reach the API"</td><td>gateway terminal; MongoDB running?</td></tr>
+  <tr><td>Reader will not open a book</td><td>translation terminal (first open takes about 20 s)</td></tr>
+  <tr><td>Summaries fail</td><td>summary terminal</td></tr>
+  <tr><td>"For You" or "More like this" empty</td><td>recommendation terminal</td></tr>
+  <tr><td>"Port already in use"</td><td>close the old terminal holding that port</td></tr>
+</table>
+
+<div class="page2"></div>
+<div class="brand" style="margin-top:0">BIBLIOGRAM</div>
+<h1>Sharing the folder with a friend</h1>
+<div class="sub">What to leave out of the zip, what to send separately, and what your friend does.</div>
+
+<h2>Leave these out of the zip <span style="font-size:9pt;font-family:Poppins;font-weight:400;color:#555">(big, regenerated, or secret)</span></h2>
+<ul>
+  <li><code>node_modules</code> folders (in <code>apps/reader</code>, <code>services/gateway</code>, <code>services/translation</code>, <code>data/scripts</code>)</li>
+  <li><code>.venv</code> folders (in <code>services/summary</code> and <code>services/recommendation</code>)</li>
+  <li>every <code>.env</code> file, since they hold your keys; the <code>.env.example</code> files stay in</li>
+  <li><code>services/recommendation/artifacts</code> (about 550 MB)</li>
+  <li><code>.expo</code>, <code>__pycache__</code>, <code>services/translation/bookPDFS</code> and <code>exports</code></li>
+</ul>
+
+<h2>Send these separately</h2>
+<ol>
+  <li><b>The <code>artifacts</code> folder</b> (zipped on its own, via a drive or a cloud link). Without it the recommender can't start, so "For You" and "More like this" won't work.</li>
+  <li><b>A copy of the books database.</b> The zip contains no data, so the friend's app would have no books. Run this on your computer and send the <code>dump</code> folder:
+<pre>mongodump --db bibliogram_books --out D:\dump
+mongodump --db bibliogram_summaries --out D:\dump</pre>
+  <b>Do not dump <code>bibliogram_users</code>.</b> It holds real accounts and password hashes.</li>
+</ol>
+
+<h2>What your friend needs to install (once)</h2>
+<ol>
+  <li>VS Code (code.visualstudio.com)</li>
+  <li>Node.js 24</li>
+  <li>Python 3.12 (tick "Add Python to PATH" in the installer)</li>
+  <li>MongoDB Community Server (installed as a service) and MongoDB Database Tools, which provide <code>mongorestore</code></li>
+  <li>Optional: MongoDB Compass, to look at the data</li>
+</ol>
+
+<h2>Setting it up in VS Code</h2>
+<div class="step"><div class="n">1</div><div><b>Open the project.</b> Unzip it, then in VS Code choose File → Open Folder → the <code>bibliogram</code> folder. Install the suggested extensions: ESLint, Python, and Expo Tools. Open a terminal with <code>Ctrl+`</code> (PowerShell is fine).</div></div>
+<div class="step"><div class="n">2</div><div><b>Restore the books</b> (in the terminal, from the project folder):
+<pre>mongorestore D:\dump</pre>
+(Use the real path of the <code>dump</code> folder.) Without a dump, run the import scripts instead, which take about 15–20 minutes: <code>cd data/scripts</code>, <code>npm install</code>, <code>node 01_import_books.js</code>, <code>node 02_enrich_openlibrary.js</code>. Then, from the project folder, run <code>services/summary/.venv/Scripts/python data/scripts/03_fetch_texts.py</code> after step 4 below creates that <code>.venv</code>.</div></div>
+<div class="step"><div class="n">3</div><div><b>Create the settings files.</b> In each of these folders, copy <code>.env.example</code> to <code>.env</code>: <code>services/gateway</code>, <code>services/translation</code>, <code>services/summary</code>, <code>services/recommendation</code>, <code>data/scripts</code>. Then edit them:
+<ul>
+  <li><b>Gateway <code>.env</code>:</b> set <code>BETTER_AUTH_SECRET</code> to a long random string. Generate one with: <code>node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</code>. Also set <code>REQUIRE_EMAIL_VERIFICATION=false</code> unless he sets up Resend for email.</li>
+  <li><b>Translation <code>.env</code>:</b> <code>PORT=5000</code> and <code>MONGO_URI=mongodb://127.0.0.1:27017/bibliogram</code></li>
+  <li><b>Summary <code>.env</code>:</b> <code>SUMMARY_MODEL=none</code>. A <code>GROQ_API_KEY</code> is optional; without it summaries still work but stay as plain extracts, not polished prose.</li>
+</ul></div></div>
+<div class="step"><div class="n">4</div><div><b>Install the packages</b> (once; each takes a few minutes):
+<pre>cd services/gateway &amp;&amp; npm install &amp;&amp; cd ../..
+cd services/translation &amp;&amp; npm install &amp;&amp; cd ../..
+cd apps/reader &amp;&amp; npm install &amp;&amp; cd ../..
+cd services/summary &amp;&amp; python -m venv .venv &amp;&amp; .venv\Scripts\python -m pip install -r requirements.txt &amp;&amp; cd ../..
+cd services/recommendation &amp;&amp; python -m venv .venv &amp;&amp; .venv\Scripts\python -m pip install -r requirements.txt &amp;&amp; cd ../..</pre>
+Then unzip the separate <code>artifacts</code> folder into <code>services/recommendation/artifacts</code>.</div></div>
+<div class="step"><div class="n">5</div><div><b>Start everything.</b> Open five terminals in VS Code (the <code>+</code> button), one per command, all from the project folder:
+<pre>npm --prefix services/gateway start
+npm --prefix services/translation start
+cd services/summary &amp;&amp; .venv\Scripts\python -m uvicorn app.main:app --port 8001
+cd services/recommendation &amp;&amp; .venv\Scripts\python -m uvicorn app.main:app --port 8002
+npm --prefix apps/reader run web</pre>
+The last one prints a web address (it should be <b>http://localhost:8081</b>). Open it. The gateway should say "Gateway on http://localhost:4000", and the summary and recommendation services each need a minute to load.</div></div>
+<div class="step"><div class="n">6</div><div><b>Check it works:</b> the welcome screen should appear, then the shelves with covers. Open a book, tap Read, and create an account (use any email, since confirmation is off).</div></div>
+
+<h2>Likely snags</h2>
+<ul>
+  <li><code>npm install</code> fails in <code>services/translation</code>: it uses a package called <code>canvas</code> that needs a download. Retry once; if it still fails, install the Microsoft C++ Build Tools and try again.</li>
+  <li>The recommender won't start: the <code>artifacts</code> folder is missing or in the wrong place.</li>
+  <li>Shelves are empty: the books weren't restored (step 2), or MongoDB isn't running.</li>
+  <li>"Port already in use": close the old terminal that holds that port.</li>
+  <li>Signed out when the page reloads, or a 403 error: the page address isn't in <code>APP_ORIGINS</code> in the gateway <code>.env</code>. It should be <code>http://localhost:8081</code>.</li>
+  <li>First time opening a book is slow (about 20 seconds): that's normal; the book is being prepared.</li>
+</ul>
+<div class="box"><b>Never send</b> your <code>.env</code> files or a dump of <code>bibliogram_users</code>.</div>
+</body></html>

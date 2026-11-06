@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bibliogram: from website to phone app</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; font-family:Poppins, Arial, sans-serif; font-size:8.8pt; line-height:1.42; color:#141414; }
+  h1, h2, h3 { font-family:"Playfair Display", Georgia, serif; margin:0; line-height:1.2; break-after:avoid; break-inside:avoid; }
+  h1 { font-size:23pt; } h2 { font-size:14pt; margin:0 0 5pt; } h3 { font-size:10.5pt; margin:8pt 0 3pt; }
+  .brand { font-family:"Playfair Display"; letter-spacing:4px; font-size:10.5pt; margin-bottom:5pt; }
+  .sub { color:#555; margin:3pt 0 9pt; font-size:10.3pt; }
+  .phase { font-size:8.5pt; font-weight:700; letter-spacing:2px; color:#fff; background:#141414; display:inline-block; padding:2pt 9pt; border-radius:999px; margin:0 0 7pt; }
+  p { margin:0 0 6pt; } ul, ol { margin:2pt 0 7pt 16pt; padding:0; } li { margin:0 0 3pt; }
+  code { font-family:"JetBrains Mono", Consolas, monospace; font-size:8.1pt; background:#f6f4ef; padding:0 3px; border-radius:3px; word-break:break-word; }
+  pre { font-family:"JetBrains Mono", Consolas, monospace; font-size:7.6pt; background:#f6f4ef; border:1px solid #dedcd6; border-radius:7px; padding:4pt 8pt; margin:3pt 0 5pt; white-space:pre-wrap; break-inside:avoid; line-height:1.4; }
+  table { width:100%; border-collapse:collapse; font-size:8.3pt; margin:3pt 0 6pt; }
+  th { text-align:left; background:#f6f4ef; border-bottom:1.5px solid #c9c6bd; padding:4pt 6pt; }
+  td { border-bottom:1px solid #dedcd6; padding:2.8pt 6pt; vertical-align:top; } tr { break-inside:avoid; }
+  .step { display:flex; gap:8pt; margin:4.5pt 0; break-inside:avoid; }
+  .n { flex:0 0 19pt; width:19pt; height:19pt; border-radius:50%; background:#141414; color:#fff; font-weight:700; font-size:9pt; display:flex; align-items:center; justify-content:center; margin-top:1pt; }
+  .step > div:last-child { flex:1; }
+  .box { border:1px solid #dedcd6; background:#f3f4f6; border-radius:9px; padding:6pt 9pt; margin:5pt 0; break-inside:avoid; }
+  .box.warn { border-color:#f0cf98; background:#fff4e2; }
+  .box.good { border-color:#b7e1c4; background:#e9f7ee; }
+  .pg { break-before:page; } .muted { color:#555; }
+  .time { display:inline-block; font-size:8pt; font-weight:600; background:#e9f7ee; border:1px solid #b7e1c4; border-radius:999px; padding:0 8pt; margin-left:6pt; font-family:Poppins; }
+</style></head><body>
+
+<!-- ───── page 1: overview ───── -->
+<div class="brand">BIBLIOGRAM</div>
+<h1>From website to phone app</h1>
+<div class="sub">A step-by-step guide for a complete beginner. Everything starts from what you already run on your PC.</div>
+
+<div class="box good"><b>The good news.</b> Bibliogram is already built with Expo and React Native, which are made for phones. The website you see at <code>localhost:8081</code> and the phone app are <b>the same code</b>. You do not rewrite anything. The work is: (1) test it on your phone, (2) put the backend on the internet, (3) add a few things the app stores demand, (4) build and publish.</div>
+
+<div class="box warn"><b>Honest note.</b> I have not run Bibliogram on a real phone or deployed it to a server, so these steps follow how the tools are documented to work and what the code does. Sign-in, the photo picker and live chat use phone-specific code that has not been tested yet. If something misbehaves on your phone, tell me exactly what you see and it can be fixed.</div>
+
+<h3>The five phases</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Phase</th><th style="width:16%">Cost</th><th style="width:15%">Time</th><th>What you get</th></tr>
+  <tr><td>1</td><td><b>Try it on your phone</b></td><td>free</td><td>1 hour</td><td>The app running on your own phone, connected to your PC</td></tr>
+  <tr><td>2</td><td><b>Put the backend online</b></td><td>about $5–15 / month, plus a domain (about $10–15 / year)</td><td>1–2 days</td><td>An address like <code>https://api.yourdomain.com</code> that works from anywhere</td></tr>
+  <tr><td>3</td><td><b>Prepare for the stores</b></td><td>store accounts: Google about $25 once, Apple about $99 / year</td><td>a few days (includes writing three missing features)</td><td>An app that meets the stores' rules</td></tr>
+  <tr><td>4</td><td><b>Build and publish</b></td><td>free build plan is enough to start</td><td>an afternoon, then 1–7 days of store review</td><td>An installable Android file (APK), then store listings</td></tr>
+  <tr><td>5</td><td><b>After release</b></td><td>free</td><td>minutes per update</td><td>Small fixes reach phones without a new review</td></tr>
+</table>
+<p class="muted">Prices are rough and change; check each company's page before paying.</p>
+
+<h3>Words you will meet</h3>
+<table>
+  <tr><td style="width:24%"><b>Expo Go</b></td><td>A free app (Play Store / App Store) that runs Expo projects straight from your PC for testing. Nothing to install per project.</td></tr>
+  <tr><td><b>Development build</b></td><td>Your own test version of the app with extra native parts. Only needed if something does not work inside Expo Go.</td></tr>
+  <tr><td><b>EAS</b></td><td>Expo Application Services: Expo's cloud service that builds your app for you (even iPhone builds, with no Mac) and sends it to the stores.</td></tr>
+  <tr><td><b>APK / AAB</b></td><td>Android app files. An <b>APK</b> installs directly on a phone (perfect for friends). An <b>AAB</b> is what Google Play wants.</td></tr>
+  <tr><td><b>TestFlight</b></td><td>Apple's way to let testers try an iPhone app before it is public.</td></tr>
+  <tr><td><b>HTTPS</b></td><td>The secure web address form (<code>https://</code>). Phones refuse plain <code>http://</code> servers in finished apps.</td></tr>
+  <tr><td><b>Bundle ID / package name</b></td><td>The app's unique name worldwide, like <code>com.yourname.bibliogram</code>. Chosen once, never changed.</td></tr>
+  <tr><td><b>OTA update</b></td><td>"Over the air": a small fix sent to installed apps without going through the store again.</td></tr>
+</table>
+
+<!-- ───── phase 1 ───── -->
+<div class="pg"></div>
+<div class="phase">PHASE 1</div>
+<h2>Try it on your own phone <span class="time">free · about 1 hour</span></h2>
+<p>Goal: see Bibliogram running on your phone, talking to the servers on your PC.</p>
+
+<div class="step"><div class="n">1</div><div><b>Install Expo Go on the phone.</b> Android: Play Store → search "Expo Go" → Install. iPhone: App Store → "Expo Go" → Get.</div></div>
+<div class="step"><div class="n">2</div><div><b>Put the phone and the PC on the same Wi-Fi.</b> A phone cannot use <code>localhost</code>: on a phone that word means the phone itself, not your PC, so the phone needs your PC's real address on the network.</div></div>
+<div class="step"><div class="n">3</div><div><b>Find your PC's address.</b> Open a terminal in VS Code and run:
+<pre>ipconfig</pre>
+Look under "Wireless LAN adapter Wi-Fi" for the line <code>IPv4 Address</code>, for example <code>192.168.1.20</code>. Write it down. (It can change when you restart the router or reconnect, so check again if things stop working later.)</div></div>
+<div class="step"><div class="n">4</div><div><b>Make sure the five services are running</b> exactly as in the "Run it in VS Code" guide (gateway, translation, summary, recommendation, and the website on 8081). The phone talks to the same gateway.</div></div>
+<div class="step"><div class="n">5</div><div><b>Allow the gateway through the Windows Firewall.</b> The first time a program accepts connections, Windows asks "Allow access?". Tick <b>Private networks</b> and click Allow, for Node.js. If it never asked: Windows Security → Firewall &amp; network protection → Advanced settings → Inbound Rules → New Rule → Port → TCP <code>4000</code> (and again for <code>8083</code>) → Allow → Private.</div></div>
+<div class="step"><div class="n">6</div><div><b>Start a second copy of the app for phones.</b> Open a <b>new</b> terminal, and run these three commands one after another (replace the address with yours from step 3):
+<pre>cd D:\bibliogram\apps\reader
+$env:EXPO_PUBLIC_API_URL="http://192.168.1.20:4000"
+npx expo start --port 8083</pre>
+This tells the phone version where the gateway is, and runs on port 8083 so your normal website on 8081 keeps working. After a few seconds Expo prints a <b>QR code</b> in the terminal.<br>
+<span class="muted"><b>Why not just write the address in a <code>.env</code> file?</b> That file would also change the normal website, and sign-in on the website would break (the website and the gateway would be on different "sites" for the browser's cookies).</span></div></div>
+<div class="step"><div class="n">7</div><div><b>Scan the QR code.</b> Android: open Expo Go → "Scan QR code". iPhone: open the Camera app, point it at the QR code, tap the banner. The first load takes about a minute while the app is prepared; after that it opens in seconds.</div></div>
+
+<h3>Test every screen on the phone</h3>
+<table>
+  <tr><th style="width:30%">Check</th><th>What to look for</th></tr>
+  <tr><td>Welcome and home</td><td>The slider works with your finger; shelves scroll sideways. The frosted-glass shelf effect may look slightly different (that effect is web-only).</td></tr>
+  <tr><td>Sign in / create account</td><td>The keyboard does not cover the boxes; the password eye works; you stay signed in after closing and reopening the app.</td></tr>
+  <tr><td>Reader</td><td>Page turning by tap and by dragging the line; font size; dark mode; translating a page.</td></tr>
+  <tr><td>Profile photo</td><td>Choosing a photo asks permission, crops to a square and uploads.</td></tr>
+  <tr><td>Chat</td><td>Messages arrive live; the keyboard does not hide the message box.</td></tr>
+</table>
+<p>Two PCs or phones? Open the app on two devices with two accounts and chat between them: that proves live chat works.</p>
+
+<div class="box"><b>Correction to an earlier guide.</b> The context guide said the secure keychain needs a special "development build". That was too cautious: Expo Go includes it, so try Expo Go first. You only need a development build if something fails in Expo Go.</div>
+
+<div style="break-inside:avoid"><h3>If it does not work</h3>
+<table>
+  <tr><th style="width:36%">What you see</th><th>Try</th></tr>
+  <tr><td>The phone cannot find the project / times out</td><td>Same Wi-Fi? Check the firewall rule for port 8083. Some office or school Wi-Fi blocks devices from talking to each other: use your phone's hotspot for the PC instead, or home Wi-Fi.</td></tr>
+  <tr><td>The app opens but says it can't reach the API</td><td>The <code>EXPO_PUBLIC_API_URL</code> address is wrong, the gateway is not running, or port 4000 is blocked by the firewall. Open <code>http://192.168.1.20:4000/health</code> in the phone's browser: it should show <code>{"status":"ok", …}</code>.</td></tr>
+  <tr><td>"Incompatible project" or SDK version message</td><td>Update Expo Go from the store. If it still complains, the project is newer than Expo Go supports: you need a development build (Phase 4 explains EAS builds).</td></tr>
+  <tr><td>Your PC address changed</td><td>Run <code>ipconfig</code> again, and restart step 6 with the new address.</td></tr>
+  <tr><td>Everything is slow the first time</td><td>Normal: the app is bundled on the first load. Books also take about 20 seconds the first time they are opened.</td></tr>
+</table></div>
+
+<!-- ───── phase 2 ───── -->
+<div class="pg"></div>
+<div class="phase">PHASE 2</div>
+<h2>Put the backend online <span class="time">1–2 days</span></h2>
+<p>Right now everything runs on your PC. A phone app used by other people cannot depend on your PC being switched on at home. The backend (gateway, translation, summary, recommendation, database) must live on the internet, behind a secure <code>https://</code> address. This is the most technical phase: do it with a friend who has used servers, or ask an AI assistant to guide you command by command (attach the context guide).</p>
+
+<div class="box warn"><b>Important design rule.</b> Only the <b>gateway</b> (port 4000) goes on the internet. The translation, summary and recommendation services have <b>no login of their own</b>, so they must stay private on the same server (reachable only from the gateway).</div>
+
+<h3>What you need to arrange</h3>
+<ol>
+  <li><b>A domain name</b> (about $10–15 / year from any registrar), for example <code>yourbibliogram.com</code>. You will use a name like <code>api.yourbibliogram.com</code> for the gateway.</li>
+  <li><b>A hosted database.</b> Easiest for a beginner: MongoDB Atlas (mongodb.com/atlas), which has a free starter database. Create an account → create a cluster → create a database user (username and password) → under "Network Access" allow your server's address → copy the connection string.</li>
+  <li><b>A server</b> to run the four programs. Simplest option: one small Linux virtual server (a "VPS") with at least <b>4 GB of memory</b> (the recommender loads a language model and about 550 MB of data). Providers include DigitalOcean, Hetzner and Linode; roughly $10–20 / month for that size.</li>
+</ol>
+
+<h3>Steps on the server (outline)</h3>
+<div class="step"><div class="n">1</div><div><b>Create the server</b> (Ubuntu 24.04) and connect to it with SSH from VS Code (the "Remote - SSH" extension) or a terminal.</div></div>
+<div class="step"><div class="n">2</div><div><b>Install the tools:</b> Node.js 24, Python 3.12 with <code>venv</code>, and Git. Copy the project folder to the server (Git, or upload the zip as in the friend guide, plus the <code>artifacts</code> folder).</div></div>
+<div class="step"><div class="n">3</div><div><b>Move the data to Atlas.</b> On your PC: <code>mongodump</code> the books and summaries databases (not users), then <code>mongorestore</code> them to the Atlas connection string. The users database starts empty on the live system, so real accounts are created fresh.</div></div>
+<div class="step"><div class="n">4</div><div><b>Create the <code>.env</code> files on the server</b> (never in Git). Gateway settings for the live system:
+<pre>NODE_ENV=production
+BETTER_AUTH_SECRET=&lt;a NEW long random string&gt;
+BETTER_AUTH_URL=https://api.yourbibliogram.com
+APP_URL=https://yourbibliogram.com
+APP_ORIGINS=https://yourbibliogram.com
+TRUST_PROXY=true
+IP_HEADERS=x-forwarded-for
+MONGO_REPLICA_SET=true
+BOOKS_MONGO_URI / USERS_MONGO_URI = &lt;Atlas connection string&gt;
+RESEND_API_KEY=&lt;key&gt;   EMAIL_FROM=Bibliogram &lt;no-reply@yourbibliogram.com&gt;
+REQUIRE_EMAIL_VERIFICATION=true</pre>
+The other services get their Atlas connection strings too. Summary: <code>SUMMARY_MODEL=none</code> plus your <code>GROQ_API_KEY</code>. (Names of all settings are in section 21 of the context guide.)</div></div>
+<div class="step"><div class="n">5</div><div><b>Keep the four programs running</b> even after you close the connection. A beginner-friendly tool is <code>pm2</code> (<code>npm install -g pm2</code>, then <code>pm2 start …</code> for each program, then <code>pm2 save</code> and <code>pm2 startup</code> so they restart after a reboot).</div></div>
+<div class="step"><div class="n">6</div><div><b>Add HTTPS.</b> Point the domain's DNS "A record" for <code>api</code> at the server's IP address. Install <b>Caddy</b> (a web server that gets free HTTPS certificates by itself) with a two-line file, so only the gateway is public:
+<pre>api.yourbibliogram.com {
+    reverse_proxy localhost:4000
+}</pre>
+Open only ports 80, 443 and 22 (SSH) in the server's firewall. Live chat works through this proxy.</div></div>
+<div class="step"><div class="n">7</div><div><b>Check it:</b> open <code>https://api.yourbibliogram.com/health</code> in any browser. You should see <code>{"status":"ok", …}</code>.</div></div>
+<div class="step"><div class="n">8</div><div><b>Email:</b> verify your domain in Resend (add its DNS records) so emails reach everyone.</div></div>
+
+
+
+<!-- ───── phase 3 ───── -->
+<div class="pg"></div>
+<div class="phase">PHASE 3</div>
+<h2>Prepare the app for the stores <span class="time">a few days</span></h2>
+
+<h3>1. Give the app its identity</h3>
+<p>Open <code>apps/reader/app.json</code>. It already has the name, icon and the link scheme <code>bibliogram</code>, but <b>no app ID yet</b>. Add these two lines inside the <code>"ios"</code> and <code>"android"</code> sections (choose your own ID; use lowercase, dots, no spaces; <b>it can never be changed after publishing</b>):</p>
+<pre>"ios": {
+  "supportsTablet": true,
+  "bundleIdentifier": "com.yourname.bibliogram"
+},
+"android": {
+  "package": "com.yourname.bibliogram",
+  ...
+}</pre>
+<p>Also check <code>"name": "Bibliogram"</code> and <code>"version": "1.0.0"</code> (increase the version for each release).</p>
+
+<h3>2. Final artwork</h3>
+<p>Replace the pictures in <code>apps/reader/assets</code> (<code>icon.png</code> and the three Android icon pictures) with your final artwork. A square PNG of 1024 × 1024 pixels is the standard size. Keep the important part of the picture away from the edges (Android crops icons into circles and rounded squares).</p>
+
+<h3>3. What the stores require (three things Bibliogram does not have yet)</h3>
+<table>
+  <tr><th style="width:27%">Requirement</th><th style="width:30%">Why</th><th>What it means for Bibliogram</th></tr>
+  <tr><td><b>Delete my account</b></td><td>Both Apple and Google require it for any app where people can create an account</td><td>A button in Account &amp; security that asks for confirmation, then removes the account, sessions, posts, likes, messages and reading data. <b>Needs to be built.</b></td></tr>
+  <tr><td><b>Report and block</b></td><td>Apps with posts and chat must let people report bad content and block users (Apple is strict about this)</td><td>"Report" on posts, comments and messages; "Block" on a profile (hides their posts and stops messages). A way for you to see reports. <b>Needs to be built.</b></td></tr>
+  <tr><td><b>Privacy policy</b></td><td>Required for the store listing</td><td>A public web page. It must say what you collect: email, username, password (stored hashed), posts, messages, likes and reading activity, profile photo. It must also say that summaries are produced with a cloud service (Groq) and translations with Google Translate, and how people can ask for deletion.</td></tr>
+</table>
+<p>I can build the first two for you when you are ready. For the privacy policy you can write the page yourself or use a free generator, then host it on any web page (even a simple GitHub Pages page).</p>
+
+<h3>4. Accounts to create</h3>
+<table>
+  <tr><th style="width:30%">Account</th><th>Cost and notes</th></tr>
+  <tr><td><b>Expo account</b> (expo.dev)</td><td>Free. Needed for EAS builds.</td></tr>
+  <tr><td><b>Google Play Console</b></td><td>About $25, once. Identity verification can take days. Google may require new personal accounts to run a <b>closed test with a number of testers for about two weeks</b> before public release: check Google's current rules.</td></tr>
+  <tr><td><b>Apple Developer Program</b></td><td>About $99 per year. Enrolment can take a day or more. Needed for any iPhone release and for TestFlight.</td></tr>
+</table>
+<div class="box good"><b>Beginner shortcut.</b> You can skip the stores at first: build an Android APK (Phase 4) and send it to friends. That needs only the free Expo account and the backend from Phase 2. Do the store work when the app is ready for the public.</div>
+
+<!-- ───── phase 4 ───── -->
+<div class="pg"></div>
+<div class="phase">PHASE 4</div>
+<h2>Build and publish with EAS <span class="time">an afternoon, then store review</span></h2>
+<p>EAS builds the real app files in Expo's cloud, so you do not need Android Studio, Xcode or a Mac. Run every command inside <code>apps/reader</code>:
+<pre>cd D:\bibliogram\apps\reader</pre></p>
+
+<div class="step"><div class="n">1</div><div><b>Log in to your Expo account:</b>
+<pre>npx eas-cli login</pre>
+Enter your Expo email and password (create the account at expo.dev first).</div></div>
+<div class="step"><div class="n">2</div><div><b>Set up EAS for this project:</b>
+<pre>npx eas-cli build:configure</pre>
+Answer the questions (choose "All" platforms). It creates a file called <code>eas.json</code>.</div></div>
+<div class="step"><div class="n">3</div><div><b>Tell the builds where your live gateway is.</b> Open <code>eas.json</code> and make sure the build profiles look like this (use your real <code>https</code> address from Phase 2):
+<pre>{
+  "cli": { "version": "&gt;= 16.0.0" },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.yourbibliogram.com" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.yourbibliogram.com" }
+    }
+  }
+}</pre>
+The <code>preview</code> profile makes an APK you can install directly. The <code>production</code> profile makes the store versions.</div></div>
+<div class="step"><div class="n">4</div><div><b>Build the installable Android file (APK):</b>
+<pre>npx eas-cli build --platform android --profile preview</pre>
+The first time, EAS asks whether to create an Android signing key: answer <b>yes</b> and let Expo keep it. The build runs in the cloud and takes roughly 10–30 minutes (free builds may queue). When it finishes you get a link and a QR code.</div></div>
+<div class="step"><div class="n">5</div><div><b>Install it on a phone.</b> Open the link on the Android phone, download the file and install it (Android asks you to allow "install unknown apps" for your browser once). Send the same link to friends for your demo.</div></div>
+<div class="step"><div class="n">6</div><div><b>For the stores,</b> after Phase 3 is done, build the store versions:
+<pre>npx eas-cli build --platform all --profile production</pre>
+For iPhone, EAS asks you to log in with your Apple ID and creates the certificates for you.</div></div>
+<div class="step"><div class="n">7</div><div><b>Create the app listings.</b> In Google Play Console and App Store Connect create a new app, with the name, description, screenshots (the app's own screens), icon, age rating, the privacy policy address, and a test account the reviewers can use. Answer the questionnaires about data collection honestly.</div></div>
+<div class="step"><div class="n">8</div><div><b>Upload the builds:</b>
+<pre>npx eas-cli submit</pre>
+EAS guides you through each store's keys on the first run. Start with the testing tracks: <b>TestFlight</b> (iPhone) and the <b>internal / closed testing track</b> (Android). Try the app on real devices there before pressing "release to everyone".</div></div>
+<div class="step"><div class="n">9</div><div><b>Wait for review.</b> Apple and Google check the app: usually from one day to about a week. The first submission is often rejected over small details (missing delete-account, missing report/block, an unclear privacy policy, a login the reviewer cannot use). Read the message, fix it and resubmit: this is normal.</div></div>
+
+<!-- ───── phase 5 ───── -->
+<div class="phase" style="margin-top:12pt">PHASE 5</div>
+<h2>After release</h2>
+<table>
+  <tr><th style="width:34%">Kind of change</th><th>How to ship it</th></tr>
+  <tr><td><b>Small:</b> text, colours, fixing a screen, anything written only in the app's JavaScript</td><td>Set up once with <code>npx eas-cli update:configure</code>, then send each fix with <code>npx eas-cli update</code>. Installed apps pick it up the next time they open, without a store review.</td></tr>
+  <tr><td><b>Big:</b> a new permission, a new native package, a new app ID or icon</td><td>Build and submit again (steps 6–9), with a higher version number.</td></tr>
+  <tr><td><b>Backend changes</b> (gateway, summaries, books)</td><td>Update the server; no new app release is needed unless the app must change too.</td></tr>
+</table>
+
+<h2 style="margin-top:14pt">Suggested order for you</h2>
+<div class="step"><div class="n">1</div><div><b>This week: Phase 1.</b> Get the app onto your own phone with Expo Go, and note anything that looks or behaves wrongly on a phone.</div></div>
+<div class="step"><div class="n">2</div><div><b>Next: Phase 2.</b> Get the backend online with an <code>https://</code> address.</div></div>
+<div class="step"><div class="n">3</div><div><b>Then: an Android APK for your demo</b> (Phase 4, steps 1–5, the <code>preview</code> profile), using the public backend.</div></div>
+<div class="step"><div class="n">4</div><div><b>When you want the public release:</b> add delete-account and report/block, write the privacy policy, create the store accounts, then Phase 3 and Phase 4 (steps 6–9).</div></div>
+
+<h3>Checklist before the first store submission</h3>
+<table>
+  <tr><td style="width:6%">☐</td><td>Backend live on HTTPS; <code>NODE_ENV=production</code>; new <code>BETTER_AUTH_SECRET</code></td></tr>
+  <tr><td>☐</td><td>Resend domain verified; <code>REQUIRE_EMAIL_VERIFICATION=true</code>; sign-up and password reset tested with a real email</td></tr>
+  <tr><td>☐</td><td>App ID added to <code>app.json</code>; final icon and name</td></tr>
+  <tr><td>☐</td><td>Delete-account feature built and tested</td></tr>
+  <tr><td>☐</td><td>Report and block features built and tested</td></tr>
+  <tr><td>☐</td><td>Privacy policy page published; its address ready for the store forms</td></tr>
+  <tr><td>☐</td><td>Tested on a real Android phone and a real iPhone (every screen in the Phase 1 table)</td></tr>
+  <tr><td>☐</td><td>A test account and instructions ready for the store reviewers</td></tr>
+  <tr><td>☐</td><td>Database backups scheduled; all keys stored safely and never shared</td></tr>
+</table>
+
+<h3>Where to learn more</h3>
+<ul>
+  <li>docs.expo.dev: "Expo Go", "EAS Build", "EAS Submit", "EAS Update"</li>
+  <li>support.google.com/googleplay/android-developer and developer.apple.com/app-store/review/guidelines</li>
+  <li>The Bibliogram App Context Guide (this folder): section 24, "Going live", and the settings reference in section 21</li>
+</ul>
+<div class="box"><b>Ask for help any time.</b> Attach the context guide and this PDF to any AI assistant and say which step you are on and what you see. For the three missing store features (delete account, report/block, app ID), the app code is ready to extend: they are normal additions to the gateway routes and the Account and Community screens.</div>
+</body></html>

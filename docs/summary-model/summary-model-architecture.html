@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bibliogram Summary Model</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#141414; --muted:#5f5f5f; --line:#dedcd6; --paper:#ffffff; --soft:#f6f4ef;
+          --amber:#b45309; --amber-bg:#fff4e2; --indigo:#4338ca; --indigo-bg:#eef0ff; --green:#15803d; --green-bg:#e9f7ee;
+          --gray:#6b7280; --gray-bg:#f3f4f6; --rose:#be185d; --rose-bg:#fdebf3; --teal:#0f766e; --teal-bg:#e6f6f3; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, Arial, sans-serif; font-size:9.6pt; line-height:1.55; }
+  h1, h2, h3 { font-family:"Playfair Display", Georgia, serif; line-height:1.2; margin:0; }
+  h2 { font-size:17pt; margin:0 0 6pt; padding-top:2pt; }
+  h3 { font-size:11.5pt; margin:12pt 0 4pt; }
+  p { margin:0 0 7pt; }
+  .num { color:var(--amber); font-family:Poppins; font-weight:700; font-size:10pt; letter-spacing:1px; display:block; margin-bottom:2pt; }
+  section { break-inside:auto; }
+  .page { break-before:page; }
+  .flow { margin-top:16pt; }
+  h2, h3 { break-after:avoid; break-inside:avoid; }
+  .flow h2 { border-top:1.5px solid #141414; padding-top:10pt; }
+  .lead { font-size:10.5pt; color:#333; }
+  .muted { color:var(--muted); }
+  code, .mono { font-family:"JetBrains Mono", Consolas, monospace; font-size:8.4pt; background:var(--soft); padding:0 3px; border-radius:3px; }
+  pre { font-family:"JetBrains Mono", Consolas, monospace; font-size:8.2pt; background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:9pt 11pt; white-space:pre-wrap; margin:6pt 0 9pt; line-height:1.45; break-inside:avoid; }
+  table { width:100%; border-collapse:collapse; margin:5pt 0 10pt; font-size:8.9pt; break-inside:auto; }
+  th { text-align:left; font-weight:600; background:var(--soft); border-bottom:1.5px solid #c9c6bd; padding:5pt 7pt; }
+  td { border-bottom:1px solid var(--line); padding:5pt 7pt; vertical-align:top; }
+  tr { break-inside:avoid; }
+  ul, ol { margin:2pt 0 8pt 16pt; padding:0; }
+  li { margin:0 0 3pt; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:9pt 12pt; margin:6pt 0 10pt; break-inside:avoid; }
+  .card.amber { background:var(--amber-bg); border-color:#f0cf98; }
+  .card.green { background:var(--green-bg); border-color:#b7e1c4; }
+  .card.indigo { background:var(--indigo-bg); border-color:#c9cdfb; }
+  .card.gray { background:var(--gray-bg); }
+  .card.rose { background:var(--rose-bg); border-color:#f3bfd6; }
+  .card h4 { margin:0 0 3pt; font-size:9.8pt; font-family:Poppins; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:9pt; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8pt; }
+  .pill { display:inline-block; font-size:7.8pt; font-weight:600; padding:1pt 7pt; border-radius:999px; background:var(--soft); border:1px solid var(--line); margin-right:3pt; }
+  .ok { color:var(--green); font-weight:600; } .warn { color:var(--amber); font-weight:600; }
+  figure { margin:6pt 0 10pt; break-inside:avoid; }
+  figcaption { font-size:8pt; color:var(--muted); margin-top:3pt; text-align:center; }
+  /* cover */
+  .cover { height:262mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover .brand { font-family:"Playfair Display"; font-size:13pt; letter-spacing:4px; }
+  .cover h1 { font-size:38pt; margin-top:40mm; }
+  .cover .sub { font-size:13pt; color:#444; margin-top:8pt; max-width:150mm; }
+  .cover .tag { font-family:"Playfair Display"; font-style:italic; color:#555; font-size:11pt; }
+  .cover .meta td { border:none; padding:2pt 10pt 2pt 0; font-size:9.5pt; }
+  .toc { columns:2; column-gap:14mm; font-size:9.6pt; }
+  .toc div { break-inside:avoid; padding:2pt 0; border-bottom:1px dotted #ccc; }
+  .formula { font-family:"JetBrains Mono", Consolas, monospace; font-size:8.6pt; background:#fffdf7; border:1px dashed #e5c98f; border-radius:6px; padding:6pt 9pt; margin:5pt 0 8pt; }
+</style>
+</head>
+<body>
+
+<!-- ───────────── COVER ───────────── -->
+<div class="cover">
+  <div>
+    <div class="brand">BIBLIOGRAM</div>
+    <h1>Summary Model<br>Architecture</h1>
+    <div class="sub">How Bibliogram turns a whole book into gists, chapter and page summaries, and back-cover blurbs: every stage, rule, check, setting and file, in one place.</div>
+  </div>
+  <div>
+    <table class="meta">
+      <tr><td class="muted">Document</td><td>Context reference for the summary service (<code>services/summary</code>)</td></tr>
+      <tr><td class="muted">State described</td><td>5 November 2026</td></tr>
+      <tr><td class="muted">Audience</td><td>Developers, reviewers, and AI assistants working on the project</td></tr>
+      <tr><td class="muted">Live path</td><td>booksum (extractive) → Groq <code>openai/gpt-oss-120b</code> polishing</td></tr>
+      <tr><td class="muted">Offline path</td><td>Qwen3-4B-Instruct-2507 (4-bit, local GPU) → Groq</td></tr>
+    </table>
+    <p class="tag" style="margin-top:14pt">Born into one world. Free to live in many.</p>
+  </div>
+</div>
+
+<!-- ───────────── CONTENTS + SUMMARY ───────────── -->
+<section class="page">
+  <h2>Contents</h2>
+  <div class="toc">
+    <div>1 · The system in one page</div>
+    <div>2 · The big picture (diagram)</div>
+    <div>3 · Summary types and spoiler control</div>
+    <div>4 · Stage 1: booksum, the quick summary</div>
+    <div>5 · Stage 2: Groq polishing</div>
+    <div>6 · Blurbs: how they are written</div>
+    <div>7 · Story outlines from Gutenberg</div>
+    <div>8 · Stage 3: detailed summaries with Qwen</div>
+    <div>9 · Jobs, API and caching</div>
+    <div>10 · What is stored (MongoDB)</div>
+    <div>11 · What the reader sees in the app</div>
+    <div>12 · Safeguards against invented content</div>
+    <div>13 · Configuration (.env)</div>
+    <div>14 · Files and where things live</div>
+    <div>15 · Current status and known limits</div>
+    <div>A · Appendix: the blurb prompt (verbatim)</div>
+    <div>B · Appendix: the polishing prompt (verbatim)</div>
+  </div>
+
+  <h2 style="margin-top:16pt"><span class="num">01</span>The system in one page</h2>
+  <p class="lead">A reader asks for a summary. The summary service first <b>picks the most important real sentences from the book</b> (no invention possible), then has <b>Groq rewrite them into clear prose</b> under strict rules, and <b>rejects any rewrite that adds something</b> the source does not contain. The result is saved, so every later reader gets it instantly.</p>
+  <div class="grid3">
+    <div class="card amber"><h4>1 · Extract (booksum)</h4>Local Python library. Reads the book's chapters, scores every sentence (genre, characters, events, novelty, main idea), selects a balanced set under a spoiler boundary. ~10 seconds. No AI model.</div>
+    <div class="card indigo"><h4>2 · Polish (Groq)</h4>Cloud model <code>openai/gpt-oss-120b</code>. Turns the extract into readable prose. Checked: no new names, same headings, sensible length. Max 50 a day.</div>
+    <div class="card green"><h4>3 · Save + serve</h4>Stored in MongoDB <code>bibliogram_summaries</code>. The app shows only the polished text; the raw extract appears only if polishing has not succeeded yet.</div>
+  </div>
+  <div class="grid2">
+    <div class="card gray"><h4>Blurbs are special</h4>Groq <i>writes</i> them (not copy-edits) from the book's <b>story outline</b> (Gutenberg) + notes from the text, using the project's <b>blurb prompt word for word</b>. 100–150 words, no spoilers, no invented names.</div>
+    <div class="card gray"><h4>Optional detailed pass (offline)</h4><code>prewrite.py</code> uses <b>Qwen3-4B</b> on the laptop GPU (~1 h/book) to write a whole-book gist whose every sentence is fact-checked against the book; it then replaces the quick one. Run by hand.</div>
+  </div>
+
+  <h3>Key facts</h3>
+  <table>
+    <tr><th style="width:34%">Item</th><th>Value</th></tr>
+    <tr><td>Service</td><td>FastAPI, port <b>8001</b>, reached only through the gateway (port 4000)</td></tr>
+    <tr><td>Summary types</td><td><code>gist</code> · <code>chapter</code> · <code>page</code> · <code>blurb</code>, each optionally "spoiler-free up to chapter N"</td></tr>
+    <tr><td>Live model</td><td><code>SUMMARY_MODEL=none</code>: extractive booksum + Groq polishing</td></tr>
+    <tr><td>Cloud model</td><td>Groq <code>openai/gpt-oss-120b</code>, temperature 0.2, OpenAI-compatible API</td></tr>
+    <tr><td>Local model (offline)</td><td>Qwen/Qwen3-4B-Instruct-2507, 4-bit (bitsandbytes), RTX 2050 4.3 GB. Weights in <code>D:/hf-cache</code></td></tr>
+    <tr><td>Daily polish limit</td><td><b>50</b> per UTC day (<code>DAILY_LIMIT</code>); failed rewrites retried after 1 day</td></tr>
+    <tr><td>Books</td><td>156 Project Gutenberg books, chapters in MongoDB <code>bibliogram_books.book_chapters</code></td></tr>
+    <tr><td>Tests</td><td>81 automated tests (<code>services/summary/tests</code>), no network needed</td></tr>
+  </table>
+</section>
+
+<!-- ───────────── BIG PICTURE ───────────── -->
+<section class="flow">
+  <h2><span class="num">02</span>The big picture</h2>
+  <p>The diagram follows one request from the app to the saved result. Solid arrows run on every first request; the dashed lane at the bottom is the optional offline detailed pass.</p>
+  <figure>
+  <svg viewBox="0 0 760 640" width="84%" style="display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Arial" font-size="11">
+    <defs>
+      <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker>
+      <marker id="am" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+      <marker id="ai" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4338ca"/></marker>
+      <marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    </defs>
+    <!-- app + gateway -->
+    <rect x="20" y="20" width="200" height="70" rx="12" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+    <text x="120" y="47" text-anchor="middle" font-weight="700" font-size="13">Reader app</text>
+    <text x="120" y="66" text-anchor="middle" fill="#555">Summary screen · type · up to ch.</text>
+    <rect x="280" y="20" width="200" height="70" rx="12" fill="#eef0ff" stroke="#4338ca" stroke-width="1.6"/>
+    <text x="380" y="47" text-anchor="middle" font-weight="700" font-size="13" fill="#4338ca">API Gateway :4000</text>
+    <text x="380" y="66" text-anchor="middle" fill="#555">/books/:id/summaries(/jobs)</text>
+    <path d="M220,55 H276" stroke="#141414" stroke-width="2" marker-end="url(#a)"/>
+    <!-- summary service -->
+    <rect x="20" y="130" width="720" height="350" rx="16" fill="#fffaf2" stroke="#b45309" stroke-width="1.8"/>
+    <text x="40" y="155" font-weight="700" font-size="13" fill="#b45309">SUMMARY SERVICE · FastAPI :8001 · services/summary/app</text>
+    <path d="M380,90 V126" stroke="#141414" stroke-width="2" marker-end="url(#a)"/>
+    <!-- cache check -->
+    <rect x="40" y="172" width="210" height="64" rx="10" fill="#fff" stroke="#b45309"/>
+    <text x="145" y="196" text-anchor="middle" font-weight="600">1 · Saved already?</text>
+    <text x="145" y="214" text-anchor="middle" fill="#555">book + type + upTo</text>
+    <text x="145" y="228" text-anchor="middle" fill="#15803d" font-weight="600">yes → return instantly</text>
+    <!-- booksum -->
+    <rect x="290" y="172" width="430" height="150" rx="10" fill="#fff" stroke="#b45309"/>
+    <text x="305" y="194" font-weight="700">2 · booksum pipeline (extractive, ~10 s, no AI model)</text>
+    <g font-size="10.2" fill="#333">
+      <text x="305" y="216">ingest chapters → 400-word chunks → hashing embeddings</text>
+      <text x="305" y="234">genre detection (keywords + chapter votes)</text>
+      <text x="305" y="252">Book Memory: characters, events, conflicts (chapter-stamped)</text>
+      <text x="305" y="270">salience score per sentence → density budget → MMR + coverage</text>
+      <text x="305" y="288">spoiler boundary: future chapters are never even loaded</text>
+      <text x="305" y="306">output: Markdown sections of real book sentences</text>
+    </g>
+    <path d="M250,204 H286" stroke="#b45309" stroke-width="2" marker-end="url(#am)"/>
+    <text x="268" y="196" text-anchor="middle" font-size="9" fill="#b45309">no</text>
+    <!-- groq -->
+    <rect x="290" y="342" width="430" height="120" rx="10" fill="#eef0ff" stroke="#4338ca" stroke-dasharray="6 4"/>
+    <text x="305" y="364" font-weight="700" fill="#4338ca">3 · Groq polishing (cloud, seconds)</text>
+    <g font-size="10.2" fill="#333">
+      <text x="305" y="384">gist / chapter / page → copy-edited into clear prose</text>
+      <text x="305" y="402">blurb → written from story outline + notes (blurb_prompt.txt)</text>
+      <text x="305" y="420">checks: no new names · same headings · sensible length</text>
+      <text x="305" y="438">fail / limit reached → keep extract, retry after 1 day</text>
+    </g>
+    <path d="M505,322 V338" stroke="#4338ca" stroke-width="2" marker-end="url(#ai)"/>
+    <!-- outline -->
+    <rect x="40" y="342" width="210" height="120" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+    <text x="145" y="366" text-anchor="middle" font-weight="600">Story outline</text>
+    <text x="145" y="386" text-anchor="middle" fill="#555" font-size="10">books.storyOutline</text>
+    <text x="145" y="404" text-anchor="middle" fill="#555" font-size="10">fetched from Gutenberg</text>
+    <text x="145" y="420" text-anchor="middle" fill="#555" font-size="10">on first blurb, then cached</text>
+    <text x="145" y="438" text-anchor="middle" fill="#555" font-size="10">praise + ending removed</text>
+    <path d="M250,402 H286" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <!-- mongo -->
+    <rect x="20" y="510" width="340" height="110" rx="14" fill="#e9f7ee" stroke="#15803d" stroke-width="1.6"/>
+    <text x="40" y="534" font-weight="700" fill="#15803d">MongoDB</text>
+    <text x="40" y="556" font-size="10.2">bibliogram_books: books, book_chapters (read)</text>
+    <text x="40" y="574" font-size="10.2">bibliogram_summaries.summaries (write)</text>
+    <text x="40" y="592" font-size="10.2">summary · refined_summary · detailed</text>
+    <path d="M505,462 V490 H190 V506" stroke="#15803d" stroke-width="2" fill="none" marker-end="url(#ag)"/>
+    <text x="350" y="484" font-size="9.5" fill="#15803d">save (one per book + type + upTo)</text>
+    <!-- offline -->
+    <rect x="390" y="510" width="350" height="110" rx="14" fill="#fff" stroke="#b45309" stroke-dasharray="7 5" stroke-width="1.6"/>
+    <text x="410" y="534" font-weight="700" fill="#b45309">Offline · prewrite.py (by hand)</text>
+    <text x="410" y="556" font-size="10.2">Qwen3-4B 4-bit on laptop GPU, ~1 h / book</text>
+    <text x="410" y="574" font-size="10.2">every written sentence fact-checked</text>
+    <text x="410" y="592" font-size="10.2">replaces quick gist · Groq writes the blurb</text>
+    <path d="M390,565 H364" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#am)"/>
+  </svg>
+  <figcaption>Figure 1 · One summary request, end to end. Arrows: solid = every first request, dashed = optional or occasional.</figcaption>
+  </figure>
+  <div class="card amber"><b>Design principle.</b> The parts that read the book are deterministic and grounded (booksum, or Qwen with sentence-level verification). The cloud model only ever sees the extracted summary (and, for blurbs, the catalog outline), never the full book, and anything it adds that is not in its input is detected and rejected.</div>
+</section>
+
+<!-- ───────────── TYPES ───────────── -->
+<section class="flow">
+  <h2><span class="num">03</span>Summary types and spoiler control</h2>
+  <table>
+    <tr><th style="width:15%">Type</th><th style="width:30%">What it is</th><th>How it is built</th></tr>
+    <tr><td><b>gist</b></td><td>The whole book in a few sections</td><td>Genre-specific headings, e.g. fiction: <i>Overview, Plot, Main characters, What the story is about</i>; history: <i>What happened, Key people, Why it matters</i>; science: <i>Main claims, Key concepts, Findings and limits</i>; nonfiction: <i>Core argument, Key ideas, Takeaways</i>.</td></tr>
+    <tr><td><b>chapter</b></td><td>One summary per chapter</td><td>Chapters from the book's own table of contents (or headings). Each chapter's sentences are selected separately under its own heading.</td></tr>
+    <tr><td><b>page</b></td><td>Passage by passage</td><td>Gutenberg texts have no printed pages, so ~400-word internal pages are summarised in pairs: "Part N, pages a–b".</td></tr>
+    <tr><td><b>blurb</b></td><td>Back-cover description, 100–150 words</td><td>Stories are read only up to <b>~40% of the chapters</b>, so the ending cannot leak. Groq writes it from the story outline + notes (section 6).</td></tr>
+  </table>
+
+  <h3>"Spoiler-free up to chapter N"</h3>
+  <p>Any type can be requested with <code>upTo = N</code>. This is enforced at the data level, not by asking a model nicely:</p>
+  <ul>
+    <li>The boundary is compiled into the database queries. The summariser receives a <b>bounded book view</b> that cannot address chapters after N: future text is never loaded, embedded, scored, retrieved or verified against.</li>
+    <li><b>Book Memory</b> stamps every fact (character, relationship, event, death, revelation) with the chapter where it becomes knowable, so the bounded view is exactly "what a reader at chapter N can know".</li>
+    <li>Each <code>(book, type, upTo)</code> combination is saved as its own summary, so a reader at chapter 5 and a reader at chapter 12 get different, both spoiler-safe, results.</li>
+  </ul>
+  <div class="card gray">Contrast: "prompt-only" spoiler control puts the whole book in front of a model and asks it not to reveal the ending. booksum never shows it the ending in the first place.</div>
+
+  <h3>Genres</h3>
+  <p>The genre decides <i>which sentences matter</i> and <i>which headings</i> a gist gets. Detection (<code>genre_classifier.py</code>): weighted keywords (3 = unique to the genre, 2 = specific, 1 = common), normalised per 10,000 words and per list size, plus <b>chapter voting</b> (each chapter ≥ 300 words votes for its top genre) and a small title bonus:</p>
+  <div class="formula">final = 0.65 × share of whole-book score + 0.35 × share of chapter votes + title bonus<br>secondary genre = runner-up if it reaches 60 % of the winner</div>
+  <p>The catalog genre (e.g. Horror for Dracula) is passed as a hint, so catalog shelves win over guesses. 14 genres + fallbacks: mystery/thriller, psychological thriller, romance, adventure, horror, Hindu epic, Christian/Western religion, Islamic/Mughal history, biography, military/warfare, historical/colonial, science/academic, philosophy, self-help; fallbacks fiction / nonfiction / general.</p>
+</section>
+
+<!-- ───────────── STAGE 1 ───────────── -->
+<section class="flow">
+  <h2><span class="num">04</span>Stage 1 · booksum, the quick summary</h2>
+  <p class="lead">booksum (<code>services/summary/booksum</code>, ~7,000 lines) is a spoiler-controlled, genre-aware, memory-augmented summariser. On the live service it runs with <b>no language model</b>: the output paragraphs are made of real sentences from the book.</p>
+
+  <h3>Pipeline</h3>
+  <ol>
+    <li><b>Load</b> (<code>app/books_source.py</code>): chapters come from <code>bibliogram_books.book_chapters</code>, already cleaned by the import scripts (Gutenberg boilerplate, illustrations, footnotes, contents lists removed; chapters from the book's own table of contents).</li>
+    <li><b>Ingest</b> (<code>pipeline.py</code>): text → chapters → ~400-word chunks ("pages"), 2 pages per section. Chunks are embedded with a <b>hashing embedder</b> (fast, no download, no GPU) and stored in an in-memory SQLite index for this job.</li>
+    <li><b>Extraction</b> (<code>extraction.py</code>): cheap, model-free scores for each sentence's narrative function (event, turning point, conflict, revelation, dialogue…), entities and relation cues.</li>
+    <li><b>Book Memory + character graph</b> (<code>book_memory.py</code>, <code>character_graph.py</code>): characters, attributes, relationships, events, locations, conflicts, deaths, all chapter-stamped.</li>
+    <li><b>Narrative density</b> (<code>narrative_density.py</code>): how much happens in each chapter decides its sentence budget.</li>
+    <li><b>Salience + selection</b> (<code>summarizer.py</code>): every sentence is scored, then a pyramid selection with MMR (relevance vs. redundancy) picks the evidence, and a coverage pass fills gaps.</li>
+    <li><b>Consistency check</b> (<code>consistency_checker.py</code>): drops claims about unknown or future entities, duplicates, dead characters acting without a flashback cue, and contradicted relationships; re-inserts very important missing events.</li>
+    <li><b>Write</b> (<code>writer.py</code>): with no model this is the <i>ExtractiveGenerator</i>: selected sentences grouped into ordered paragraphs under the type's headings.</li>
+  </ol>
+
+  <h3>The salience score</h3>
+  <div class="formula">S(s) = a·E(s) + b·w<sub>c</sub>·C(s) + c·w<sub>n</sub>·N(s) + d·R(s) + e·tanh( Σ<sub>f</sub> g<sub>f</sub>(genre)·u<sub>f</sub>(intent)·φ<sub>f</sub>(s) ) + f·M(s)</div>
+  <table>
+    <tr><th style="width:12%">Term</th><th>Meaning</th></tr>
+    <tr><td>E</td><td>Event importance (something happens)</td></tr>
+    <tr><td>C</td><td>Character relevance: centrality of the people in the sentence (Book Memory)</td></tr>
+    <tr><td>N</td><td>Novelty: first appearance of an entity</td></tr>
+    <tr><td>R</td><td>Narrative role: opening and closing sentences of a passage</td></tr>
+    <tr><td>φ<sub>f</sub></td><td>Narrative-function scores, weighted by genre (g) and reader intent (u): genre changes <i>which</i> sentences are chosen, not just the wording</td></tr>
+    <tr><td>M</td><td>Main idea: similarity of the sentence to the centre of its passage</td></tr>
+  </table>
+  <p><b>Coverage:</b> after selection, <code>ensure_coverage()</code> checks the five summary questions (<i>who · what · why · how · so-what</i>) and pulls in the best sentence for any question the passage can answer but the selection does not.</p>
+
+  <h3>Narrative density (sentence budget)</h3>
+  <div class="formula">D = Σ w<sub>j</sub> · x<sub>j</sub> / (x<sub>j</sub> + k<sub>j</sub>) over event rate (0.22), turning points (0.18), conflict (0.12), new entities (0.14), semantic change (0.14), relationship change (0.08), genre mass (0.12)</div>
+  <p>The saturating transform uses fixed constants, so a chapter's density never depends on later chapters (spoiler-safe). Budget: <code>base_ratio 0.30</code> of sentences, scaled by density, at least 3 and at most 40 per chapter.</p>
+
+  <h3>Main configuration (<code>booksum/config.py</code>)</h3>
+  <table>
+    <tr><th>Setting</th><th>Value</th><th>Setting</th><th>Value</th></tr>
+    <tr><td>page_words</td><td>400</td><td>top_k_retrieval</td><td>4</td></tr>
+    <tr><td>pages_per_section</td><td>2</td><td>verify_threshold</td><td>0.60</td></tr>
+    <tr><td>base_ratio</td><td>0.30</td><td>mmr_lambda</td><td>0.5</td></tr>
+    <tr><td>min / max sentences per chapter</td><td>3 / 40</td><td>tier thresholds (density)</td><td>0.40 / 0.60</td></tr>
+    <tr><td>writer_max_input_words</td><td>2200</td><td>writer_support_threshold</td><td>0.35</td></tr>
+    <tr><td>writer_max_stages</td><td>3</td><td>writer_min_keep_ratio</td><td>0.5</td></tr>
+  </table>
+</section>
+
+<!-- ───────────── STAGE 2 ───────────── -->
+<section class="flow">
+  <h2><span class="num">05</span>Stage 2 · Groq polishing</h2>
+  <p class="lead">Extracted sentences are accurate but choppy (first-person narration, quotations, fragments). Groq rewrites them into clear third-person prose. Code: <code>refine_summaries.py</code> (rules and checks) and <code>app/refine.py</code> (service glue).</p>
+
+  <table>
+    <tr><th style="width:30%">Item</th><th>Value</th></tr>
+    <tr><td>Provider / model</td><td>Groq, <code>openai/gpt-oss-120b</code> (OpenAI-compatible API, <code>https://api.groq.com/openai/v1</code>). xAI is also supported via <code>LLM_PROVIDER</code>.</td></tr>
+    <tr><td>Temperature</td><td>0.2</td></tr>
+    <tr><td>Input</td><td>The summary body only. The "# Title" header is kept aside and re-attached; the book itself is never sent.</td></tr>
+    <tr><td>Long summaries</td><td>Split into chunks of whole sections, at most 12,000 characters each</td></tr>
+    <tr><td>Rate limits</td><td>Up to 4 retries, waiting when the provider says "too fast"; a reply cut off by length is an error</td></tr>
+    <tr><td>Daily limit</td><td><b>50</b> polished summaries per UTC day (<code>DAILY_LIMIT</code>), counted from <code>refined_at</code></td></tr>
+    <tr><td>Failure</td><td>Original kept; <code>refine_failed_at</code> + <code>refine_error</code> stored; not retried for 1 day</td></tr>
+    <tr><td>Workers</td><td>A separate pool of 2 threads, so polishing never waits behind a long summary</td></tr>
+  </table>
+
+  <h3>Rules given to the model</h3>
+  <p>A copy-editor system prompt (full text in Appendix B), plus one line per type, for example <i>"This is a whole-book gist. Keep the sections distinct and do not repeat one section in another."</i> In short: use only facts in the summary, never outside knowledge, third person, remove repetition and fragments, keep every "#" heading in order, no praise or preamble.</p>
+
+  <h3>Checks on every reply (the rewrite is rejected if any fails)</h3>
+  <table>
+    <tr><th style="width:26%">Check</th><th>How</th></tr>
+    <tr><td><b>No new names</b></td><td>Capitalised words used mid-sentence in the reply must appear in the input. Allowed: word forms of known words of 5+ letters ("Transylvanian" when the input has "Transylvania") and titles (Inspector, Professor, Captain, Count, Mrs…).</td></tr>
+    <tr><td><b>Same headings</b></td><td>All "#" heading lines identical and in the same order</td></tr>
+    <tr><td><b>Not gutted</b></td><td>Reply at least 10 % of the input's length (raw extracts shrink a lot when cleaned, so the bar is low on purpose)</td></tr>
+    <tr><td><b>Blurb length</b></td><td>Blurbs only: 80–175 words accepted (target 100–150)</td></tr>
+  </table>
+
+  <h3>When polishing happens</h3>
+  <ul>
+    <li><b>New summary:</b> right after booksum saves it (job step shown as "Polishing the summary…").</li>
+    <li><b>Saved but not yet polished</b> (e.g. the daily limit was reached yesterday): the next open starts a quick polish-only job.</li>
+    <li><b>Detailed summaries</b> from the Qwen pass are polished the same way after they are written.</li>
+    <li>Blurbs made by the detailed pass (<code>blurb_source</code> set) are never polished again.</li>
+  </ul>
+  <div class="card indigo"><b>Command-line tool.</b> <code>python refine_summaries.py</code> polishes saved summaries in bulk up to the daily limit; <code>--dry-run</code>, <code>--limit N</code>, <code>--force</code>, and <code>--text "…" --type gist</code> for a one-off test without touching MongoDB.</div>
+</section>
+
+<!-- ───────────── BLURBS ───────────── -->
+<section class="flow">
+  <h2><span class="num">06</span>Blurbs: how they are written</h2>
+  <p class="lead">A blurb is not a shortened summary: it must sell the book without spoiling it. Groq <b>writes</b> it (rather than copy-editing) from two inputs, under the project's blurb prompt, used <b>word for word</b> from <code>services/summary/blurb_prompt.txt</code> (Appendix A).</p>
+  <figure>
+  <svg viewBox="0 0 760 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Arial" font-size="11">
+    <defs><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker></defs>
+    <rect x="10" y="15" width="220" height="80" rx="10" fill="#f3f4f6" stroke="#6b7280"/>
+    <text x="120" y="40" text-anchor="middle" font-weight="700">Story outline</text>
+    <text x="120" y="60" text-anchor="middle" fill="#555" font-size="10">who the hero is, the premise</text>
+    <text x="120" y="76" text-anchor="middle" fill="#555" font-size="10">(Gutenberg, cleaned)</text>
+    <rect x="10" y="115" width="220" height="80" rx="10" fill="#fff4e2" stroke="#b45309"/>
+    <text x="120" y="140" text-anchor="middle" font-weight="700">Notes from the text</text>
+    <text x="120" y="160" text-anchor="middle" fill="#555" font-size="10">quick: first ~40% extract</text>
+    <text x="120" y="176" text-anchor="middle" fill="#555" font-size="10">detailed: the Qwen whole-book gist</text>
+    <path d="M230,55 H300 V95" stroke="#141414" stroke-width="1.6" fill="none"/>
+    <path d="M230,155 H300 V115" stroke="#141414" stroke-width="1.6" fill="none"/>
+    <path d="M300,105 H330" stroke="#141414" stroke-width="1.8" marker-end="url(#b)"/>
+    <rect x="335" y="60" width="200" height="90" rx="10" fill="#eef0ff" stroke="#4338ca"/>
+    <text x="435" y="88" text-anchor="middle" font-weight="700" fill="#4338ca">Groq writes</text>
+    <text x="435" y="108" text-anchor="middle" font-size="10">system = blurb_prompt.txt</text>
+    <text x="435" y="124" text-anchor="middle" font-size="10">(verbatim, read fresh)</text>
+    <path d="M535,105 H570" stroke="#141414" stroke-width="1.8" marker-end="url(#b)"/>
+    <rect x="575" y="45" width="175" height="120" rx="10" fill="#fff" stroke="#141414"/>
+    <text x="662" y="70" text-anchor="middle" font-weight="700">Checks</text>
+    <text x="590" y="92" font-size="10">· 80–175 words</text>
+    <text x="590" y="110" font-size="10">· no unknown names</text>
+    <text x="590" y="128" font-size="10">  (one retry naming them)</text>
+    <text x="590" y="146" font-size="10">· else keep previous</text>
+  </svg>
+  <figcaption>Figure 2 · Blurb inputs and checks.</figcaption>
+  </figure>
+
+  <h3>What Groq receives</h3>
+  <pre>What the whole book is about (catalog outline; it may tell how the story ends, which the blurb must not reveal):
+&lt;cleaned story outline&gt;
+
+Notes from the book's text:
+&lt;extracted notes or detailed gist, headings removed&gt;</pre>
+  <p>The labels are in the user message; the system prompt is the blurb prompt exactly as written. The prompt file is read fresh on every call, so editing it changes all future blurbs without a restart.</p>
+
+  <h3>Rules in the prompt (summary)</h3>
+  <ul>
+    <li>Understand the overall storyline; identify protagonist, central conflict, genre, main storyline.</li>
+    <li>Central premise over individual scenes; few names, places and minor events.</li>
+    <li>Never invent characters, events or motivations; never reveal twists or endings.</li>
+    <li>Keep the book's genre and atmosphere; natural, reader-friendly, no over-dramatisation.</li>
+    <li>100–150 words, publishing quality, end with a hook when appropriate. Output only the blurb.</li>
+  </ul>
+
+  <h3>Checks and fallbacks</h3>
+  <ul>
+    <li><b>Length:</b> 80–175 words accepted; otherwise rejected.</li>
+    <li><b>Names:</b> every capitalised name must appear in the outline or the notes. If not, Groq gets <b>one retry</b> with a note listing the names to leave out ("Leave out: London, Victorian."). Still wrong → rejected.</li>
+    <li><b>Rejected:</b> the previous version stays (the extract, or an older polished blurb).</li>
+  </ul>
+
+  <h3>Example: Dracula, before and after the outline was added</h3>
+  <div class="grid2">
+    <div class="card rose"><h4>Notes only (rated 4/10)</h4>"…a <b>nameless narrator</b> finds himself ensnared in the shadowed halls of a crumbling castle… uncovers a solemn dedication to the fallen <b>George Canon</b>…" (George Canon is a gravestone in Whitby, not a character)</div>
+    <div class="card green"><h4>Outline + notes</h4>"Through a patchwork of letters, diary entries, and newspaper clippings, solicitor <b>Jonathan Harker</b> records his chilling encounter with the enigmatic Count Dracula in the remote reaches of Transylvania. When the ancient vampire sails to England…"</div>
+  </div>
+</section>
+
+<!-- ───────────── OUTLINES ───────────── -->
+<section class="flow">
+  <h2><span class="num">07</span>Story outlines from Gutenberg</h2>
+  <p>Each Project Gutenberg book page carries a short outline of the story (Gutenberg marks these as automatically generated). It names the hero and the premise, which extracted notes from the first chapters often miss.</p>
+  <table>
+    <tr><th style="width:28%">Step</th><th>Detail (<code>app/gutenberg_outline.py</code>, <code>app/books_source.py</code>)</th></tr>
+    <tr><td>Where it comes from</td><td>The <code>summary-text-container</code> block of <code>https://www.gutenberg.org/ebooks/&lt;id&gt;</code>; the "Read more" widget and "(This is an automatically generated summary.)" are removed; at least 20 words</td></tr>
+    <tr><td>When it is fetched</td><td><b>Automatically</b> the first time a blurb needs it (15 s timeout), then stored as <code>books.storyOutline {text, source, fetchedAt}</code>. A page without one is stored as empty and asked again after 30 days. Network failure stores nothing (tried next time).</td></tr>
+    <tr><td>Bulk (optional)</td><td><code>data/scripts/07_fetch_story_outlines.py</code> fetches all at once; <code>add_books.py</code> does it for new books</td></tr>
+    <tr><td>Fallback</td><td>The Open Library description, if it is real prose (≥ 25 words with a sentence), not a list of subject headings</td></tr>
+    <tr><td>Coverage</td><td>151 of 155 books at the time of fetching (2 pages had none; 1 fetched later)</td></tr>
+  </table>
+
+  <h3>Cleaning before use (<code>story_only()</code>)</h3>
+  <ul>
+    <li><b>About-the-book sentences are dropped</b>: the opening '"Title" by Author is a … published in …' sentence and any sentence with words like published, seminal, classic, masterpiece, timeless, enduring, influential, pioneering, literary, literature, illustrations, generations, famous, adaptations, versions, Wikipedia. Otherwise they come back in the blurb as praise.</li>
+    <li><b>Endings are cut</b>: in each sentence everything from "before being…", "eventually", "finally", "ultimately", "in the end", "at last", "which ends", "ending with", "only to…" onwards is removed. Example: "…undergoing several adventures <s>before being rescued; some refuse rescue and remain on the island</s>."</li>
+  </ul>
+
+  <h2 style="margin-top:14pt"><span class="num">08</span>Stage 3 · Detailed summaries with Qwen (offline)</h2>
+  <p class="lead">Optional, run by hand on the laptop: <code>services/summary/prewrite.py</code>. It writes better whole-book gists with a local language model, then replaces the quick version for everyone.</p>
+  <table>
+    <tr><th style="width:28%">Item</th><th>Detail</th></tr>
+    <tr><td>Model</td><td><b>Qwen/Qwen3-4B-Instruct-2507</b> in 4-bit (bitsandbytes), chosen by <code>--model auto</code> for a 3.5–10 GB GPU. Weights ~13 GB in <code>D:/hf-cache</code>. (Qwen3-1.7B was tested, found inaccurate and deleted.)</td></tr>
+    <tr><td>Speed</td><td>~1 hour per gist on the RTX 2050 (4.3 GB). Chapter/page types are not pre-written (many hours per book).</td></tr>
+    <tr><td>How it writes</td><td>booksum selects evidence as usual; the <b>paragraph writer</b> prompts Qwen with the 10 golden rules + the genre's writing guide + the five-question checklist; long inputs are written in up to 3 stages of ≤ 2,200 words of notes and fused; greedy decoding (temperature 0).</td></tr>
+    <tr><td>Verification</td><td>Every written sentence is checked against the evidence: ≥ 35 % of its content words supported; every proper name in the evidence or the book; every number in the evidence; no hedge-to-fact changes (non-fiction); no evaluative words absent from the source. If fewer than 50 % of sentences survive, that section falls back to the extract.</td></tr>
+    <tr><td>Saving</td><td>Replaces the quick summary with <code>detailed: true, prewritten_at</code>; if the model wrote no section it could stand behind, the quick one is kept. Then Groq polishes it.</td></tr>
+    <tr><td>Blurbs</td><td>Not written by Qwen. Groq writes them from the <b>detailed gist + story outline</b> (writing the gist first if missing); stored with <code>blurb_source: "detailed gist"</code>.</td></tr>
+    <tr><td>Queue</td><td><code>--books</code> first, then quick gists/blurbs readers opened, oldest first; <code>--loop</code> re-checks every 10 minutes; Ctrl+C keeps finished ones.</td></tr>
+  </table>
+  <pre>cd services/summary
+.venv/Scripts/python prewrite.py --dry-run                 # what would be written
+.venv/Scripts/python prewrite.py --types gist,blurb        # everything waiting, oldest first
+.venv/Scripts/python prewrite.py --books gutenberg-345 --types gist,blurb</pre>
+</section>
+
+<!-- ───────────── JOBS + DB ───────────── -->
+<section class="flow">
+  <h2><span class="num">09</span>Jobs, API and caching</h2>
+  <table>
+    <tr><th style="width:40%">Summary service (port 8001)</th><th>Purpose</th></tr>
+    <tr><td><code>GET /health</code></td><td>status and queue length</td></tr>
+    <tr><td><code>GET /summaries/{book_id}?type=&amp;upTo=</code></td><td>saved summaries</td></tr>
+    <tr><td><code>POST /summaries/{book_id}/jobs</code></td><td>body <code>{type, upTo, model, force}</code>: returns the saved one at once (<code>cached: true</code>), or starts a job</td></tr>
+    <tr><td><code>GET /jobs/{job_id}</code></td><td>status: queued → running → (polishing) → done / failed, with the result</td></tr>
+  </table>
+  <p>The app never calls it directly: the gateway forwards <code>GET /books/:id/summaries</code>, <code>POST /books/:id/summaries/jobs</code> and <code>GET /summary-jobs/:jobId</code>. Jobs live in memory (lost on restart; saved summaries are not). Summaries run on <b>one worker</b> (one book at a time); polishing has its <b>own two workers</b>. The book must have its text downloaded (409 otherwise).</p>
+
+  <h2 style="margin-top:12pt"><span class="num">10</span>What is stored</h2>
+  <p>MongoDB <code>bibliogram_summaries.summaries</code>, one document per <b>(book_id, summary_type, spoiler_free_up_to)</b> (unique index).</p>
+  <table>
+    <tr><th style="width:30%">Field</th><th>Content</th></tr>
+    <tr><td>book_id, title, author, gutenberg_id, language, release_date, source, source_file</td><td>Which book</td></tr>
+    <tr><td>summary_type, spoiler_free_up_to</td><td>gist / chapter / page / blurb; null = whole book</td></tr>
+    <tr><td>genre, genre_confidence, genre_method, genre_secondary, family</td><td>Genre detection result</td></tr>
+    <tr><td>summary</td><td>The original (extract or Qwen) as Markdown: "# Title", "*Genre · type*", "## Heading", paragraphs</td></tr>
+    <tr><td>sections</td><td>Same content structured: heading, paragraphs, mode (extractive / llm / groq-from-gist)</td></tr>
+    <tr><td>refined_summary, refined_model, refined_at</td><td>The polished Markdown, the cloud model, when</td></tr>
+    <tr><td>refine_failed_at, refine_error</td><td>Last rejected/failed polish (retried after 1 day)</td></tr>
+    <tr><td>detailed, prewritten_at, blurb_source</td><td>Set by the offline Qwen pass</td></tr>
+    <tr><td>model, chapter_method, parts, stats, created_at</td><td>How it was made</td></tr>
+  </table>
+  <p>Inputs read: <code>bibliogram_books.books</code> (catalog, genres, <code>storyOutline</code>, <code>description</code>) and <code>bibliogram_books.book_chapters</code> (<code>{bookId, number, title, part, text, words}</code>).</p>
+
+  <h2 style="margin-top:12pt"><span class="num">11</span>What the reader sees</h2>
+  <ul>
+    <li>Summary screen tabs: <b>Gist · Blurb · Chapters · Pages</b>, optional "Spoiler-free up to chapter N" badge.</li>
+    <li>While working: "Writing the summary…", "Waiting for another summary to finish…", "Polishing the summary…".</li>
+    <li><b>Only the polished text is shown.</b> The raw extract appears only when polishing has not succeeded yet. Detailed ones carry a small "Detailed summary" label.</li>
+  </ul>
+</section>
+
+<!-- ───────────── SAFEGUARDS + CONFIG ───────────── -->
+<section class="flow">
+  <h2><span class="num">12</span>Safeguards against invented content</h2>
+  <table>
+    <tr><th style="width:28%">Risk</th><th>Safeguard</th><th style="width:16%">Where</th></tr>
+    <tr><td>Making things up</td><td>Quick summaries are built only from real sentences of the book</td><td>booksum</td></tr>
+    <tr><td>Spoilers</td><td>Data-level boundary: future chapters never loaded; blurbs read ≤ 40 %; outline endings cut</td><td>booksum, outline</td></tr>
+    <tr><td>Cloud model adds names/places</td><td>New-name check against its input; one retry for blurbs; otherwise rejected</td><td>refine_summaries</td></tr>
+    <tr><td>Cloud model restructures</td><td>Headings must be identical and in order</td><td>refine_summaries</td></tr>
+    <tr><td>Cloud model uses outside knowledge</td><td>Prompted never to; sees only the summary/outline, not the book; name check catches most leaks</td><td>prompts</td></tr>
+    <tr><td>Local model hallucinates</td><td>Sentence-level verification against evidence; section falls back to the extract</td><td>writer</td></tr>
+    <tr><td>Praise / marketing tone</td><td>Prompts forbid it; outline praise sentences removed; evaluative words absent from the source rejected (Qwen path)</td><td>prompts, writer</td></tr>
+    <tr><td>Contradictions across chapters</td><td>Consistency rules R1–R6 against Book Memory</td><td>consistency_checker</td></tr>
+    <tr><td>Cost / quota</td><td>50 polishes a day; failures not retried for a day</td><td>app/refine</td></tr>
+  </table>
+
+  <h2 style="margin-top:12pt"><span class="num">13</span>Configuration</h2>
+  <p><code>services/summary/.env</code> (never committed; names only here):</p>
+  <table>
+    <tr><th style="width:32%">Variable</th><th>Meaning</th></tr>
+    <tr><td>SUMMARY_MODEL</td><td><code>none</code> on the live service (extractive); <code>auto</code> = best local Qwen for the hardware; or a Hugging Face model id</td></tr>
+    <tr><td>LLM_PROVIDER, GROQ_API_KEY (or XAI_API_KEY, LLM_MODEL)</td><td>Cloud polishing; without a key, summaries are served unpolished</td></tr>
+    <tr><td>DAILY_LIMIT</td><td>Polished summaries per UTC day (<b>50</b>)</td></tr>
+    <tr><td>BOOKS_MONGO_URI, BOOKS_DB</td><td>Where books and chapters are read</td></tr>
+    <tr><td>MONGODB_URI, MONGODB_DATABASE, MONGO_COLLECTION</td><td>Where summaries are saved</td></tr>
+    <tr><td>HF_HOME</td><td>Where model weights are downloaded (<code>D:/hf-cache</code>)</td></tr>
+  </table>
+  <p>Auto model choice (<code>booksum/backends.py</code>): GPU ≥ 20 GB → Qwen3-8B; ≥ 10 GB → Qwen3-4B-Instruct-2507; 3.5–10 GB with bitsandbytes → Qwen3-4B 4-bit (this laptop); otherwise smaller Qwen3 models on CPU, or extractive if torch is missing.</p>
+</section>
+
+<!-- ───────────── FILES + STATUS ───────────── -->
+<section class="flow">
+  <h2><span class="num">14</span>Files and where things live</h2>
+  <table>
+    <tr><th style="width:38%">Path (services/summary/…)</th><th>Role</th></tr>
+    <tr><td>app/main.py</td><td>FastAPI service: endpoints, job queue, cache, polish jobs</td></tr>
+    <tr><td>app/refine.py</td><td>When to polish, daily limit, store result or failure; blurb-from-gist</td></tr>
+    <tr><td>app/books_source.py</td><td>Reads a book from MongoDB; <code>story_outline()</code>, <code>story_only()</code></td></tr>
+    <tr><td>app/gutenberg_outline.py</td><td>Fetches and stores Gutenberg outlines</td></tr>
+    <tr><td>app/settings.py</td><td>Loads .env, database and model settings</td></tr>
+    <tr><td>refine_summaries.py</td><td>Groq client, polishing prompt, blurb writer, all checks, CLI</td></tr>
+    <tr><td>blurb_prompt.txt</td><td>The blurb prompt (used verbatim)</td></tr>
+    <tr><td>run_txt.py / run_pdf.py</td><td>Per-type summarisers (gist, blurb, chapters, pages), model loading, Mongo document</td></tr>
+    <tr><td>prewrite.py</td><td>Offline Qwen detailed pass</td></tr>
+    <tr><td>booksum/</td><td>pipeline, summarizer, writer, evidence_verifier, book_memory, character_graph, consistency_checker, narrative_density, genre_classifier, profiles, retriever, spoiler_controller, extraction, parser, cleaner, gutenberg, backends, config, evaluation</td></tr>
+    <tr><td>tests/</td><td>test_core, test_gutenberg, test_refine, test_outline (81 tests)</td></tr>
+    <tr><td>research/, run_experiments.py</td><td>Evaluation and ablation experiments (ROUGE, coverage, spoiler rate…)</td></tr>
+  </table>
+
+  <h2 style="margin-top:12pt"><span class="num">15</span>Current status and known limits</h2>
+  <table>
+    <tr><th style="width:36%">Part</th><th>Status</th></tr>
+    <tr><td>Quick summaries + Groq, all types</td><td class="ok">Working for every book, automatic</td></tr>
+    <tr><td>Blurbs with the prompt + outline</td><td class="ok">Working, automatic (outlines fetched on demand)</td></tr>
+    <tr><td>Detailed (Qwen) summaries</td><td class="warn">Only Alice's Adventures in Wonderland done. The other five queued books failed with "GPU out of memory" after the first book; fix planned: one process per book, free GPU memory between steps, retry with smaller inputs.</td></tr>
+    <tr><td>Deployment</td><td>A server without a GPU runs the quick + Groq path only, which is the live path today.</td></tr>
+  </table>
+  <h3>Known limits</h3>
+  <ul>
+    <li>Quick blurbs are only as good as the notes and the outline; without an outline they can drift towards scenes rather than the premise.</li>
+    <li>Groq's own free-plan daily caps may be reached before 50 on days with many long chapter summaries; the extract is shown and polishing retries next day.</li>
+    <li>The name check cannot catch every outside-knowledge leak (e.g. a lowercase fact); prompts and the narrow inputs make this rare.</li>
+    <li>Some blurbs still carry dramatic phrases ("bewildering realm") that the prompt discourages.</li>
+  </ul>
+</section>
+
+<!-- ───────────── APPENDICES ───────────── -->
+<section class="page">
+  <h2><span class="num">A</span>Appendix · The blurb prompt (verbatim)</h2>
+  <p class="muted">From <code>services/summary/blurb_prompt.txt</code>. Sent unchanged as the system prompt for every blurb.</p>
+  <pre>%%BLURB_PROMPT%%</pre>
+</section>
+
+<section class="page">
+  <h2><span class="num">B</span>Appendix · The polishing prompt (verbatim)</h2>
+  <p class="muted">From <code>SYSTEM</code> in <code>services/summary/refine_summaries.py</code>, followed by one type line.</p>
+  <pre>%%POLISH_PROMPT%%</pre>
+  <h3>Type lines</h3>
+  <pre>gist:    This is a whole-book gist. Keep the sections distinct and do not repeat one section in another.
+chapter: This is a chapter-by-chapter summary. Keep each chapter's events under its own heading.
+page:    This is a passage-by-passage summary. Keep one short paragraph per heading.</pre>
+  <h3>Glossary</h3>
+  <table>
+    <tr><td style="width:24%"><b>Extractive</b></td><td>Built from sentences copied from the book, not generated</td></tr>
+    <tr><td><b>Polishing</b></td><td>Groq rewriting an extract into clear prose under strict checks</td></tr>
+    <tr><td><b>Spoiler boundary</b></td><td>The last chapter the summariser is allowed to see</td></tr>
+    <tr><td><b>Book Memory</b></td><td>Chapter-stamped facts about characters, events and relationships</td></tr>
+    <tr><td><b>MMR</b></td><td>Maximal Marginal Relevance: picks sentences that are relevant but not repetitive</td></tr>
+    <tr><td><b>Story outline</b></td><td>Gutenberg's short description of the book, cleaned of praise and endings</td></tr>
+    <tr><td><b>Detailed summary</b></td><td>Whole-book gist written by Qwen offline, verified sentence by sentence</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

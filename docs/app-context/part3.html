@@ -1,0 +1,226 @@
+<section class="flow">
+  <div class="part">PART C · BEHIND THE SCREENS</div>
+  <h2><span class="num">14</span>The gateway (API) and its routes</h2>
+  <p>The gateway (<code>services/gateway</code>) is the only server the app talks to. It is an Express 5 program started by <code>server.js</code>, which loads the other files: <code>users.js</code> (profile, likes, progress), <code>social.js</code> (follows, community), <code>chat.js</code> (messages + socket.io), <code>auth.mjs</code> and <code>email.mjs</code> (accounts, loaded as ES modules). It also forwards requests to the translation, summary and recommendation services, so the app never needs to know their addresses.</p>
+  <table>
+    <tr><th style="width:36%">Route</th><th style="width:9%">Login</th><th>Purpose</th></tr>
+    <tr><td><code>GET /health</code></td><td>no</td><td>Status and book count</td></tr>
+    <tr><td><code>GET /shelves</code> · <code>/books/:id</code> · <code>/welcome-covers</code></td><td>no</td><td>Home shelves, one book, welcome covers</td></tr>
+    <tr><td><code>GET /search?q&amp;genre</code> · <code>/people?q</code></td><td>no</td><td>Book search, people search</td></tr>
+    <tr><td><code>POST /books/:id/reader</code> · <code>GET /translation/*</code></td><td>no</td><td>Prepare a book in the reader; read-only pass-through to the translation service (toc, page, languages)</td></tr>
+    <tr><td><code>GET /books/:id/summaries</code> · <code>POST …/summaries/jobs</code> · <code>GET /summary-jobs/:id</code></td><td>no</td><td>Summaries (forwarded to the summary service)</td></tr>
+    <tr><td><code>GET /books/:id/similar</code> · <code>POST /recommend</code></td><td>no</td><td>More like this; recommendations from a list of read books</td></tr>
+    <tr><td><code>POST /password-check</code></td><td>no</td><td>Live password strength for the forms (60 checks a minute per address)</td></tr>
+    <tr><td><code>ALL /api/auth/*</code></td><td>—</td><td>Better Auth: sign-up, sign-in, sign-out, sessions, password reset, change email (section 15)</td></tr>
+    <tr><td><code>GET /me</code> · <code>PATCH /me</code> · <code>PUT/DELETE /me/avatar</code></td><td>yes</td><td>Own profile + email state + stats; edit name/bio/role/genres; profile photo (JPEG, PNG or WebP, up to 1.5 MB, checked by its first bytes)</td></tr>
+    <tr><td><code>POST/DELETE /books/:id/like</code> · <code>GET /books/:id/likes</code></td><td>like: yes</td><td>Heart a book; count and "liked by me"</td></tr>
+    <tr><td><code>POST /me/progress</code> · <code>GET /me/recommendations</code></td><td>yes</td><td>Report reading progress; personal "For You"</td></tr>
+    <tr><td><code>GET /users/:u</code> · <code>/feed</code> · <code>/reading</code> · <code>/likes</code> · <code>/posts</code> · <code>/followers</code> · <code>/following</code> · <code>/avatar</code></td><td>no</td><td>Public profile data (email never included)</td></tr>
+    <tr><td><code>POST/DELETE /users/:u/follow</code></td><td>yes</td><td>Follow / unfollow (instant, like a public account)</td></tr>
+    <tr><td><code>GET /community</code> · <code>POST /posts</code> · <code>GET/DELETE /posts/:id</code> · <code>POST/DELETE /posts/:id/like</code> · <code>POST /posts/:id/comments</code></td><td>writes: yes</td><td>Feed (<code>scope=following|everyone</code>, <code>before=</code> for older), posts and reviews, hearts, comments</td></tr>
+    <tr><td><code>GET/POST /conversations</code> · <code>GET/POST /conversations/:id/messages</code> · <code>DELETE …/messages/:mid</code> · <code>POST …/read</code> · <code>GET /messages/unread</code></td><td>yes</td><td>Direct messages</td></tr>
+  </table>
+  <h3>Live chat (socket.io on the same port)</h3>
+  <p>The socket signs in with the same session cookie. Every connection joins the room <code>user:&lt;id&gt;</code>, so a message reaches all of a person's open tabs and devices.</p>
+  <table>
+    <tr><th style="width:34%">Event</th><th>Meaning</th></tr>
+    <tr><td>client → <code>message:send</code> {conversationId, text}</td><td>Send; the server answers with an acknowledgement <code>{ message }</code> or <code>{ error }</code></td></tr>
+    <tr><td>client → <code>typing</code> {conversationId}</td><td>"I am typing" (sent at most every 1.5 s)</td></tr>
+    <tr><td>server → <code>message:new</code>, <code>typing</code>, <code>conversation:read</code>, <code>message:deleted</code></td><td>New message to both people; typing to the other person; read marker; an unsent message to both</td></tr>
+  </table>
+  <h3>Rules baked into the code</h3>
+  <ul>
+    <li>Post up to <b>1,000</b> characters (<code>POST_MAX</code>), comment <b>500</b>, message <b>2,000</b>, bio 200, display name 40, avatar 1.5 MB, request body 2 MB.</li>
+    <li>A review needs <code>type: "review"</code>, a book and a whole number of stars from 1 to 5, otherwise the gateway answers 400.</li>
+    <li>You cannot follow or message yourself; only the author can delete a post; only the sender can unsend a message; people outside a conversation get "not found".</li>
+    <li>Likes and follows are idempotent (pressing twice changes nothing). Reading activity posts are written as things happen: <i>started</i>, <i>chapters</i> (one post per book per day), <i>finished</i>, <i>liked</i>.</li>
+    <li>Errors are always JSON: <code>{ "error": "message" }</code>; a thrown error in any route becomes a 500 "Something went wrong" and is logged in the gateway terminal.</li>
+  </ul>
+</section>
+
+<section class="flow">
+  <h2><span class="num">15</span>Accounts and security</h2>
+  <p>Accounts use <b>Better Auth</b> (better-auth.com), configured in <code>services/gateway/auth.mjs</code>, storing everything in your own MongoDB (<code>bibliogram_users</code>).</p>
+  <table>
+    <tr><th style="width:24%">Area</th><th>What is in place</th></tr>
+    <tr><td>Passwords</td><td>scrypt hashing (old bcrypt hashes still work and are upgraded on the next sign-in). 10–128 characters, strength score ≥ 3 (zxcvbn), and not found in known data breaches (Have I Been Pwned: only 5 characters of the password's SHA-1 leave the server).</td></tr>
+    <tr><td>Sessions</td><td>Stored in the database; valid 7 days, renewed once a day while used. Web: an httpOnly cookie (<code>bibliogram.session_token</code>), unreadable by page scripts. Phone: secure keychain. Each person can see their devices and sign out any or all.</td></tr>
+    <tr><td>Email</td><td>Sent with Resend (<code>email.mjs</code>). Confirmation link (24 h), password-reset link (30 min, single use, signs out all devices). With no <code>RESEND_API_KEY</code>, the email text is printed in the gateway terminal.</td></tr>
+    <tr><td>Confirmation switch</td><td><code>REQUIRE_EMAIL_VERIFICATION=false</code> (current demo setting): accounts work straight after sign-up and the Account screen says "Not confirmed". Set it to <code>true</code> to require confirmation; people who never confirmed get a link when they next sign in.</td></tr>
+    <tr><td>Attack limits</td><td>Per address: 5 sign-ins a minute, 10 sign-ups an hour, 5 reset requests an hour, 5 email changes an hour. An account is locked for 15 minutes after 8 wrong passwords. Reset requests give the same answer whether or not the email exists.</td></tr>
+    <tr><td>Web safety</td><td>Only the app's own origins (<code>APP_ORIGINS</code>) can call the API with the cookie; other websites' POST requests are refused (403). <code>helmet</code> adds security headers. The client IP for rate limits is the real connection address unless <code>TRUST_PROXY=true</code>.</td></tr>
+    <tr><td>Roles</td><td><code>reader</code> or <code>author</code> (a label on the profile; both can do everything).</td></tr>
+    <tr><td>Old accounts</td><td><code>node services/gateway/scripts/migrate-accounts.mjs --apply</code> moved the original accounts over (backup collection <code>users_backup_20261105</code>). Accounts made before emails existed carry a placeholder address and an "add your email" banner.</td></tr>
+  </table>
+  <div class="card amber"><b>Never share:</b> <code>BETTER_AUTH_SECRET</code> (signs sessions), <code>GROQ_API_KEY</code>, <code>RESEND_API_KEY</code>. They live only in <code>.env</code> files, which Git ignores. If one leaks, replace it in the provider's dashboard and in the <code>.env</code>. Changing <code>BETTER_AUTH_SECRET</code> signs everybody out.</div>
+
+  <h2 style="margin-top:12pt"><span class="num">16</span>Databases</h2>
+  <p>One MongoDB server, four databases. View and edit them with <b>MongoDB Compass</b> (connect to <code>mongodb://127.0.0.1:27017</code>).</p>
+  <table>
+    <tr><th style="width:22%">Database · collection</th><th>Fields (main ones)</th></tr>
+    <tr><td><b>bibliogram_books</b> · <code>books</code> (156)</td><td><code>_id</code> ("gutenberg-345"), <code>title</code>, <code>authors[{name, sortName}]</code>, <code>genres[]</code>, <code>subjects[]</code>, <code>description</code>, <code>language</code>, <code>publicationYear</code>, <code>cover{url,source}</code>, <code>isbns[]</code>, <code>source{name,id,url,textUrl}</code>, <code>text{status,chapterMethod,chapterCount,wordCount}</code>, <code>storyOutline{text}</code>, <code>openLibrary{…}</code></td></tr>
+    <tr><td><code>book_chapters</code> (~6,000)</td><td><code>bookId</code>, <code>number</code>, <code>title</code>, <code>part</code>, <code>text</code>, <code>words</code>: the cleaned chapters every service reads</td></tr>
+    <tr><td><b>bibliogram_users</b> · <code>users</code></td><td><code>username</code>, <code>displayName</code>, <code>email</code>, <code>emailVerified</code>, <code>role</code>, <code>bio</code>, <code>favouriteGenres[]</code>, <code>avatarVersion</code>, <code>needsEmail</code>, <code>createdAt</code></td></tr>
+    <tr><td><code>accounts</code> · <code>sessions</code> · <code>verifications</code> · <code>rate_limits</code> · <code>login_failures</code></td><td>Better Auth: the password hash lives in <code>accounts</code> (never in <code>users</code>); sessions with device and expiry; email-link tokens; limiter counters; wrong-password counters</td></tr>
+    <tr><td><code>likes</code> · <code>progress</code> · <code>activity</code></td><td><code>likes{userId,bookId}</code> · <code>progress{userId,bookId,chaptersRead[],currentChapter,totalChapters,finishedAt}</code> · <code>activity{userId,bookId,type,chapters[],createdAt}</code></td></tr>
+    <tr><td><code>follows</code> · <code>posts</code> · <code>post_likes</code> · <code>comments</code></td><td><code>follows{followerId,followeeId}</code> · <code>posts{userId,text,bookId,type?,rating?}</code> · <code>post_likes{postId,userId}</code> · <code>comments{postId,userId,text}</code></td></tr>
+    <tr><td><code>conversations</code> · <code>messages</code> · <code>avatars</code></td><td><code>conversations{key,members[],unread{userId:n},lastMessage}</code> · <code>messages{conversationId,senderId,text,createdAt}</code> · <code>avatars{userId,contentType,data}</code> (photos stored as binary)</td></tr>
+    <tr><td><b>bibliogram_summaries</b> · <code>summaries</code></td><td>One per book + type + chapter limit: <code>summary</code>, <code>sections</code>, <code>refined_summary</code>, <code>detailed</code>, genre fields, <code>spoiler_free_up_to</code> (details in the summary PDF)</td></tr>
+    <tr><td><b>bibliogram</b> · <code>books</code></td><td>The translation service's own copies of opened books: <code>title</code>, <code>catalogId</code>, <code>tocSource</code>, <code>chunks[]</code> (text + cached translations per language)</td></tr>
+  </table>
+  <p><b>Backup:</b> <code>mongodump --out D:\backups\bibliogram-2026-11-05</code> (restore with <code>mongorestore</code>). Do this before any bulk change.</p>
+</section>
+
+<section class="flow">
+  <h2><span class="num">17</span>Translation service</h2>
+  <p><code>services/translation/server.js</code> (port 5000, a plain Node HTTP server with Mongoose) is the original translation model. It turns a book into the chunk structure the reader shows, and translates chunks with <code>google-translate-api-x</code> (free Google Translate, no key; it can be slow or rate-limited, in which case a page shows the original with a note).</p>
+  <ul>
+    <li><b>Opening a catalog book</b> (<code>POST /catalog-books {catalogId, textUrl}</code>, called by the gateway): downloads the Gutenberg text into <code>bookPDFS/&lt;id&gt;.txt</code> (once), runs <code>processTextFile</code> in <code>services/textService.js</code>, and stores the result in the <code>bibliogram</code> database, tagged with <code>catalogId</code>. A book already stored is reused.</li>
+    <li><b>Structure:</b> <code>textService.js</code> removes the Gutenberg header and footer, strips illustration and footnote markup, finds the printed <b>Contents</b> list and locates each entry as a heading in the text. Printed page numbers at the end of contents lines are dropped (a number straight after a label such as "Chapter" is kept), then the text is cut into chunks of about 1,000 characters per chapter (<code>utils/chunkText.js</code>). If no contents list matches, it falls back to headings in the text.</li>
+    <li><b>Routes the app uses:</b> <code>GET /books/:id/toc</code> (chapters with first chunk and chunk count), <code>GET /books/:id/page?from&amp;count&amp;lang</code> (translates only those chunks and caches each translation in the book), <code>GET /languages</code>. Other routes exist from the original tool: upload PDF/TXT, export a translation as a file, stitch, series.</li>
+    <li><b>Languages (18):</b> English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Arabic, Persian, French, Spanish, German, Italian, Portuguese (<code>LANG_NAMES</code>). The reader hides the book's own language. A <code>contextDetector</code> corrects known mistranslations; <code>fonts/</code> holds Noto fonts used when exporting PDFs.</li>
+    <li><b>Settings:</b> <code>.env</code> needs <code>PORT=5000</code> and <code>MONGO_URI=mongodb://127.0.0.1:27017/bibliogram</code> (the example file shows an Atlas link as a template).</li>
+  </ul>
+  <p><b>Add a language:</b> add <code>code: "Name"</code> to <code>LANG_NAMES</code> in <code>server.js</code> (Google Translate must support the code); it then appears in the app automatically. For PDF export of a new script, add its Noto font to <code>fonts/</code> and to <code>LANG_FONT_FAMILY</code>.</p>
+
+  <h2 style="margin-top:12pt"><span class="num">18</span>Summary service <span class="muted" style="font-size:10pt;font-family:Poppins">(short; full detail in the Summary Model PDF)</span></h2>
+  <p><code>services/summary</code> (FastAPI, port 8001) writes and stores summaries. <b>Flow:</b> the app asks for a summary → saved already? return it → otherwise the <b>booksum</b> engine picks the most important real sentences from the book (about 10 s, no AI model, with spoiler limits enforced by never loading later chapters) → <b>Groq</b> (<code>openai/gpt-oss-120b</code>) rewrites them into clear prose, rejecting any rewrite that adds names or changes headings → saved in <code>bibliogram_summaries</code>. Blurbs are written by Groq from the book's Gutenberg story outline plus the notes, using the prompt in <code>services/summary/blurb_prompt.txt</code> (editable, no restart). At most <code>DAILY_LIMIT</code> (50) polishes a day. An optional offline pass (<code>prewrite.py</code>, local Qwen3-4B, about an hour per book) writes richer whole-book gists. The summary code has 81 tests (<code>pytest</code>).</p>
+
+  <h2 style="margin-top:12pt"><span class="num">19</span>Recommendation service</h2>
+  <p><code>services/recommendation/app</code> (FastAPI, port 8002) recommends from Bibliogram's own catalog, using a sentence model (<code>all-MiniLM-L6-v2</code>) and the Book-Crossing ratings it was originally trained on (<code>artifacts/</code>, about 550 MB, not in Git).</p>
+  <ul>
+    <li><b>Content similarity:</b> each book's title, authors, genres, subjects and description become one text and one vector; similarity is the cosine between books (<code>/similar/{id}</code> returns the closest).</li>
+    <li><b>Reader score:</b> for catalog books whose ISBNs appear in the trained data, the Bayesian-average rating Book-Crossing readers gave them (0.5 if unknown).</li>
+    <li><b>Blend</b> (<code>recommend()</code> in <code>catalog.py</code>): <code>score = w<sub>content</sub>·content + w<sub>genre</sub>·genre + w<sub>reader</sub>·reader</code>, where content = similarity to read books weighted by rating (liked books pull harder), <code>w<sub>content</sub> = min(0.8, 0.3 + 0.1 × books read)</code>, <code>w<sub>genre</sub> = half the rest</code> when favourite genres exist, and the remainder goes to readers. A new user leans on what other readers liked; an experienced one on similarity. Each result carries human-readable <b>reasons</b>.</li>
+    <li><b>After adding books</b> call <code>POST http://localhost:8002/reload</code> (<code>add_books.py</code> does this for you).</li>
+  </ul>
+</section>
+
+<section class="flow">
+  <h2><span class="num">20</span>Data scripts and adding books</h2>
+  <table>
+    <tr><th style="width:34%">Script (<code>data/scripts</code>)</th><th>What it does</th></tr>
+    <tr><td><code>add_books.py</code></td><td><b>The one command to add books.</b> <code>services/summary/.venv/Scripts/python data/scripts/add_books.py 36 1661</code> (Gutenberg numbers or links; <code>--genre Mystery</code> to choose a shelf, <code>--dry-run</code> to only check). Checks each book (English text, not already in the catalog, not sexual/suggestive, no slurs, not a magazine/volume/play/poetry), picks a genre shelf, imports it, finds the cover, downloads and splits the text into chapters, removes it again if it has no contents/chapters, stores its story outline and reloads the recommender. Added books are recorded in <code>data/seed/bibliogram_books_added.json</code>.</td></tr>
+    <tr><td><code>01_import_books.js</code></td><td>Loads a seed JSON into <code>books</code> (re-runnable; cleans Gutenberg's "$b" title marker).</td></tr>
+    <tr><td><code>02_enrich_openlibrary.js</code></td><td>Adds covers, ISBNs, year, description from Open Library (about 1 request a second). <code>--gutenberg-covers</code> fills missing covers.</td></tr>
+    <tr><td><code>03_fetch_texts.py</code></td><td>Downloads texts, cleans them and stores <code>book_chapters</code>.</td></tr>
+    <tr><td><code>04_welcome_covers.js</code></td><td>Builds <code>welcome_covers.json</code> for the slider screen.</td></tr>
+    <tr><td><code>05_select_new_books.py</code></td><td>Picks a batch of recent Gutenberg releases by the catalog's rules (also holds the blocked-word lists and genre mapping).</td></tr>
+    <tr><td><code>06_drop_without_contents.py</code></td><td>Removes books that have no chapter structure (<code>--delete</code> to apply).</td></tr>
+    <tr><td><code>07_fetch_story_outlines.py</code></td><td>Optional: fetch all story outlines in advance (the summary service also does it on demand).</td></tr>
+  </table>
+  <p>Seed lists: <code>bibliogram_books_100.json</code> (95), <code>bibliogram_books_new.json</code> (60), <code>bibliogram_books_added.json</code> (books added by <code>add_books.py</code>), all in <code>data/seed</code>.</p>
+</section>
+
+<section class="flow">
+  <div class="part">PART D · RUNNING IT YOURSELF</div>
+  <h2><span class="num">21</span>Settings (.env) reference</h2>
+  <p>Names only: never write the secret values into documents or chats.</p>
+  <table>
+    <tr><th style="width:22%">File</th><th>Variables</th></tr>
+    <tr><td><code>services/gateway/.env</code></td><td><code>PORT</code> · <code>BOOKS_MONGO_URI</code>, <code>BOOKS_DB</code> · <code>USERS_MONGO_URI</code>, <code>USERS_DB</code> · <code>TRANSLATION_URL</code>, <code>SUMMARY_URL</code>, <code>RECOMMENDATION_URL</code> · <code>BETTER_AUTH_SECRET</code> (long random: <code>node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</code>) · <code>BETTER_AUTH_URL</code> (where the gateway is) · <code>APP_URL</code> (where the app is) · <code>APP_ORIGINS</code> (allowed web addresses, comma-separated) · <code>REQUIRE_EMAIL_VERIFICATION</code> · <code>RESEND_API_KEY</code>, <code>EMAIL_FROM</code> · <code>MONGO_REPLICA_SET</code> (true on Atlas) · <code>CROSS_SITE_COOKIES</code> · <code>TRUST_PROXY</code>, <code>IP_HEADERS</code> · <code>NODE_ENV</code> (set <code>production</code> when live)</td></tr>
+    <tr><td><code>services/translation/.env</code></td><td><code>PORT</code> · <code>MONGO_URI</code></td></tr>
+    <tr><td><code>services/summary/.env</code></td><td><code>BOOKS_MONGO_URI</code>, <code>BOOKS_DB</code> · <code>MONGODB_URI</code>, <code>MONGODB_DATABASE</code>, <code>MONGO_COLLECTION</code> · <code>SUMMARY_MODEL</code> (<code>none</code> live, <code>auto</code> for local Qwen) · <code>LLM_PROVIDER</code>, <code>GROQ_API_KEY</code>, <code>LLM_MODEL</code> · <code>DAILY_LIMIT</code> · <code>HF_HOME</code></td></tr>
+    <tr><td><code>services/recommendation/.env</code></td><td><code>BOOKS_MONGO_URI</code>, <code>BOOKS_DB</code></td></tr>
+    <tr><td><code>data/scripts/.env</code></td><td><code>BOOKS_MONGO_URI</code>, <code>BOOKS_DB</code></td></tr>
+    <tr><td><code>apps/reader/.env</code> (optional)</td><td><code>EXPO_PUBLIC_API_URL</code> (gateway address; default <code>http://localhost:4000</code>)</td></tr>
+  </table>
+  <p>Restart the service after editing its <code>.env</code>. Expo reads <code>EXPO_PUBLIC_*</code> only when it starts.</p>
+
+  <h2 style="margin-top:12pt"><span class="num">22</span>Change cookbook</h2>
+  <table class="cook">
+    <tr><th style="width:23%">I want to…</th><th>Do this</th></tr>
+    <tr><td>Rename the app or change its icon</td><td><code>apps/reader/app.json</code> (<code>name</code>, <code>icon</code>) and the pictures in <code>apps/reader/assets</code>.</td></tr>
+    <tr><td>Change the tagline</td><td>Search for <code>Born into one world</code> in <code>components/Welcome.tsx</code> and <code>app/index.tsx</code>.</td></tr>
+    <tr><td>Change a genre's colour</td><td><code>src/lib/genreColors.ts</code>: edit <code>accent</code> (shelf) and <code>soft</code> (cards).</td></tr>
+    <tr><td>Add a genre</td><td>Add its name to <code>GENRES</code> in <code>src/lib/genres.ts</code> and a colour pair in <code>genreColors.ts</code>; add it to <code>GENRES</code> in <code>data/scripts/add_books.py</code> and to the genre patterns in <code>05_select_new_books.py</code>; give books that genre (<code>--genre</code>). The shelf appears by itself once a book has it.</td></tr>
+    <tr><td>Add a new page</td><td>Create <code>apps/reader/src/app/about.tsx</code> exporting a default component; open it with <code>router.push("/about")</code>; to put it in the floating menu add an entry to <code>ITEMS</code> in <code>FloatingNav.tsx</code>. Restart Expo so the typed routes refresh.</td></tr>
+    <tr><td>Add an API route</td><td>In <code>users.js</code>, <code>social.js</code> or <code>server.js</code> add <code>app.get("/thing", requireUser, async (req, res) =&gt; …)</code> (<code>requireUser</code> = login needed; the person is <code>req.user</code>); then add a function in <code>src/lib/api.ts</code> and call it from a screen. Restart the gateway.</td></tr>
+    <tr><td>Change post, comment, message or photo limits</td><td><code>POST_MAX</code>, <code>COMMENT_MAX</code> in <code>social.js</code> (and <code>POST_MAX</code> in <code>app/community.tsx</code>); <code>MESSAGE_MAX</code> in <code>chat.js</code>; <code>AVATAR_MAX_BYTES</code> in <code>users.js</code>.</td></tr>
+    <tr><td>Change the reader's page length</td><td><code>CHUNKS_PER_PAGE</code> in <code>app/read/[id].tsx</code>.</td></tr>
+    <tr><td>Change how blurbs are written</td><td>Edit <code>services/summary/blurb_prompt.txt</code> (effective immediately for new blurbs). Polishing rules: <code>SYSTEM</code> in <code>refine_summaries.py</code>.</td></tr>
+    <tr><td>Change the daily summary limit</td><td><code>DAILY_LIMIT</code> in <code>services/summary/.env</code>, restart the summary service.</td></tr>
+    <tr><td>Change password rules</td><td><code>passwordProblem()</code>, <code>MIN_STRENGTH</code> and <code>minPasswordLength</code> in <code>services/gateway/auth.mjs</code>; keep the hint text in <code>AuthForm.tsx</code> in step.</td></tr>
+    <tr><td>Turn email confirmation on</td><td>Verify a domain in Resend; set <code>RESEND_API_KEY</code>, <code>EMAIL_FROM=Bibliogram &lt;no-reply@yourdomain&gt;</code>, <code>REQUIRE_EMAIL_VERIFICATION=true</code>; restart the gateway.</td></tr>
+    <tr><td>Add a translation language</td><td><code>LANG_NAMES</code> in <code>services/translation/server.js</code> (section 17).</td></tr>
+    <tr><td>Add books</td><td><code>add_books.py</code> (section 20).</td></tr>
+    <tr><td>Remove a book</td><td>In Compass delete its document in <code>bibliogram_books.books</code>, its chapters in <code>book_chapters</code> (<code>bookId</code>), its summaries, and its entry in the matching <code>data/seed/*.json</code> (so a re-import does not bring it back). Then <code>POST /reload</code> on the recommender.</td></tr>
+    <tr><td>Change a screen's text or look</td><td>Search the visible words in <code>apps/reader/src</code> to find the file; colours and sizes are in the <code>StyleSheet.create</code> block at the bottom of that file.</td></tr>
+    <tr><td>Get a copy for a phone</td><td>Same code. Test with <code>npx expo start</code> and Expo Go; for store builds use EAS (<code>npx eas-cli build</code>, see docs.expo.dev/eas). Set <code>EXPO_PUBLIC_API_URL</code> to the live gateway address.</td></tr>
+  </table>
+</section>
+
+<section class="flow">
+  <h2><span class="num">23</span>Troubleshooting</h2>
+  <table>
+    <tr><th style="width:30%">What you see</th><th>Likely cause and fix</th></tr>
+    <tr><td>"Can't reach the Bibliogram API"</td><td>The gateway is not running, or the app points to the wrong address. Start it (<code>npm --prefix services/gateway start</code>) and check <code>EXPO_PUBLIC_API_URL</code>.</td></tr>
+    <tr><td>"Port already in use"</td><td>An old copy is still running. Close its terminal (or end the node/python process) and start again.</td></tr>
+    <tr><td>Gateway stops at start-up mentioning a secret</td><td><code>BETTER_AUTH_SECRET</code> is missing in <code>services/gateway/.env</code>. Generate one (section 21).</td></tr>
+    <tr><td>Sign-in works, but you are signed out after reload</td><td>The cookie is not being kept: the app's address is missing from <code>APP_ORIGINS</code>, or (live) the app and API are on different domains and need <code>CROSS_SITE_COOKIES=true</code> with HTTPS.</td></tr>
+    <tr><td>"Requests from this site are not allowed" (403)</td><td>Add the page's origin (e.g. <code>http://localhost:8081</code>) to <code>APP_ORIGINS</code>; restart the gateway.</td></tr>
+    <tr><td>Confirmation or reset emails do not arrive</td><td>No <code>RESEND_API_KEY</code> (the email text is printed in the gateway terminal instead), or the Resend sandbox sender can only email your own address until a domain is verified.</td></tr>
+    <tr><td>Reader stuck on "Preparing the book…"</td><td>Translation service or MongoDB not running; look at the translation terminal. The first open takes about 20 s.</td></tr>
+    <tr><td>Page shows original text with a note</td><td>Google Translate refused part of the page (rate limit). Turn the page and come back to retry.</td></tr>
+    <tr><td>Summary fails, or never finishes</td><td>Summary service down; book text not ready (409: run <code>03_fetch_texts.py</code>); Groq key missing or daily limit reached (then the plain extract is shown and retried next day).</td></tr>
+    <tr><td>"For You" or "More like this" empty</td><td>Recommender down, or <code>artifacts/</code> files missing (it cannot start without them).</td></tr>
+    <tr><td>Books without covers</td><td><code>node 02_enrich_openlibrary.js --gutenberg-covers</code>.</td></tr>
+    <tr><td>Chat not live</td><td>The socket reconnects by itself after a gateway restart; messages still send over plain HTTP in the meantime.</td></tr>
+    <tr><td>Detailed summaries fail with "out of memory"</td><td>The 4 GB GPU ran out: close other programs and run one book per command (<code>prewrite.py --books gutenberg-345</code>).</td></tr>
+    <tr><td>Red errors after editing the app</td><td>Run <code>npx tsc --noEmit</code> and <code>npx expo lint</code> in <code>apps/reader</code>: they point to the file and line.</td></tr>
+  </table>
+
+  <h2 style="margin-top:12pt"><span class="num">24</span>Going live (deployment checklist)</h2>
+  <ol>
+    <li><b>Database:</b> a hosted MongoDB (for example Atlas); set <code>MONGO_REPLICA_SET=true</code> in the gateway; point every <code>*_MONGO_URI</code> at it; import the books (scripts) and the recommender files.</li>
+    <li><b>Web app:</b> build static files with <code>npx expo export --platform web</code> (inside <code>apps/reader</code>, with <code>EXPO_PUBLIC_API_URL</code> set to the live gateway address) and host the output on any static host.</li>
+    <li><b>Servers:</b> run the gateway and translation (Node), summary and recommendation (Python) on a server or container host. <b>Only the gateway should be reachable from the internet</b>: the other three have no login of their own and must stay private (same machine or private network).</li>
+    <li><b>Gateway settings:</b> <code>NODE_ENV=production</code>; a fresh <code>BETTER_AUTH_SECRET</code>; <code>BETTER_AUTH_URL</code> and <code>APP_URL</code> as the real https addresses; <code>APP_ORIGINS</code> = the app's address; <code>CROSS_SITE_COOKIES=true</code> if app and API are on different domains; <code>TRUST_PROXY=true</code> and <code>IP_HEADERS</code> behind a proxy.</li>
+    <li><b>Email:</b> verify a domain in Resend, set <code>EMAIL_FROM</code> and <code>RESEND_API_KEY</code>, then set <code>REQUIRE_EMAIL_VERIFICATION=true</code>.</li>
+    <li><b>Summaries:</b> <code>SUMMARY_MODEL=none</code> (a server rarely has a GPU) and a <code>GROQ_API_KEY</code>.</li>
+    <li><b>Safety net:</b> HTTPS everywhere, scheduled database backups (<code>mongodump</code>), and Git for the code (never the <code>.env</code> files).</li>
+  </ol>
+
+  <h2 style="margin-top:12pt"><span class="num">25</span>Checks, tests and good habits</h2>
+  <table>
+    <tr><th style="width:30%">Check</th><th>Command (from the project folder)</th></tr>
+    <tr><td>App types and style</td><td><code>cd apps/reader</code> then <code>npx tsc --noEmit</code> and <code>npx expo lint</code> (both should print nothing)</td></tr>
+    <tr><td>Summary tests (81)</td><td><code>cd services/summary</code> then <code>.venv\Scripts\python -m pytest -q</code></td></tr>
+    <tr><td>Gateway syntax</td><td><code>node --check services/gateway/server.js</code> (and the other gateway files)</td></tr>
+    <tr><td>Quick health look</td><td>Open <code>http://localhost:4000/health</code>, <code>:8001/health</code>, <code>:8002/health</code> in a browser</td></tr>
+  </table>
+  <ul>
+    <li><b>Git:</b> keep <code>main</code> for the working demo; do changes on a branch (<code>git switch -c feature/my-change</code>), test, then merge. The repository ignores <code>.env</code>, <code>node_modules</code>, <code>.venv</code> and the large model files.</li>
+    <li><b>Backups:</b> back up MongoDB and the <code>.env</code> files (somewhere private) before big changes; the recommender's <code>artifacts</code> folder is not in Git, so keep a copy.</li>
+    <li><b>Security:</b> never paste keys into chats or screenshots; if one leaks, replace it at once.</li>
+    <li><b>Learning:</b> docs.expo.dev (app), better-auth.com (login), fastapi.tiangolo.com (Python services), expressjs.com (gateway), mongodb.com/docs (database).</li>
+  </ul>
+</section>
+
+<section class="flow">
+  <h2><span class="num">A</span>Appendix · File index</h2>
+  <table>
+    <tr><th style="width:36%">File (under <code>apps/reader/src</code>)</th><th>What it is</th></tr>
+    <tr><td><code>app/_layout.tsx</code></td><td>Fonts, providers (auth, chat), navigator</td></tr>
+    <tr><td><code>app/index.tsx</code></td><td>Home (and the welcome screen on first launch)</td></tr>
+    <tr><td><code>app/search.tsx</code> · <code>for-you.tsx</code> · <code>community.tsx</code> · <code>me.tsx</code></td><td>Search, For You, Community, My Space</td></tr>
+    <tr><td><code>app/book/[id].tsx</code> · <code>read/[id].tsx</code> · <code>summary/[id].tsx</code></td><td>Book details, reader, summaries</td></tr>
+    <tr><td><code>app/login.tsx</code> · <code>forgot-password.tsx</code> · <code>reset-password.tsx</code> · <code>account.tsx</code></td><td>Accounts</td></tr>
+    <tr><td><code>app/post/[id].tsx</code> · <code>messages/index.tsx</code> · <code>messages/[id].tsx</code> · <code>profile/[username]/…</code></td><td>Post page, inbox, chat, other people's profiles and their follower lists</td></tr>
+    <tr><td><code>components/Welcome.tsx</code> · <code>GenreShelf.tsx</code> · <code>FloatingNav.tsx</code> · <code>BookCover.tsx</code></td><td>Slider screen, shelf, menu, cover</td></tr>
+    <tr><td><code>components/ProfileView.tsx</code> · <code>People.tsx</code> · <code>CommunityCards.tsx</code> · <code>BookPicker.tsx</code> · <code>LikeButton.tsx</code></td><td>Profile, avatars/follow/unread, posts and stars, book chooser, heart</td></tr>
+    <tr><td><code>components/AuthForm.tsx</code> · <code>ConfirmDialog.tsx</code> · <code>Sheet.tsx</code> · <code>Chips.tsx</code> · <code>ProgressBar.tsx</code> · <code>TranslateMenu.tsx</code></td><td>Form fields and strength meter, confirmation box, bottom panel, chips, page slider, translate menu</td></tr>
+    <tr><td><code>lib/api.ts</code> · <code>api-url.ts</code> · <code>auth.tsx</code> · <code>authClient.ts</code> · <code>chat.tsx</code></td><td>API, sign-in, live chat</td></tr>
+    <tr><td><code>lib/theme.ts</code> · <code>genreColors.ts</code> · <code>genres.ts</code> · <code>storage.ts</code> · <code>history.ts</code> · <code>welcome.ts</code> · <code>summaryTypes.ts</code> · <code>format.ts</code> · <code>avatarPicker.ts</code> · <code>useReadingTracker.ts</code></td><td>Look, per-device memory and helpers</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:36%">Backend file</th><th>What it is</th></tr>
+    <tr><td><code>services/gateway/server.js</code></td><td>Start-up, security headers, CORS, books/search/shelves, forwarding to other services</td></tr>
+    <tr><td><code>services/gateway/auth.mjs</code> · <code>email.mjs</code></td><td>Better Auth setup and rules; sending emails</td></tr>
+    <tr><td><code>services/gateway/users.js</code> · <code>social.js</code> · <code>chat.js</code></td><td>Profile, likes, progress · follows, community · messages and sockets</td></tr>
+    <tr><td><code>services/translation/server.js</code> · <code>services/textService.js</code> · <code>utils/chunkText.js</code></td><td>Reader pages and translation · text and contents parsing · chunking</td></tr>
+    <tr><td><code>services/summary/app/*.py</code> · <code>refine_summaries.py</code> · <code>blurb_prompt.txt</code> · <code>prewrite.py</code> · <code>booksum/</code></td><td>Summary API · Groq rules · blurb prompt · offline pass · extraction engine</td></tr>
+    <tr><td><code>services/recommendation/app/catalog.py</code> · <code>main.py</code> · <code>trained_model.py</code></td><td>Scoring · API · the trained Book-Crossing model</td></tr>
+    <tr><td><code>data/scripts/*</code> · <code>data/seed/*</code></td><td>Import and add books · book lists</td></tr>
+  </table>
+</section>

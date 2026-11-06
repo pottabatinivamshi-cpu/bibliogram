@@ -1,0 +1,204 @@
+<!-- ═════════ COVER ═════════ -->
+<div class="cover">
+  <div>
+    <div class="brand">BIBLIOGRAM</div>
+    <h1>The Complete App<br>Context Guide</h1>
+    <div class="sub">Every screen, feature, service and database of Bibliogram: what it does for the reader, how it is built in code, and how to change it yourself.</div>
+  </div>
+  <div>
+    <table class="meta">
+      <tr><td class="muted">Purpose</td><td>A hand-over manual: after any AI assistant is gone, you can still understand, run and modify the app</td></tr>
+      <tr><td class="muted">State described</td><td>5 November 2026 (156 books, 5 services, web app today, phone app later)</td></tr>
+      <tr><td class="muted">Project folder</td><td><code>D:\bibliogram</code></td></tr>
+      <tr><td class="muted">Companion document</td><td>Summary Model Architecture PDF (<code>docs/summary-model/</code>): the deep dive on summaries</td></tr>
+    </table>
+    <p class="tag" style="margin-top:14pt">Born into one world. Free to live in many.</p>
+  </div>
+</div>
+
+<!-- ═════════ CONTENTS ═════════ -->
+<section class="page">
+  <h2>Contents</h2>
+  <div class="toc">
+    <div><b>Part A · Orientation</b></div><div></div>
+    <div>1 · What Bibliogram is</div>
+    <div>2 · Run it on your computer</div>
+    <div>3 · Folder map</div>
+    <div>4 · How the app code is organised</div>
+    <div><b>Part B · The screens</b></div><div></div>
+    <div>5 · Welcome (slide to start)</div>
+    <div>6 · Home and the genre shelves</div>
+    <div>7 · The floating menu</div>
+    <div>8 · Search</div>
+    <div>9 · Book details</div>
+    <div>10 · The reader and translation</div>
+    <div>11 · Summaries</div>
+    <div>12 · Sign in, sign up, passwords, account</div>
+    <div>13 · Profile, community, reviews, chat, For You (short)</div>
+    <div><b>Part C · Behind the screens</b></div><div></div>
+    <div>14 · The gateway (API) and its routes</div>
+    <div>15 · Accounts and security</div>
+    <div>16 · Databases</div>
+    <div>17 · Translation service</div>
+    <div>18 · Summary service (short)</div>
+    <div>19 · Recommendation service</div>
+    <div>20 · Data scripts and adding books</div>
+    <div><b>Part D · Running it yourself</b></div><div></div>
+    <div>21 · Settings (.env) reference</div>
+    <div>22 · Change cookbook: common edits step by step</div>
+    <div>23 · Troubleshooting</div>
+    <div>24 · Going live (deployment checklist)</div>
+    <div>25 · Checks, tests and good habits</div>
+    <div>A · Appendix: file index</div>
+  </div>
+
+  <h3 style="margin-top:14pt">How to use this document</h3>
+  <ul>
+    <li><b>To change something small</b> (a colour, a sentence, a limit): jump to section 22, the cookbook. Each recipe names the exact file.</li>
+    <li><b>To understand a screen</b>: sections 5–13 follow the app page by page. Each has a screenshot, how the reader uses it, which files build it and how the code works.</li>
+    <li><b>To fix a problem</b>: section 23 lists the common ones with the cause and the fix.</li>
+    <li><b>To ask another AI assistant for help</b>: attach this PDF and say what you want to change. It describes the whole system, so the assistant needs nothing else to start.</li>
+  </ul>
+  <div class="card amber"><b>Golden rules.</b> (1) Never commit <code>.env</code> files: they hold keys. (2) Change one thing at a time and run the app after each change. (3) Before big edits, make a Git branch. (4) After editing app code run <code>npx tsc --noEmit</code> and <code>npx expo lint</code> inside <code>apps/reader</code>: they catch most mistakes.</div>
+</section>
+
+<!-- ═════════ PART A ═════════ -->
+<section class="flow">
+  <div class="part">PART A · ORIENTATION</div>
+  <h2><span class="num">01</span>What Bibliogram is</h2>
+  <p class="lead">Bibliogram is a book-reading app. Readers browse a shelf of 156 public-domain books, read them in the app (and translate any page into another language), get a summary of any book without spoilers, like books, track every chapter they read, and meet other readers: follow them, post and review, and chat.</p>
+  <div class="grid3">
+    <div class="card"><h4>Read</h4>Genre shelves, search, book pages, a full reader with chapter list, font and dark mode, and one-tap translation into 17 languages.</div>
+    <div class="card"><h4>Understand</h4>Four kinds of summary (gist, blurb, chapter-wise, page-by-page), optionally spoiler-free up to a chapter you choose.</div>
+    <div class="card"><h4>Belong</h4>Accounts, a profile ("My Space") that shows reading progress, a community of posts and reviews, follows, live direct messages and personal recommendations.</div>
+  </div>
+  <h3>The technology in one table</h3>
+  <table>
+    <tr><th style="width:24%">Part</th><th style="width:30%">Built with</th><th>What it does</th></tr>
+    <tr><td><b>App</b> (<code>apps/reader</code>)</td><td>Expo SDK 58, React Native 0.88, expo-router, TypeScript. Runs in the browser today and on phones later from the same code</td><td>Everything the reader sees</td></tr>
+    <tr><td><b>Gateway</b> (<code>services/gateway</code>)</td><td>Node.js 24, Express 5, Socket.io, Better Auth, MongoDB driver. Port <b>4000</b></td><td>The one API the app talks to: accounts, social features, chat, and forwarding to the three models</td></tr>
+    <tr><td><b>Translation</b> (<code>services/translation</code>)</td><td>Node.js, Mongoose, google-translate-api-x. Port <b>5000</b></td><td>Turns a book into pages and translates pages on demand</td></tr>
+    <tr><td><b>Summary</b> (<code>services/summary</code>)</td><td>Python 3.12, FastAPI, booksum, Groq, optional local Qwen. Port <b>8001</b></td><td>Writes and stores summaries and blurbs</td></tr>
+    <tr><td><b>Recommendation</b> (<code>services/recommendation</code>)</td><td>Python, FastAPI, sentence-transformers. Port <b>8002</b></td><td>"For You" and "More like this"</td></tr>
+    <tr><td><b>Database</b></td><td>MongoDB 8 on <code>127.0.0.1:27017</code>, four databases</td><td>Books, users and social data, summaries, translation copies</td></tr>
+    <tr><td><b>Data scripts</b> (<code>data/scripts</code>)</td><td>Node and Python scripts</td><td>Import, enrich and add books</td></tr>
+  </table>
+
+  <figure>
+  <svg viewBox="0 0 760 330" width="94%" style="display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Arial" font-size="11">
+    <defs>
+      <marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker>
+      <marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    </defs>
+    <rect x="10" y="20" width="150" height="70" rx="12" fill="#fff" stroke="#141414" stroke-width="1.6"/>
+    <text x="85" y="50" text-anchor="middle" font-weight="700" font-size="13">App</text>
+    <text x="85" y="70" text-anchor="middle" fill="#555">browser / phone :8081</text>
+    <rect x="230" y="20" width="170" height="70" rx="12" fill="#eef0ff" stroke="#4338ca" stroke-width="1.6"/>
+    <text x="315" y="50" text-anchor="middle" font-weight="700" font-size="13" fill="#4338ca">Gateway :4000</text>
+    <text x="315" y="70" text-anchor="middle" fill="#555">accounts · social · chat</text>
+    <path d="M160,55 H226" stroke="#141414" stroke-width="2" marker-end="url(#a1)"/>
+    <text x="193" y="47" text-anchor="middle" font-size="9" fill="#555">HTTPS + socket</text>
+    <rect x="470" y="10" width="150" height="50" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="545" y="31" text-anchor="middle" font-weight="700" fill="#0f766e">Translation :5000</text>
+    <text x="545" y="48" text-anchor="middle" fill="#555" font-size="10">reader pages</text>
+    <rect x="470" y="75" width="150" height="50" rx="10" fill="#fff4e2" stroke="#b45309" stroke-width="1.6"/>
+    <text x="545" y="96" text-anchor="middle" font-weight="700" fill="#b45309">Summary :8001</text>
+    <text x="545" y="113" text-anchor="middle" fill="#555" font-size="10">summaries · blurbs</text>
+    <rect x="470" y="140" width="150" height="50" rx="10" fill="#fdebf3" stroke="#be185d" stroke-width="1.6"/>
+    <text x="545" y="161" text-anchor="middle" font-weight="700" fill="#be185d">Recommend :8002</text>
+    <text x="545" y="178" text-anchor="middle" fill="#555" font-size="10">For You · similar</text>
+    <path d="M400,45 L466,35" stroke="#141414" stroke-width="2" marker-end="url(#a1)"/>
+    <path d="M400,60 L466,100" stroke="#141414" stroke-width="2" marker-end="url(#a1)"/>
+    <path d="M400,75 L466,160" stroke="#141414" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="150" y="235" width="460" height="80" rx="14" fill="#e9f7ee" stroke="#15803d" stroke-width="1.6"/>
+    <text x="170" y="258" font-weight="700" fill="#15803d">MongoDB :27017</text>
+    <text x="170" y="278" font-size="10.5">bibliogram_books · bibliogram_users · bibliogram_summaries · bibliogram</text>
+    <text x="170" y="296" font-size="10.5" fill="#555">catalog + chapters · accounts + social + chat · summaries · reader copies</text>
+    <path d="M315,90 V230" stroke="#15803d" stroke-width="2" marker-end="url(#a2)"/>
+    <path d="M545,190 V232" stroke="#15803d" stroke-width="2" marker-end="url(#a2)"/>
+    <rect x="650" y="75" width="100" height="50" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+    <text x="700" y="96" text-anchor="middle" font-weight="600">Groq</text>
+    <text x="700" y="112" text-anchor="middle" fill="#555" font-size="10">cloud model</text>
+    <path d="M620,100 H646" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+    <rect x="650" y="10" width="100" height="50" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+    <text x="700" y="31" text-anchor="middle" font-weight="600">Google</text>
+    <text x="700" y="47" text-anchor="middle" fill="#555" font-size="10">translate</text>
+    <path d="M620,35 H646" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+    <rect x="10" y="130" width="150" height="50" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="6 4"/>
+    <text x="85" y="151" text-anchor="middle" font-weight="600">Resend (email)</text>
+    <text x="85" y="167" text-anchor="middle" fill="#555" font-size="10">confirm + reset</text>
+    <path d="M160,155 L228,95" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+  </svg>
+  <figcaption>Figure 1 · The app only ever talks to the gateway. The gateway talks to the models and to MongoDB. Dashed = outside services.</figcaption>
+  </figure>
+</section>
+
+<section class="flow">
+  <h2><span class="num">02</span>Run it on your computer</h2>
+  <p>You need: <b>Node.js 24</b>, <b>Python 3.12</b>, and <b>MongoDB</b> running locally. Each service has a <code>.env.example</code>: copy it to <code>.env</code> and fill it in (section 21). Open one terminal per service from the project folder <code>D:\bibliogram</code>.</p>
+  <table>
+    <tr><th style="width:20%">Service</th><th style="width:48%">First time (once)</th><th>Start (every time)</th></tr>
+    <tr><td>Gateway · 4000</td><td><code>cd services/gateway</code> then <code>npm install</code></td><td><code>npm --prefix services/gateway start</code></td></tr>
+    <tr><td>Translation · 5000</td><td><code>cd services/translation</code> then <code>npm install</code></td><td><code>npm --prefix services/translation start</code></td></tr>
+    <tr><td>Summary · 8001</td><td><code>cd services/summary</code>, <code>python -m venv .venv</code>, <code>.venv\Scripts\python -m pip install -r requirements.txt</code></td><td><code>cd services/summary</code> then <code>.venv\Scripts\python -m uvicorn app.main:app --port 8001</code></td></tr>
+    <tr><td>Recommend · 8002</td><td>Same as summary with its own <code>.venv</code> and <code>requirements.txt</code>; also copy the trained model files into <code>services/recommendation/artifacts</code> (too big for Git)</td><td><code>cd services/recommendation</code> then <code>.venv\Scripts\python -m uvicorn app.main:app --port 8002</code></td></tr>
+    <tr><td>App · 8081</td><td><code>cd apps/reader</code> then <code>npm install</code></td><td><code>npm --prefix apps/reader run web</code>, then open <b>http://localhost:8081</b></td></tr>
+  </table>
+  <p><b>Load the books</b> (once): <code>cd data/scripts</code>, <code>npm install</code>, <code>node 01_import_books.js</code>, <code>node 02_enrich_openlibrary.js</code>, then <code>services/summary/.venv/Scripts/python data/scripts/03_fetch_texts.py</code>. To add books later use the single command in section 20.</p>
+  <div class="card amber"><b>Start order.</b> MongoDB first, then gateway, then the others in any order, then the app. If a service is down the app shows a friendly message or hides that feature (for example "More like this" disappears if the recommender is down).</div>
+  <p><b>Phone testing (later):</b> on the same Wi-Fi, set <code>EXPO_PUBLIC_API_URL=http://&lt;your-PC-IP&gt;:4000</code> in <code>apps/reader/.env</code>, add the app origin to <code>APP_ORIGINS</code> in the gateway <code>.env</code>, run <code>npx expo start</code> and open it with the Expo Go app. Features that use the secure keychain need a development build (<code>npx expo run:android</code> or an EAS build).</p>
+
+  <h2 style="margin-top:14pt"><span class="num">03</span>Folder map</h2>
+  <pre>bibliogram/
+├── apps/reader/                 the app (Expo + React Native)
+│   ├── app.json                 app name, icon, scheme "bibliogram", plugins
+│   └── src/
+│       ├── app/                 SCREENS: one file = one page (expo-router)
+│       ├── components/          reusable pieces (shelf, menu, profile, dialogs…)
+│       └── lib/                 logic: API calls, login, chat, theme, storage
+├── services/
+│   ├── gateway/                 server.js · users.js · social.js · chat.js
+│   │                            auth.mjs · email.mjs · scripts/migrate-accounts.mjs
+│   ├── translation/             server.js · services/ · utils/ · models/ · fonts/
+│   ├── summary/                 app/ (API) · booksum/ (engine) · prewrite.py · tests/
+│   └── recommendation/          app/ · notebooks/ · artifacts/ (not in Git)
+├── data/
+│   ├── scripts/                 01…07 import scripts · add_books.py
+│   └── seed/                    book lists (JSON) + welcome_covers.json
+├── docs/                        diagrams, screenshots, the PDFs
+</section>
+
+<section class="flow">
+  <h2><span class="num">04</span>How the app code is organised</h2>
+  <p>If you have never used React Native, this page is the key to reading every file in <code>apps/reader/src</code>.</p>
+  <h3>The five ideas you need</h3>
+  <table>
+    <tr><th style="width:24%">Idea</th><th>What it means in this app</th></tr>
+    <tr><td><b>Component</b></td><td>A function that returns what to draw, e.g. <code>function BookCover(...) { return &lt;View&gt;…&lt;/View&gt; }</code>. Screens and small pieces are all components. <code>View</code> is a box, <code>Text</code> is text, <code>Pressable</code> is anything you can tap, <code>ScrollView</code> scrolls, <code>TextInput</code> is a typing box.</td></tr>
+    <tr><td><b>State</b></td><td><code>const [liked, setLiked] = useState(false)</code> remembers a value. Calling <code>setLiked(true)</code> redraws the component. This is how a heart turns red or a list fills in.</td></tr>
+    <tr><td><b>Effect</b></td><td><code>useEffect(() =&gt; { … }, [id])</code> runs code when the screen appears or when <code>id</code> changes. Almost every screen uses one to fetch data from the API.</td></tr>
+    <tr><td><b>Styles</b></td><td>At the bottom of each file, <code>StyleSheet.create({ … })</code> holds sizes, colours and fonts (like CSS, but written as JavaScript names: <code>backgroundColor</code>, <code>fontSize</code>).</td></tr>
+    <tr><td><b>Routes = files</b></td><td>expo-router turns files in <code>src/app</code> into pages: <code>index.tsx</code> is <code>/</code>, <code>search.tsx</code> is <code>/search</code>, <code>book/[id].tsx</code> is <code>/book/gutenberg-345</code> (the part in brackets becomes the value <code>id</code>, read with <code>useLocalSearchParams()</code>). To add a page, add a file.</td></tr>
+  </table>
+  <h3>The shared files in <code>src/lib</code></h3>
+  <table>
+    <tr><th style="width:26%">File</th><th>Role</th></tr>
+    <tr><td><code>api.ts</code> + <code>api-url.ts</code></td><td>Every call to the gateway as a named function (<code>api.shelves()</code>, <code>api.like(id)</code>…) plus the TypeScript types of the data. The gateway address comes from <code>EXPO_PUBLIC_API_URL</code> (default <code>http://localhost:4000</code>). One helper, <code>request()</code>, adds the sign-in cookie, reads the JSON and turns errors into messages.</td></tr>
+    <tr><td><code>authClient.ts</code> + <code>auth.tsx</code></td><td>Sign-in with Better Auth. <code>auth.tsx</code> is a provider that every screen reads with <code>useAuth()</code>: who is signed in (<code>user</code>), their email state (<code>account</code>), and <code>signIn / signUp / signOut</code>.</td></tr>
+    <tr><td><code>chat.tsx</code></td><td>One live socket.io connection while signed in, plus the unread-message count (<code>useChat()</code>).</td></tr>
+    <tr><td><code>theme.ts</code>, <code>genreColors.ts</code>, <code>genres.ts</code></td><td>Colours, fonts, the genre colour pairs and the list of nine genres.</td></tr>
+    <tr><td><code>storage.ts</code>, <code>history.ts</code>, <code>welcome.ts</code></td><td>Small per-device memory (reader settings, opened books, "welcome already shown").</td></tr>
+    <tr><td><code>summaryTypes.ts</code>, <code>format.ts</code>, <code>avatarPicker.ts</code>, <code>useReadingTracker.ts</code></td><td>Summary type list, text helpers (initials, "5m ago"), photo picking and shrinking, and reading-progress reporting.</td></tr>
+  </table>
+  <h3>Look and feel</h3>
+  <ul>
+    <li><b>Black and white</b> everywhere, with a soft off-white page (<code>#F3F3F1</code>). The only colours: a muted tint per genre (<code>genreColors.ts</code>) and the red heart (<code>#E0245E</code>) and unread dots.</li>
+    <li><b>Fonts:</b> Playfair Display (serif) for titles, book names and summaries; Poppins (sans) for everything else. They are loaded in <code>app/_layout.tsx</code>, and the app shows a spinner until they are ready.</li>
+    <li><b>Root layout</b> (<code>app/_layout.tsx</code>) wraps every screen in <code>AuthProvider</code> and <code>ChatProvider</code> (so any screen knows who is signed in and has live chat) and a <code>Stack</code> navigator with no header.</li>
+    <li><b>Shared pieces:</b> <code>BookCover</code> (image, or a black typeset cover if there is none), <code>Chips</code> (pill buttons), <code>Sheet</code> (bottom panel), <code>ConfirmDialog</code> (one black-and-white "Are you sure?" box for the whole app, used before deleting posts or unsending messages), <code>Avatar</code> (photo or initials).</li>
+  </ul>
+  <pre>// How any screen gets data: fetch when it appears, keep the answer in state
+const [shelves, setShelves] = useState&lt;Shelf[]&gt;([]);
+useEffect(() =&gt; { api.shelves().then((r) =&gt; setShelves(r.shelves)); }, []);
+return shelves.map((s) =&gt; &lt;GenreShelf key={s.genre} shelf={s} /&gt;);</pre>
+</section>
