@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies / environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# model files: too big for Git (predicted_ratings.npy alone is 534 MB), shared separately
+services/recommendation/artifacts/
+
+# generated / local data
+services/translation/exports/
+services/translation/bookPDFS/
+*.sqlite3
+
+# editors / tools
+.vscode/
+.expo/
+.DS_Store
+
+# logs and local tool files
+*.log
+services/summary/.pytest_cache/
+services/gateway/_*.js
