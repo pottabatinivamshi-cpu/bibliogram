@@ -1,0 +1,23 @@
+{
+  "name": "bibliogram-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The one API the Bibliogram app talks to: catalog from the Books DB, plus the translation, summary and recommendation services",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@better-auth/expo": "1.7.14",
+    "@zxcvbn-ts/core": "4.2.0",
+    "@zxcvbn-ts/language-common": "4.1.3",
+    "@zxcvbn-ts/language-en": "4.1.1",
+    "bcryptjs": "^3.0.3",
+    "better-auth": "1.7.14",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "8.3.0",
+    "mongodb": "^6.10.0",
+    "socket.io": "^4.8.4"
+  }
+}
