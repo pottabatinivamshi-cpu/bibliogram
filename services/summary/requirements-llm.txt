@@ -1,0 +1,10 @@
+# Version B: free local paragraph writer (Qwen3, Apache-2.0, downloaded once from Hugging Face).
+# Install on the machine that runs the model:  pip install -r requirements.txt -r requirements-llm.txt
+torch>=2.1
+transformers>=4.51   # Qwen3 support needs 4.51+
+accelerate>=0.30
+psutil>=5.9          # measures free RAM so the right model size is picked
+# bitsandbytes>=0.43   # NVIDIA GPU with 4-8 GB: lets the 4B model run in 4-bit (pip install bitsandbytes)
+# sentence-transformers>=2.6      # SBertEmbedder  (all-MiniLM-L6-v2, 22M params)
+# bert-score>=0.3.13              # BERTScore in evaluation.py
+# networkx>=3.0                   # CharacterGraph.to_networkx()
