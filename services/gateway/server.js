@@ -51,10 +51,15 @@ const APP_ORIGINS = (process.env.APP_ORIGINS || "http://localhost:8081,http://12
 const app = express();
 app.set("trust proxy", process.env.TRUST_PROXY === "true"); // behind a load balancer when deployed
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } })); // avatars are shown by the app's origin
+// While developing, the app may run on any port (8081, 8083, ...) on this PC or on the home network
+const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):\d+$/;
+const originAllowed = (origin) =>
+  APP_ORIGINS.includes(origin) || (process.env.NODE_ENV !== "production" && DEV_ORIGIN.test(origin));
+
 // Only the app's own origins may call the API with the sign-in cookie
 app.use((req, res, next) => {
   const origin = req.get("Origin");
-  if (origin && APP_ORIGINS.includes(origin)) {
+  if (origin && originAllowed(origin)) {
     res.set({
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Credentials": "true",
@@ -66,7 +71,7 @@ app.use((req, res, next) => {
   if (req.method === "OPTIONS") return res.sendStatus(204);
   // Browsers send Origin on every POST: account actions are accepted only from the app's own pages.
   // (The phone app sends no browser Origin, so it is not affected.)
-  if (origin && req.method !== "GET" && !APP_ORIGINS.includes(origin) && !/^(bibliogram|exp):\/\//.test(origin)) {
+  if (origin && req.method !== "GET" && !originAllowed(origin) && !/^(bibliogram|exp):\/\//.test(origin)) {
     return res.status(403).json({ error: "Requests from this site are not allowed" });
   }
   next();
@@ -270,7 +275,7 @@ const accounts = users(app, { usersDb, books, card, CARD, forwardRecommend, sess
 social(app, { usersDb, books, ...accounts });
 // socket.io shares the HTTP server with Express (same port)
 const server = http.createServer(app);
-chat(app, server, { usersDb, sessionOf, origins: APP_ORIGINS, ...accounts });
+chat(app, server, { usersDb, sessionOf, origins: (origin, cb) => cb(null, !origin || originAllowed(origin)), ...accounts });
 
 app.get("/books/:id/similar", (req, res) => {
   forward(res, `${RECOMMENDATION_URL}/similar/${encodeURIComponent(req.params.id)}?n=${Number(req.query.n) || 8}`, {},

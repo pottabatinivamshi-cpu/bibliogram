@@ -117,7 +117,13 @@ export function createAuth({ usersDb, usersClient }) {
     basePath: "/api/auth",
     // the transactions need a replica set; a single local server works without them
     database: mongodbAdapter(usersDb, process.env.MONGO_REPLICA_SET === "true" ? { client: usersClient } : undefined),
-    trustedOrigins: [...origins, "bibliogram://", ...(dev ? ["exp://", "exp://**"] : [])],
+    trustedOrigins: [
+      ...origins,
+      "bibliogram://",
+      ...(dev
+        ? ["exp://", "exp://**", "http://localhost:*", "http://127.0.0.1:*", "http://192.168.*.*:*", "http://10.*.*.*:*"]
+        : []),
+    ],
 
     user: {
       modelName: "users",

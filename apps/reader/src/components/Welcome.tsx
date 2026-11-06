@@ -70,14 +70,19 @@ export function Welcome({ onStart }: { onStart: () => void }) {
       <View style={styles.light} pointerEvents="none" />
       {Platform.OS === "web" ? null : (
         <>
-          <View style={styles.bandTitle} pointerEvents="none" />
-          <View style={styles.bandBottom} pointerEvents="none" />
+          <Fade style={{ top: "34%", height: "32%" }} peak={0.6} />
+          <Fade style={{ bottom: 0, height: "34%" }} peak={0.85} rising />
         </>
       )}
 
       <View style={[styles.center, { paddingTop: insets.top }]} pointerEvents="none">
         {/* sized from the screen width: adjustsFontSizeToFit does nothing on the web */}
-        <Text style={[styles.brand, { fontSize: Math.min(60, (width - 40) / 7.6) }]} numberOfLines={1}>
+        <Text
+          style={[styles.brand, { fontSize: Math.min(60, (width - 56) / (native ? 10.4 : 7.6)) }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
+        >
           BIBLIOGRAM
         </Text>
         <Text style={styles.tagline}>Born into one world. Free to live in many.</Text>
@@ -86,6 +91,21 @@ export function Welcome({ onStart }: { onStart: () => void }) {
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 48 }]}>
         <SlideToStart onDone={onStart} width={Math.min(width - 64, 320)} />
       </View>
+    </View>
+  );
+}
+
+// A soft dark band for phones (no gradient library needed): thin strips whose darkness eases in and out.
+// `rising` fades from clear at the top to dark at the bottom; otherwise it is darkest in the middle.
+function Fade({ style, peak, rising }: { style: object; peak: number; rising?: boolean }) {
+  const STEPS = 14;
+  return (
+    <View style={[{ position: "absolute", left: 0, right: 0 }, style]} pointerEvents="none">
+      {Array.from({ length: STEPS }, (_, i) => {
+        const t = (i + 0.5) / STEPS;
+        const level = rising ? t : 1 - Math.abs(t - 0.5) * 2;
+        return <View key={i} style={{ flex: 1, backgroundColor: `rgba(0,0,0,${(peak * level * level * (3 - 2 * level)).toFixed(3)})` }} />;
+      })}
     </View>
   );
 }
@@ -204,9 +224,6 @@ const styles = StyleSheet.create({
         } as object)
       : null),
   },
-  // phones: plain bands in place of the web gradients
-  bandTitle: { position: "absolute", left: 0, right: 0, top: "41%", height: "18%", backgroundColor: "rgba(0,0,0,0.45)" },
-  bandBottom: { position: "absolute", left: 0, right: 0, bottom: 0, height: "26%", backgroundColor: "rgba(0,0,0,0.6)" },
   center: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center", paddingHorizontal: 28 },
   brand: {
     fontFamily: serif.black,
