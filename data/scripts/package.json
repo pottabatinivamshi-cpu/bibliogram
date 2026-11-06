@@ -1,0 +1,14 @@
+{
+  "name": "bibliogram-data-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loads the books catalog into the Books DB",
+  "scripts": {
+    "import": "node 01_import_books.js",
+    "enrich": "node 02_enrich_openlibrary.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mongodb": "^6.10.0"
+  }
+}

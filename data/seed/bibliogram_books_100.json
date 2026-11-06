@@ -1,0 +1,1733 @@
+[
+  {
+    "title": "Pride and Prejudice",
+    "authors": [
+      "Austen, Jane"
+    ],
+    "description": "Courtship -- Fiction, Domestic fiction, England -- Fiction, Love stories, Sisters -- Fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1342",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1342",
+    "textUrl": "https://www.gutenberg.org/ebooks/1342.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Moby Dick; Or, The Whale",
+    "authors": [
+      "Melville, Herman"
+    ],
+    "description": "Adventure stories, Ahab, Captain (Fictitious character) -- Fiction, Mentally ill -- Fiction, Psychological fiction, Sea stories",
+    "genres": [
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2701",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2701",
+    "textUrl": "https://www.gutenberg.org/ebooks/2701.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Frankenstein; or, the modern prometheus",
+    "authors": [
+      "Shelley, Mary Wollstonecraft"
+    ],
+    "description": "Frankenstein's monster (Fictitious character) -- Fiction, Frankenstein, Victor (Fictitious character) -- Fiction, Gothic fiction, Horror tales, Monsters -- Fiction",
+    "genres": [
+      "Science Fiction",
+      "Horror"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "84",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/84",
+    "textUrl": "https://www.gutenberg.org/ebooks/84.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "authors": [
+      "Carroll, Lewis"
+    ],
+    "description": "Alice (Fictitious character from Carroll) -- Juvenile fiction, Children's stories, Fantasy fiction, Imaginary places -- Juvenile fiction",
+    "genres": [
+      "Fantasy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "11",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/11",
+    "textUrl": "https://www.gutenberg.org/ebooks/11.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Dracula",
+    "authors": [
+      "Stoker, Bram"
+    ],
+    "description": "Dracula, Count (Fictitious character) -- Fiction, Epistolary fiction, Gothic fiction, Horror tales, Transylvania (Romania) -- Fiction",
+    "genres": [
+      "Horror"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "345",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/345",
+    "textUrl": "https://www.gutenberg.org/ebooks/345.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Crime and Punishment",
+    "authors": [
+      "Dostoyevsky, Fyodor"
+    ],
+    "description": "Crime -- Psychological aspects -- Fiction, Detective and mystery stories, Murder -- Fiction, Psychological fiction, Saint Petersburg (Russia) -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2554",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2554",
+    "textUrl": "https://www.gutenberg.org/ebooks/2554.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "A Room with a View",
+    "authors": [
+      "Forster, E. M. (Edward Morgan)"
+    ],
+    "description": "British -- Italy -- Fiction, England -- Fiction, Florence (Italy) -- Fiction, Humorous stories, Young women -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2641",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2641",
+    "textUrl": "https://www.gutenberg.org/ebooks/2641.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Middlemarch",
+    "authors": [
+      "Eliot, George"
+    ],
+    "description": "Bildungsromans, City and town life -- Fiction, Didactic fiction, Domestic fiction, England -- Fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "145",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/145",
+    "textUrl": "https://www.gutenberg.org/ebooks/145.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+    "authors": [
+      "Homer"
+    ],
+    "description": "Epic poetry, Greek -- Translations into English, Homer -- Translations into English, Odysseus, King of Ithaca (Mythological character)",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1727",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1727",
+    "textUrl": "https://www.gutenberg.org/ebooks/1727.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Blue Castle: a novel",
+    "authors": [
+      "Montgomery, L. M. (Lucy Maud)"
+    ],
+    "description": "Canada -- History -- 1914-1945 -- Fiction, Choice (Psychology) -- Fiction, Love -- Fiction, Romance fiction, Self-actualization (Psychology) -- Fiction",
+    "genres": [
+      "Romance",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "67979",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/67979",
+    "textUrl": "https://www.gutenberg.org/ebooks/67979.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Bidwell's Travels, from Wall Street to London Prison: Fifteen Years in Solitude",
+    "authors": [
+      "Bidwell, Austin"
+    ],
+    "description": "Bank fraud -- England, Bank of England, Bidwell, Austin, Criminals -- Biography",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "24739",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/24739",
+    "textUrl": "https://www.gutenberg.org/ebooks/24739.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Jane Eyre: An Autobiography",
+    "authors": [
+      "Brontë, Charlotte"
+    ],
+    "description": "Bildungsromans, Charity-schools -- Fiction, Country homes -- Fiction, England -- Fiction, Fathers and daughters -- Fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1260",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1260",
+    "textUrl": "https://www.gutenberg.org/ebooks/1260.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "authors": [
+      "Wilde, Oscar"
+    ],
+    "description": "Appearance (Philosophy) -- Fiction, Conduct of life -- Fiction, Didactic fiction, Great Britain -- History -- Victoria, 1837-1901 -- Fiction, London (England) -- History -- 1800-1950 -- Fiction",
+    "genres": [
+      "Horror",
+      "Philosophy",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "174",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/174",
+    "textUrl": "https://www.gutenberg.org/ebooks/174.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "authors": [
+      "Dumas, Alexandre",
+      "Maquet, Auguste"
+    ],
+    "description": "Adventure stories, Dantès, Edmond (Fictitious character) -- Fiction, France -- History -- 19th century -- Fiction, Historical fiction, Pirates -- Fiction",
+    "genres": [
+      "Adventure",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1184",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1184",
+    "textUrl": "https://www.gutenberg.org/ebooks/1184.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "A Tale of Two Cities",
+    "authors": [
+      "Dickens, Charles"
+    ],
+    "description": "British -- France -- Paris -- Fiction, Executions and executioners -- Fiction, France -- History -- Revolution, 1789-1799 -- Fiction, French -- England -- London -- Fiction, Historical fiction",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "98",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/98",
+    "textUrl": "https://www.gutenberg.org/ebooks/98.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Meditations",
+    "authors": [
+      "Marcus Aurelius, Emperor of Rome"
+    ],
+    "description": "Ethics, Life, Stoics",
+    "genres": [
+      "Philosophy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2680",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2680",
+    "textUrl": "https://www.gutenberg.org/ebooks/2680.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "My Life — Volume 1",
+    "authors": [
+      "Wagner, Richard"
+    ],
+    "description": "Composers -- Germany -- Biography, Wagner, Richard, 1813-1883",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "5197",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/5197",
+    "textUrl": "https://www.gutenberg.org/ebooks/5197.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Enchanted April",
+    "authors": [
+      "Von Arnim, Elizabeth"
+    ],
+    "description": "British -- Italy -- Fiction, Domestic fiction, Female friendship -- Fiction, Italy -- Fiction, Love stories",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "16389",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16389",
+    "textUrl": "https://www.gutenberg.org/ebooks/16389.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Twenty years after",
+    "authors": [
+      "Dumas, Alexandre",
+      "Maquet, Auguste"
+    ],
+    "description": "France -- History -- Louis XIV, 1643-1715 -- Fiction",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1259",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1259",
+    "textUrl": "https://www.gutenberg.org/ebooks/1259.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Prince",
+    "authors": [
+      "Machiavelli, Niccolò"
+    ],
+    "description": "Political ethics -- Early works to 1800, Political science -- Philosophy -- Early works to 1800, State, The -- Early works to 1800",
+    "genres": [
+      "Philosophy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1232",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1232",
+    "textUrl": "https://www.gutenberg.org/ebooks/1232.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "War and Peace",
+    "authors": [
+      "Tolstoy, Leo, graf"
+    ],
+    "description": "Aristocracy (Social class) -- Russia -- Fiction, Historical fiction, Napoleonic Wars, 1800-1815 -- Campaigns -- Russia -- Fiction, Russia -- History -- Alexander I, 1801-1825 -- Fiction, War stories",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2600",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2600",
+    "textUrl": "https://www.gutenberg.org/ebooks/2600.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Cranford",
+    "authors": [
+      "Gaskell, Elizabeth Cleghorn"
+    ],
+    "description": "England -- Fiction, Female friendship -- Fiction, Older women -- Fiction, Pastoral fiction, Sisters -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "394",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/394",
+    "textUrl": "https://www.gutenberg.org/ebooks/394.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Adventures of Ferdinand Count Fathom — Complete",
+    "authors": [
+      "Smollett, T. (Tobias)"
+    ],
+    "description": "Adventure stories, Gothic fiction",
+    "genres": [
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "6761",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/6761",
+    "textUrl": "https://www.gutenberg.org/ebooks/6761.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "History of Tom Jones, a Foundling",
+    "authors": [
+      "Fielding, Henry"
+    ],
+    "description": "Bildungsromans, England -- Fiction, Foundlings -- Fiction, Humorous stories, Identity (Psychology) -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "6593",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/6593",
+    "textUrl": "https://www.gutenberg.org/ebooks/6593.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Crack of Doom",
+    "authors": [
+      "Cromie, Robert"
+    ],
+    "description": "Nuclear explosions -- Fiction, Paranormal fiction, Science fiction",
+    "genres": [
+      "Science Fiction"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "26563",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/26563",
+    "textUrl": "https://www.gutenberg.org/ebooks/26563.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "authors": [
+      "Twain, Mark"
+    ],
+    "description": "Adventure stories, Bildungsromans, Boys -- Fiction, Child witnesses -- Fiction, Humorous stories",
+    "genres": [
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "74",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/74",
+    "textUrl": "https://www.gutenberg.org/ebooks/74.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Brothers Karamazov",
+    "authors": [
+      "Dostoyevsky, Fyodor"
+    ],
+    "description": "Brothers -- Fiction, Didactic fiction, Fathers and sons -- Fiction, Russia -- Social life and customs -- 1533-1917 -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "28054",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/28054",
+    "textUrl": "https://www.gutenberg.org/ebooks/28054.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Adventures of Roderick Random",
+    "authors": [
+      "Smollett, T. (Tobias)"
+    ],
+    "description": "England -- Fiction, Impressment -- Fiction, Picaresque literature, Rogues and vagabonds -- Fiction, Sailors -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "4085",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/4085",
+    "textUrl": "https://www.gutenberg.org/ebooks/4085.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+    "authors": [
+      "Douglass, Frederick"
+    ],
+    "description": "Abolitionists -- United States -- Biography, African American abolitionists -- Biography, Douglass, Frederick, 1818-1895, Enslaved persons -- United States -- Biography",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "23",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/23",
+    "textUrl": "https://www.gutenberg.org/ebooks/23.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Oliver Twist, Vol. 2 (of 3)",
+    "authors": [
+      "Dickens, Charles"
+    ],
+    "description": "Bildungsromans, Boys -- Fiction, Criminals -- Fiction, Kidnapping victims -- Fiction, London (England) -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "47530",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/47530",
+    "textUrl": "https://www.gutenberg.org/ebooks/47530.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "That Girl Montana",
+    "authors": [
+      "Ryan, Marah Ellis"
+    ],
+    "description": "Montana -- Fiction, Western stories",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "27475",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/27475",
+    "textUrl": "https://www.gutenberg.org/ebooks/27475.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Robert Orange: Being a Continuation of the History of Robert Orange",
+    "authors": [
+      "Hobbes, John Oliver"
+    ],
+    "description": "Religious fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "27997",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/27997",
+    "textUrl": "https://www.gutenberg.org/ebooks/27997.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Peter the Brazen: A Mystery Story of Modern China",
+    "authors": [
+      "Worts, George F. (George Frank)"
+    ],
+    "description": "China -- Fiction, Detective and mystery stories",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "28780",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/28780",
+    "textUrl": "https://www.gutenberg.org/ebooks/28780.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The String of Pearls; Or, The Barber of Fleet Street. A Domestic Romance.",
+    "authors": [
+      "Prest, Thomas Peckett",
+      "Rymer, James Malcolm"
+    ],
+    "description": "Bakers -- Fiction, Barbers -- Fiction, Cannibalism -- Fiction, Fleet Street (London, England) -- Fiction, Historical fiction",
+    "genres": [
+      "Mystery",
+      "Horror",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "59828",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/59828",
+    "textUrl": "https://www.gutenberg.org/ebooks/59828.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 20",
+    "authors": [
+      "Stevenson, Robert Louis"
+    ],
+    "description": "French -- England -- Fiction, Prisoners of war -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "30849",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/30849",
+    "textUrl": "https://www.gutenberg.org/ebooks/30849.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Samurai Strategy",
+    "authors": [
+      "Hoover, Thomas"
+    ],
+    "description": "Mystery fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "34323",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/34323",
+    "textUrl": "https://www.gutenberg.org/ebooks/34323.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Confessions of St. Augustine",
+    "authors": [
+      "Augustine, of Hippo, Saint"
+    ],
+    "description": "Augustine, of Hippo, Saint, 354-430, Bishops -- Algeria -- Hippo (Extinct city) -- Biography, Catholic Church -- Bishops -- Biography, Christian saints -- Algeria -- Hippo (Extinct city) -- Biography",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "3296",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/3296",
+    "textUrl": "https://www.gutenberg.org/ebooks/3296.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Wonderful Wizard of Oz",
+    "authors": [
+      "Baum, L. Frank (Lyman Frank)"
+    ],
+    "description": "Courage -- Juvenile fiction, Cowardly Lion (Fictitious character) -- Juvenile fiction, Cyclones -- Juvenile fiction, Dreams -- Juvenile fiction, Fantasy literature",
+    "genres": [
+      "Fantasy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "55",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/55",
+    "textUrl": "https://www.gutenberg.org/ebooks/55.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Life Blood",
+    "authors": [
+      "Hoover, Thomas"
+    ],
+    "description": "Adoption -- Corrupt practices -- Fiction, Central America -- Fiction, Horror tales, Human experimentation in medicine -- Fiction, Suspense fiction",
+    "genres": [
+      "Horror"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "34318",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/34318",
+    "textUrl": "https://www.gutenberg.org/ebooks/34318.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Great Expectations",
+    "authors": [
+      "Dickens, Charles"
+    ],
+    "description": "Benefactors -- Fiction, Bildungsromans, England -- Fiction, Ex-convicts -- Fiction, Man-woman relationships -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1400",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1400",
+    "textUrl": "https://www.gutenberg.org/ebooks/1400.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Camp Fire Girls Solve a Mystery; Or, The Christmas Adventure at Carver House",
+    "authors": [
+      "Frey, Hildegard G."
+    ],
+    "description": "Camp Fire Girls -- Juvenile fiction, Clubs -- Juvenile fiction, Family -- Juvenile fiction, Mystery and detective stories, Prudence -- Juvenile fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "38983",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/38983",
+    "textUrl": "https://www.gutenberg.org/ebooks/38983.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "A Study in Scarlet",
+    "authors": [
+      "Doyle, Arthur Conan"
+    ],
+    "description": "Detective and mystery stories, England -- Fiction, Holmes, Sherlock (Fictitious character) -- Fiction, Private investigators -- England -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "244",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/244",
+    "textUrl": "https://www.gutenberg.org/ebooks/244.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Leviathan",
+    "authors": [
+      "Hobbes, Thomas"
+    ],
+    "description": "Political science -- Early works to 1800, State, The -- Early works to 1800",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "3207",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/3207",
+    "textUrl": "https://www.gutenberg.org/ebooks/3207.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Air Pirate",
+    "authors": [
+      "Thorne, Guy"
+    ],
+    "description": "Aeronautics -- Fiction, England -- Fiction, Pirates -- Fiction, Science fiction",
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "40361",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/40361",
+    "textUrl": "https://www.gutenberg.org/ebooks/40361.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Adventures of Huckleberry Finn",
+    "authors": [
+      "Twain, Mark"
+    ],
+    "description": "Adventure stories, Bildungsromans, Boys -- Fiction, Finn, Huckleberry (Fictitious character) -- Fiction, Fugitive slaves -- Fiction",
+    "genres": [
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "76",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/76",
+    "textUrl": "https://www.gutenberg.org/ebooks/76.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Wuthering Heights",
+    "authors": [
+      "Brontë, Emily"
+    ],
+    "description": "Domestic fiction, Foundlings -- Fiction, Heathcliff (Fictitious character : Brontë) -- Fiction, Love stories, Psychological fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "768",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/768",
+    "textUrl": "https://www.gutenberg.org/ebooks/768.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Barry Locke, half-back",
+    "authors": [
+      "Barbour, Ralph Henry"
+    ],
+    "description": "Football players -- Juvenile fiction, Football stories",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78118",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78118",
+    "textUrl": "https://www.gutenberg.org/ebooks/78118.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Monte-Cristo's Daughter",
+    "authors": [
+      "Flagg, Edmund"
+    ],
+    "description": "Dantès, Edmond (Fictitious character) -- Fiction, Domestic fiction, Fathers and daughters -- Fiction, France -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "23184",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/23184",
+    "textUrl": "https://www.gutenberg.org/ebooks/23184.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "A Case in Camera",
+    "authors": [
+      "Onions, Oliver"
+    ],
+    "description": "England -- Social life and customs -- 20th century -- Fiction, Murder -- Fiction, Mystery fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "43063",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/43063",
+    "textUrl": "https://www.gutenberg.org/ebooks/43063.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Sense and Sensibility",
+    "authors": [
+      "Austen, Jane"
+    ],
+    "description": "Domestic fiction, England -- Fiction, England -- Social life and customs -- 19th century -- Fiction, Gentry -- England -- Fiction, Inheritance and succession -- Fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "161",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/161",
+    "textUrl": "https://www.gutenberg.org/ebooks/161.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Moods",
+    "authors": [
+      "Alcott, Louisa May"
+    ],
+    "description": "Young women -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "28203",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/28203",
+    "textUrl": "https://www.gutenberg.org/ebooks/28203.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Treasure Island",
+    "authors": [
+      "Stevenson, Robert Louis"
+    ],
+    "description": "Pirates -- Fiction, Sea stories, Treasure Island (Imaginary place) -- Fiction, Treasure troves -- Fiction",
+    "genres": [
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "120",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/120",
+    "textUrl": "https://www.gutenberg.org/ebooks/120.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Cynthia's Chauffeur",
+    "authors": [
+      "Tracy, Louis"
+    ],
+    "description": "Americans -- England -- Fiction, Chauffeurs -- Fiction, Love stories",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "31472",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/31472",
+    "textUrl": "https://www.gutenberg.org/ebooks/31472.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Silent Barrier",
+    "authors": [
+      "Tracy, Louis"
+    ],
+    "description": "Adventure stories, Mystery fiction, Switzerland -- Fiction, Voyages and travels -- Fiction",
+    "genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "31635",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/31635",
+    "textUrl": "https://www.gutenberg.org/ebooks/31635.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Hound of the Baskervilles",
+    "authors": [
+      "Doyle, Arthur Conan"
+    ],
+    "description": "Blessing and cursing -- Fiction, Dartmoor (England) -- Fiction, Detective and mystery stories, Dogs -- Fiction, Holmes, Sherlock (Fictitious character) -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2852",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2852",
+    "textUrl": "https://www.gutenberg.org/ebooks/2852.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Anne of Green Gables",
+    "authors": [
+      "Montgomery, L. M. (Lucy Maud)"
+    ],
+    "description": "Bildungsromans, Canada -- History -- 1867-1914 -- Fiction, Country life -- Prince Edward Island -- Fiction, Friendship -- Fiction, Girls -- Fiction",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "45",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/45",
+    "textUrl": "https://www.gutenberg.org/ebooks/45.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Mysteries of Udolpho",
+    "authors": [
+      "Radcliffe, Ann Ward"
+    ],
+    "description": "Castles -- Fiction, Gothic fiction, Guardian and ward -- Fiction, Horror tales, Inheritance and succession -- Fiction",
+    "genres": [
+      "Horror"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "3268",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/3268",
+    "textUrl": "https://www.gutenberg.org/ebooks/3268.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The murder of Roger Ackroyd",
+    "authors": [
+      "Christie, Agatha"
+    ],
+    "description": "Belgians -- England -- Fiction, Detective and mystery stories, Murder -- Investigation -- Fiction, Poirot, Hercule (Fictitious character) -- Fiction, Private investigators -- England -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "69087",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/69087",
+    "textUrl": "https://www.gutenberg.org/ebooks/69087.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Dainty's Cruel Rivals; Or, The Fatal Birthday",
+    "authors": [
+      "Miller, Alex. McVeigh, Mrs."
+    ],
+    "description": "Adventure stories, Aunts -- Fiction, Cousins -- Fiction, Love stories, Young women -- Fiction",
+    "genres": [
+      "Romance",
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "31257",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/31257",
+    "textUrl": "https://www.gutenberg.org/ebooks/31257.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Under the Red Dragon: A Novel",
+    "authors": [
+      "Grant, James"
+    ],
+    "description": "Crimean War, 1853-1856 -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "53874",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/53874",
+    "textUrl": "https://www.gutenberg.org/ebooks/53874.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Pirate: Andrew Lang Edition",
+    "authors": [
+      "Scott, Walter"
+    ],
+    "description": "Domestic fiction, Historical fiction, Kidnapping -- Fiction, Landlord and tenant -- Fiction, Love stories",
+    "genres": [
+      "Romance",
+      "Adventure",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "42389",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/42389",
+    "textUrl": "https://www.gutenberg.org/ebooks/42389.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "What Will People Say? A Novel",
+    "authors": [
+      "Hughes, Rupert"
+    ],
+    "description": "Man-woman relationships -- Fiction, New York (N.Y.) -- Social life and customs -- 20th century -- Fiction, Triangles (Interpersonal relations) -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "38311",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/38311",
+    "textUrl": "https://www.gutenberg.org/ebooks/38311.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Man in the Brown Suit",
+    "authors": [
+      "Christie, Agatha"
+    ],
+    "description": "Detective and mystery stories, London (England) -- Fiction, Murder -- Investigation -- Fiction, South Africa -- Fiction, Women adventurers -- Fiction",
+    "genres": [
+      "Mystery",
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "61168",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/61168",
+    "textUrl": "https://www.gutenberg.org/ebooks/61168.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Boy with Wings",
+    "authors": [
+      "Ruck, Berta"
+    ],
+    "description": "Air pilots, Military -- Fiction, England -- Social life and customs -- 20th century -- Fiction, Love stories, World War, 1914-1918 -- England -- Fiction",
+    "genres": [
+      "Romance"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "36223",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/36223",
+    "textUrl": "https://www.gutenberg.org/ebooks/36223.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "On the Cross: A Romance of the Passion Play at Oberammergau",
+    "authors": [
+      "Hillern, Wilhelmine von"
+    ],
+    "description": "Oberammergau (Germany) -- Fiction, Oberammergauer Passionsspiel -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "36725",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/36725",
+    "textUrl": "https://www.gutenberg.org/ebooks/36725.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Mysteries of London, v. 4/4",
+    "authors": [
+      "Reynolds, George W. M. (George William MacArthur)"
+    ],
+    "description": "London (England) -- Fiction, Penny dreadfuls",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "51649",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/51649",
+    "textUrl": "https://www.gutenberg.org/ebooks/51649.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Thus Spake Zarathustra: A Book for All and None",
+    "authors": [
+      "Nietzsche, Friedrich Wilhelm"
+    ],
+    "description": "Philosophy, German, Superman (Philosophical concept)",
+    "genres": [
+      "Philosophy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1998",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1998",
+    "textUrl": "https://www.gutenberg.org/ebooks/1998.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Doctor Cupid: A Novel",
+    "authors": [
+      "Broughton, Rhoda"
+    ],
+    "description": "English fiction -- Welsh authors",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "35548",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/35548",
+    "textUrl": "https://www.gutenberg.org/ebooks/35548.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Mystery of a Turkish Bath",
+    "authors": [
+      "Rita"
+    ],
+    "description": "Dime novels, Juvenile fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "25656",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/25656",
+    "textUrl": "https://www.gutenberg.org/ebooks/25656.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Blue-grass and Broadway",
+    "authors": [
+      "Daviess, Maria Thompson"
+    ],
+    "description": "Broadway (New York, N.Y.) -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "29391",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/29391",
+    "textUrl": "https://www.gutenberg.org/ebooks/29391.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Hero of the People: A Historical Romance of Love, Liberty and Loyalty",
+    "authors": [
+      "Dumas, Alexandre"
+    ],
+    "description": "France -- History -- Revolution, 1789-1799 -- Fiction, Historical fiction, Marie Antoinette, Queen, consort of Louis XVI, King of France, 1755-1793 -- Fiction",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "42681",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/42681",
+    "textUrl": "https://www.gutenberg.org/ebooks/42681.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Carmen",
+    "authors": [
+      "Mérimée, Prosper"
+    ],
+    "description": "Carmen (Fictitious character) -- Fiction, Spain -- Social life and customs -- 19th century -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "2465",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/2465",
+    "textUrl": "https://www.gutenberg.org/ebooks/2465.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Whose Body? A Lord Peter Wimsey Novel",
+    "authors": [
+      "Sayers, Dorothy L. (Dorothy Leigh)"
+    ],
+    "description": "Detective and mystery stories, Murder -- Investigation -- Fiction, Private investigators -- England -- Fiction, Wimsey, Peter, Lord (Fictitious character), 1890- -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "58820",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/58820",
+    "textUrl": "https://www.gutenberg.org/ebooks/58820.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Beyond Good and Evil",
+    "authors": [
+      "Nietzsche, Friedrich Wilhelm"
+    ],
+    "description": "Ethics, Philosophy, German",
+    "genres": [
+      "Philosophy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "4363",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/4363",
+    "textUrl": "https://www.gutenberg.org/ebooks/4363.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Republic",
+    "authors": [
+      "Plato"
+    ],
+    "description": "Classical literature, Justice -- Early works to 1800, Political science -- Early works to 1800, Utopias -- Early works to 1800",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1497",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1497",
+    "textUrl": "https://www.gutenberg.org/ebooks/1497.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Washington Confidential",
+    "authors": [
+      "Lait, Jack",
+      "Mortimer, Lee"
+    ],
+    "description": "Washington (D.C.) -- Description and travel, Washington (D.C.) -- Social life and customs",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "63469",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/63469",
+    "textUrl": "https://www.gutenberg.org/ebooks/63469.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Chaucer's Works, Volume 2 — Boethius and Troilus",
+    "authors": [
+      "Chaucer, Geoffrey"
+    ],
+    "description": "English poetry -- Middle English, 1100-1500",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "44833",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/44833",
+    "textUrl": "https://www.gutenberg.org/ebooks/44833.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Man Who Was Thursday: A Nightmare",
+    "authors": [
+      "Chesterton, G. K. (Gilbert Keith)"
+    ],
+    "description": "Allegories, Anarchists -- Fiction, Detective and mystery stories, Fantasy fiction, London (England) -- Fiction",
+    "genres": [
+      "Mystery",
+      "Fantasy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "1695",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1695",
+    "textUrl": "https://www.gutenberg.org/ebooks/1695.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The wheel of earth",
+    "authors": [
+      "Sandburg, Helga"
+    ],
+    "description": "Farm life -- Fiction, Kentucky -- Fiction, Teenage girls -- Fiction, Young women -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78102",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78102",
+    "textUrl": "https://www.gutenberg.org/ebooks/78102.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Peter Pan [Peter and Wendy]",
+    "authors": [
+      "Barrie, J. M. (James Matthew)"
+    ],
+    "description": "Fairies -- Fiction, Fantasy literature, Never-Never Land (Imaginary place) -- Fiction, Peter Pan (Fictitious character) -- Fiction, Pirates -- Fiction",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "16",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16",
+    "textUrl": "https://www.gutenberg.org/ebooks/16.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Herman Melville",
+    "authors": [
+      "Mumford, Lewis"
+    ],
+    "description": "Melville, Herman, 1819-1891, Novelists, American -- 19th century -- Biography",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78016",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78016",
+    "textUrl": "https://www.gutenberg.org/ebooks/78016.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "A guide to the history of physical education",
+    "authors": [
+      "Leonard, Fred Eugene"
+    ],
+    "description": "Physical education and training, Physical education and training -- History",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78009",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78009",
+    "textUrl": "https://www.gutenberg.org/ebooks/78009.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Treasure of Pearls: A Romance of Adventures in California",
+    "authors": [
+      "Aimard, Gustave"
+    ],
+    "description": "California -- Fiction, Western stories",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "46276",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/46276",
+    "textUrl": "https://www.gutenberg.org/ebooks/46276.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Swiss family Robinson",
+    "authors": [
+      "Wyss, Johann David"
+    ],
+    "description": "Family life -- Fiction, Islands -- Fiction, Survival -- Fiction",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78017",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78017",
+    "textUrl": "https://www.gutenberg.org/ebooks/78017.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The history of the Norman conquest of England, its causes and its results, Volume 3 (of 6)",
+    "authors": [
+      "Freeman, Edward A. (Edward Augustus)"
+    ],
+    "description": "Great Britain -- History -- Anglo-Saxon period, 449-1066, Great Britain -- History -- Norman period, 1066-1154, Hastings, Battle of, England, 1066, Normans -- England",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78122",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78122",
+    "textUrl": "https://www.gutenberg.org/ebooks/78122.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Main currents in American thought: An interpretation of American literature from the beginnings to 1920",
+    "authors": [
+      "Parrington, Vernon Louis"
+    ],
+    "description": "American literature -- History and criticism, Philosophy, American, United States -- Civilization, United States -- Intellectual life, United States -- Politics and government",
+    "genres": [
+      "Philosophy",
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78025",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78025",
+    "textUrl": "https://www.gutenberg.org/ebooks/78025.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The Mysterious Affair at Styles",
+    "authors": [
+      "Christie, Agatha"
+    ],
+    "description": "Belgians -- England -- Fiction, Detective and mystery stories, Poirot, Hercule (Fictitious character) -- Fiction, Private investigators -- England -- Fiction",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "863",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/863",
+    "textUrl": "https://www.gutenberg.org/ebooks/863.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "1066 and all that: A memorable history of England, comprising all the parts you can remember, including 103 good things, 5 bad kings and 2 genuine dates",
+    "authors": [
+      "Sellar, Walter Carruthers",
+      "Yeatman, Robert Julian"
+    ],
+    "description": "English wit and humor -- 20th century, Great Britain -- History -- Humor",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78124",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78124",
+    "textUrl": "https://www.gutenberg.org/ebooks/78124.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The marvellous land of Snergs",
+    "authors": [
+      "Wyke-Smith, E. A. (Edward Augustine)"
+    ],
+    "description": "Fantasy fiction, Imaginary places -- Juvenile fiction",
+    "genres": [
+      "Fantasy"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78120",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78120",
+    "textUrl": "https://www.gutenberg.org/ebooks/78120.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The dogaressas of Venice (the wives of the doges)",
+    "authors": [
+      "Staley, Edgcumbe"
+    ],
+    "description": "Venice (Italy) -- Dogaressas, Venice (Italy) -- Social life and customs",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78047",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78047",
+    "textUrl": "https://www.gutenberg.org/ebooks/78047.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "The dangerous game",
+    "authors": [
+      "Le Queux, William"
+    ],
+    "description": "Detective and mystery stories, English fiction -- 19th century, Spy stories",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78029",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78029",
+    "textUrl": "https://www.gutenberg.org/ebooks/78029.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Three sevens: A detective story",
+    "authors": [
+      "Sheehan, Perley Poore"
+    ],
+    "description": "Detective and mystery stories, Escaped prisoners -- Fiction, Escapes -- Fiction, Thrillers (Fiction)",
+    "genres": [
+      "Mystery"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78011",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78011",
+    "textUrl": "https://www.gutenberg.org/ebooks/78011.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Boston: a novel",
+    "authors": [
+      "Sinclair, Upton"
+    ],
+    "description": "Historical fiction, Legal stories, Sacco, Nicola, 1891-1927 -- Fiction, Sacco-Vanzetti Trial, Dedham, Mass., 1921 -- Fiction, Vanzetti, Bartolomeo, 1888-1927 -- Fiction",
+    "genres": [
+      "History"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78039",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78039",
+    "textUrl": "https://www.gutenberg.org/ebooks/78039.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Field Artillery Training. 1914",
+    "authors": [
+      "Great Britain. War Office"
+    ],
+    "description": "Great Britain. Army. Royal Field Artillery",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78053",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78053",
+    "textUrl": "https://www.gutenberg.org/ebooks/78053.txt.utf-8",
+    "textFormat": "text/plain"
+  },
+  {
+    "title": "Claribel: or, Rest at last",
+    "authors": [
+      "Guernsey, Lucy Ellen"
+    ],
+    "description": "Christian life -- Juvenile fiction, Conduct of life -- Juvenile fiction, People with disabilities -- Juvenile fiction, Schools -- Juvenile fiction, Sunday school literature",
+    "genres": [
+      "Classic"
+    ],
+    "language": "en",
+    "publicationYear": null,
+    "coverUrl": null,
+    "source": "Project Gutenberg",
+    "sourceId": "78044",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/78044",
+    "textUrl": "https://www.gutenberg.org/ebooks/78044.txt.utf-8",
+    "textFormat": "text/plain"
+  }
+]
