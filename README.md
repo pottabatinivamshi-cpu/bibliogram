@@ -2,6 +2,12 @@
 
 A reader app for public-domain books with translation, summaries and recommendations.
 
+## Architecture
+
+[![Bibliogram system architecture and data flow — reader app, API gateway, translation, summary and recommendation services, MongoDB databases, and book imports](docs/assets/bibliogram-architecture.webp)](docs/assets/bibliogram-architecture.webp)
+
+*Select the diagram to view it at full resolution. The illustration represents an earlier architecture snapshot; consult [Accounts and security](#accounts-and-security) for the current Better Auth implementation and the service documentation below for current runtime requirements.*
+
 ```
 apps/
   reader/                Expo (React Native) app: web now, Android/iOS later. Talks only to the gateway.
