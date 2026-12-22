@@ -4,11 +4,11 @@ A reader app for public-domain books with translation, summaries and recommendat
 
 ## Product walkthrough
 
-[![Bibliogram demo cover: a search for Dracula and a row of book covers](docs/assets/bibliogram-demo-cover.webp)](docs/assets/Bibliogram-Flow-Covers.mp4)
+![Animated Bibliogram walkthrough: find Dracula, switch the reader to Hindi, generate a summary, and browse Community and Messages](docs/assets/bibliogram-walkthrough.webp)
 
-[Watch the 28-second walkthrough (MP4)](docs/assets/Bibliogram-Flow-Covers.mp4)
+[Download the original 28-second video with audio (MP4)](https://raw.githubusercontent.com/pottabatinivamshi-cpu/bibliogram/main/docs/assets/Bibliogram-Flow-Covers.mp4) · [View the still preview](docs/assets/bibliogram-demo-cover.webp)
 
-A short product overview: find *Dracula* in the library, switch the reader from English to Hindi, choose a spoiler-free summary, and see example interactions in Community and Messages. The video illustrates the flow; it is not a live deployment.
+The animation shows a sample flow: find *Dracula*, read it in English or Hindi, request a spoiler-free summary, and explore Community and Messages. It is a product walkthrough, not a live deployment.
 
 ## Architecture
 
