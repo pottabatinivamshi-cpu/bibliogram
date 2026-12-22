@@ -141,6 +141,8 @@ The recommender also needs its trained files in `services/recommendation/artifac
 
 `/docs` on the Python services is an interactive API page where every endpoint can be tried.
 
+After setup, use the [local smoke checklist](docs/local-smoke-check.md) to verify the reader and the services you changed.
+
 ### The app
 
 | Screen | Route | Data |
